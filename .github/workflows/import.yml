@@ -86,6 +86,31 @@ jobs:
           os.environ.update(GIT_AUTHOR_NAME='github-actions[bot]', GIT_COMMITTER_NAME='github-actions[bot]', GIT_AUTHOR_EMAIL='41898282+github-actions[bot]@users.noreply.github.com', GIT_COMMITTER_EMAIL='41898282+github-actions[bot]@users.noreply.github.com', GIT_CONFIG_COUNT='1', GIT_CONFIG_KEY_0='http.https://github.com/.extraheader', GIT_CONFIG_VALUE_0='AUTHORIZATION: basic '+auth)
           def git(*args, data=None):
               return sp.check_output(['git',*args], cwd=tmp.name, input=data).strip()
+          import http.client, shutil, zlib, contextlib
+          @contextlib.contextmanager
+          def download(repo):
+              link='https://codeload.github.com/'+repo+'/tar.gz/HEAD'
+              with tempfile.TemporaryFile() as cache:
+                  limit=shutil.disk_usage(tempfile.gettempdir()).free-4*1024**3
+                  with urllib.request.urlopen(link,timeout=180) as src:
+                      while chunk:=src.read(1024**2):
+                          cache.write(chunk)
+                          if cache.tell()>limit: break
+                      else:
+                          print('Downloaded',repo,cache.tell(),flush=True)
+                          cache.seek(0)
+                          yield cache
+                          return
+              print('Large archive, using streaming for',repo,flush=True)
+              with urllib.request.urlopen(link,timeout=180) as src:
+                  yield src
+          
+          def transfer(*args):
+              for n in range(4):
+                  try: return git(*args)
+                  except sp.CalledProcessError:
+                      if n==3: raise
+                      time.sleep(10*(n+1))
           def start():
               global tmp, parent, batch, size, existing
               tmp=tempfile.TemporaryDirectory()
@@ -95,7 +120,7 @@ jobs:
               git('remote','add','origin',url)
               git('config','remote.origin.promisor','true')
               git('config','remote.origin.partialclonefilter','blob:none')
-              git('fetch','-q','--depth=1','--filter=blob:none','origin','main')
+              transfer('fetch','-q','--depth=1','--filter=blob:none','origin','main')
               parent=git('rev-parse','FETCH_HEAD').decode()
               git('read-tree',parent)
               existing=set(git('ls-files','-z').split(b'\0'))
@@ -106,7 +131,7 @@ jobs:
               git('update-index','-z','--index-info',data=b''.join(batch))
               tree=git('write-tree').decode()
               commit=git('commit-tree',tree,'-p',parent,'-m',f'Import {len(batch)} files through {repo}').decode()
-              git('push','--no-thin','origin',commit+':refs/heads/main')
+              transfer('push','--no-thin','origin',commit+':refs/heads/main')
               print('Uploaded',len(batch),size,flush=True)
               tmp.cleanup()
               start()
@@ -114,9 +139,9 @@ jobs:
           failed=[]
           for i,repo in enumerate(sources,1):
               print(i,repo,flush=True)
-              for attempt in range(3):
+              for attempt in range(5):
                   try:
-                      with urllib.request.urlopen('https://codeload.github.com/'+repo+'/tar.gz/HEAD',timeout=150) as stream, tarfile.open(fileobj=stream,mode='r|gz',bufsize=1048576) as archive:
+                      with download(repo) as stream, tarfile.open(fileobj=stream,mode='r|gz',bufsize=1048576) as archive:
                           for f in archive:
                               if not (f.isfile() or f.issym()): continue
                               rel=f.name.partition('/')[2]
@@ -136,10 +161,12 @@ jobs:
                               size+=len(raw)
                               if size>=850000000: flush()
                       break
-                  except (OSError,tarfile.TarError,EOFError) as e:
-                      if attempt==2: failed.append(repo+' '+type(e).__name__)
-                      else: time.sleep(5)
-              if i==1 or size>500000000: flush()
+                  except (OSError,tarfile.TarError,EOFError,http.client.HTTPException,zlib.error) as e:
+                      print('Read failure',repo,attempt+1,type(e).__name__,flush=True)
+                      if attempt==4: failed.append(repo+' '+type(e).__name__)
+                      else: time.sleep(5*(attempt+1))
+              if size>500000000 or i==4: flush()
+              print('Tracked files including pending batch',len(existing),flush=True)
           flush()
           with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as report:
               print('Total tracked paths:',len(existing)-1,'Exceptions:',len(failed),file=report)
