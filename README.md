@@ -2,112 +2,112 @@
 
 # All Wallpeper
 
-**64 коллекции обоев для компьютера и телефона**
+**64 wallpaper collections for desktops and phones**
 
-[Галерея и приложение](https://github.com/skrepka56/all-wallpeper-app) · [Подборки](#подборки) · [Все источники](#все-источники)
+[Gallery and app](https://github.com/skrepka56/all-wallpeper-app) · [Collections](#collections) · [All sources](#all-sources)
 
 </div>
 
-| [![Синие горы](./DenverCoder1--minimalistic-wallpaper-collection/images/wheazzy-blue_mountains.jpg)](./DenverCoder1--minimalistic-wallpaper-collection/images/wheazzy-blue_mountains.jpg) | [![Кит на закате](./DenverCoder1--minimalistic-wallpaper-collection/images/unknown-whale_tail_at_sunset.jpg)](./DenverCoder1--minimalistic-wallpaper-collection/images/unknown-whale_tail_at_sunset.jpg) | [![Под водой](./linuxdotexe--nordic-wallpapers/wallpapers/underwater.png)](./linuxdotexe--nordic-wallpapers/wallpapers/underwater.png) |
+| [![Blue Mountains](./DenverCoder1--minimalistic-wallpaper-collection/images/wheazzy-blue_mountains.jpg)](./DenverCoder1--minimalistic-wallpaper-collection/images/wheazzy-blue_mountains.jpg) | [![Whale at Sunset](./DenverCoder1--minimalistic-wallpaper-collection/images/unknown-whale_tail_at_sunset.jpg)](./DenverCoder1--minimalistic-wallpaper-collection/images/unknown-whale_tail_at_sunset.jpg) | [![Underwater](./linuxdotexe--nordic-wallpapers/wallpapers/underwater.png)](./linuxdotexe--nordic-wallpapers/wallpapers/underwater.png) |
 | :--: | :--: | :--: |
-| Синие горы · wheazzy | Кит на закате | Под водой |
+| Blue Mountains · wheazzy | Whale at Sunset | Underwater |
 
-Нажмите на превью, чтобы открыть файл. Для сохранения в исходном качестве выберите **Download raw file** на странице изображения. Скачивать весь репозиторий не нужно.
+Click a preview to open the image. To save it at its original quality, select **Download raw file** on the image page. There is no need to download the entire repository.
 
-## Подборки
+## Collections
 
-| Что хочется найти | Куда заглянуть |
+| What you're looking for | Where to look |
 | --- | --- |
-| Спокойный фон для рабочего стола | [Минимализм](./DenverCoder1--minimalistic-wallpaper-collection/images/) · [Небо и простые формы](./dharmx--walls/minimal/) |
-| Горы, море и северные пейзажи | [Nordic](./linuxdotexe--nordic-wallpapers/wallpapers/) · [Вид с высоты](./dharmx--walls/aerial/) |
-| Цвета под тему оформления | [Gruvbox](./AngelJumbo--gruvbox-wallpapers/wallpapers/) · [Catppuccin](./zhichaoh--catppuccin-wallpapers/) |
-| Города и геометрия | [Архитектура](./dharmx--walls/architecture/) · [Абстракция](./dharmx--walls/abstract/) |
-| Обои для телефона | [Mobile Wallpapers](./Mvcvalli--mobile-wallpapers/) · [Mobile Wallpapers HD](./markcc06--mobile-wallpapers-hd/) |
+| A calm desktop background | [Minimalism](./DenverCoder1--minimalistic-wallpaper-collection/images/) · [Sky and simple shapes](./dharmx--walls/minimal/) |
+| Mountains, the sea, and Nordic landscapes | [Nordic](./linuxdotexe--nordic-wallpapers/wallpapers/) · [Aerial views](./dharmx--walls/aerial/) |
+| Colors to match your theme | [Gruvbox](./AngelJumbo--gruvbox-wallpapers/wallpapers/) · [Catppuccin](./zhichaoh--catppuccin-wallpapers/) |
+| Cities and geometry | [Architecture](./dharmx--walls/architecture/) · [Abstract](./dharmx--walls/abstract/) |
+| Phone wallpapers | [Mobile Wallpapers](./Mvcvalli--mobile-wallpapers/) · [Mobile Wallpapers HD](./markcc06--mobile-wallpapers-hd/) |
 
-## Как установить обои
+## How to set a wallpaper
 
-- **Windows** — щёлкните по скачанному изображению правой кнопкой мыши и выберите «Сделать фоновым изображением рабочего стола».
-- **Linux** — откройте настройки фона рабочего стола и выберите сохранённый файл.
-- **Android** — откройте изображение в галерее и выберите «Установить как» → «Обои». Название пункта зависит от устройства.
+- **Windows** — right-click the downloaded image and select **Set as desktop background**.
+- **Linux** — open your desktop background settings and select the saved image.
+- **Android** — open the image in your gallery and choose **Set as** → **Wallpaper**. The exact menu labels vary by device.
 
-## Все источники
+## All sources
 
-Папка `автор--репозиторий` хранит копию исходного проекта. Внутри могут быть вложенные каталоги, описания, код и другие материалы. Первая ссылка в каждой строке открывает локальную копию, вторая ведёт к оригиналу на GitHub.
+Each `author--repository` folder contains a copy of the original project. It may include subdirectories, documentation, source code, and other materials. The first link in each row opens the local copy, while the second leads to the original GitHub repository.
 
 <details>
-<summary><strong>Показать все 64 коллекции по авторам</strong></summary>
+<summary><strong>Show all 64 collections by author</strong></summary>
 
-| Коллекция | Источник |
+| Collection | Source |
 | --- | --- |
-| [0Crazy-0 / walls](./0Crazy-0--walls/) | [Оригинал ↗](https://github.com/0Crazy-0/walls) |
-| [Abhi-audemars / AnimeWalls](./Abhi-audemars--AnimeWalls/) | [Оригинал ↗](https://github.com/Abhi-audemars/AnimeWalls) |
-| [AlexandrosLiaskos / Awesome_Wallpapers](./AlexandrosLiaskos--Awesome_Wallpapers/) | [Оригинал ↗](https://github.com/AlexandrosLiaskos/Awesome_Wallpapers) |
-| [ammargitham / WallFlow](./ammargitham--WallFlow/) | [Оригинал ↗](https://github.com/ammargitham/WallFlow) |
-| [AngelJumbo / gruvbox-wallpapers](./AngelJumbo--gruvbox-wallpapers/) | [Оригинал ↗](https://github.com/AngelJumbo/gruvbox-wallpapers) |
-| [anotherhadi / awesome-wallpapers](./anotherhadi--awesome-wallpapers/) | [Оригинал ↗](https://github.com/anotherhadi/awesome-wallpapers) |
-| [Asthetic / AnimeBackgrounds](./Asthetic--AnimeBackgrounds/) | [Оригинал ↗](https://github.com/Asthetic/AnimeBackgrounds) |
-| [Axenide / Wallpapers](./Axenide--Wallpapers/) | [Оригинал ↗](https://github.com/Axenide/Wallpapers) |
-| [b4skyx / dotfiles](./b4skyx--dotfiles/) | [Оригинал ↗](https://github.com/b4skyx/dotfiles) |
-| [D3Ext / aesthetic-wallpapers](./D3Ext--aesthetic-wallpapers/) | [Оригинал ↗](https://github.com/D3Ext/aesthetic-wallpapers) |
-| [dconnolly / chromecast-backgrounds](./dconnolly--chromecast-backgrounds/) | [Оригинал ↗](https://github.com/dconnolly/chromecast-backgrounds) |
-| [deadduck-09 / FireWalls](./deadduck-09--FireWalls/) | [Оригинал ↗](https://github.com/deadduck-09/FireWalls) |
-| [DenverCoder1 / minimalistic-wallpaper-collection](./DenverCoder1--minimalistic-wallpaper-collection/) | [Оригинал ↗](https://github.com/DenverCoder1/minimalistic-wallpaper-collection) |
-| [dharmx / walls](./dharmx--walls/) | [Оригинал ↗](https://github.com/dharmx/walls) |
-| [djhanus / wallpaper-collection](./djhanus--wallpaper-collection/) | [Оригинал ↗](https://github.com/djhanus/wallpaper-collection) |
-| [dpejoh / awesome-wallpapers](./dpejoh--awesome-wallpapers/) | [Оригинал ↗](https://github.com/dpejoh/awesome-wallpapers) |
-| [dusklinux / images](./dusklinux--images/) | [Оригинал ↗](https://github.com/dusklinux/images) |
-| [elementary / wallpapers](./elementary--wallpapers/) | [Оригинал ↗](https://github.com/elementary/wallpapers) |
-| [fenggit / phwalls-wallpapers](./fenggit--phwalls-wallpapers/) | [Оригинал ↗](https://github.com/fenggit/phwalls-wallpapers) |
-| [fr0st-xyz / wallz](./fr0st-xyz--wallz/) | [Оригинал ↗](https://github.com/fr0st-xyz/wallz) |
-| [FrenzyExists / wallpapers](./FrenzyExists--wallpapers/) | [Оригинал ↗](https://github.com/FrenzyExists/wallpapers) |
-| [gh0stzk / dotfiles](./gh0stzk--dotfiles/) | [Оригинал ↗](https://github.com/gh0stzk/dotfiles) |
-| [Hash-Studios / Prism](./Hash-Studios--Prism/) | [Оригинал ↗](https://github.com/Hash-Studios/Prism) |
-| [ISCARI0TXD / dotfiles-and-wallpapers](./ISCARI0TXD--dotfiles-and-wallpapers/) | [Оригинал ↗](https://github.com/ISCARI0TXD/dotfiles-and-wallpapers) |
-| [ItsTerm1n4l / Wallpapers](./ItsTerm1n4l--Wallpapers/) | [Оригинал ↗](https://github.com/ItsTerm1n4l/Wallpapers) |
-| [Joao2Pereira1 / Wallpapers](./Joao2Pereira1--Wallpapers/) | [Оригинал ↗](https://github.com/Joao2Pereira1/Wallpapers) |
-| [JoshuaThadi / Wall-E-Desk](./JoshuaThadi--Wall-E-Desk/) | [Оригинал ↗](https://github.com/JoshuaThadi/Wall-E-Desk) |
-| [kitsunebishi / Wallpapers](./kitsunebishi--Wallpapers/) | [Оригинал ↗](https://github.com/kitsunebishi/Wallpapers) |
-| [krishna4a6av / Wallpapers](./krishna4a6av--Wallpapers/) | [Оригинал ↗](https://github.com/krishna4a6av/Wallpapers) |
-| [limhenry / earthview](./limhenry--earthview/) | [Оригинал ↗](https://github.com/limhenry/earthview) |
-| [linuxdotexe / nordic-wallpapers](./linuxdotexe--nordic-wallpapers/) | [Оригинал ↗](https://github.com/linuxdotexe/nordic-wallpapers) |
-| [logicyugi / Backgrounds](./logicyugi--Backgrounds/) | [Оригинал ↗](https://github.com/logicyugi/Backgrounds) |
-| [lordofhunger / wallpapers](./lordofhunger--wallpapers/) | [Оригинал ↗](https://github.com/lordofhunger/wallpapers) |
-| [LpCodes / wallpaper](./LpCodes--wallpaper/) | [Оригинал ↗](https://github.com/LpCodes/wallpaper) |
-| [Majestic9169 / wallpapers](./Majestic9169--wallpapers/) | [Оригинал ↗](https://github.com/Majestic9169/wallpapers) |
-| [makccr / wallpapers](./makccr--wallpapers/) | [Оригинал ↗](https://github.com/makccr/wallpapers) |
-| [markcc06 / mobile-wallpapers-hd](./markcc06--mobile-wallpapers-hd/) | [Оригинал ↗](https://github.com/markcc06/mobile-wallpapers-hd) |
-| [michaelScopic / Wallpapers](./michaelScopic--Wallpapers/) | [Оригинал ↗](https://github.com/michaelScopic/Wallpapers) |
-| [MilesCorporate / The-Wallpaper-Collection](./MilesCorporate--The-Wallpaper-Collection/) | [Оригинал ↗](https://github.com/MilesCorporate/The-Wallpaper-Collection) |
-| [mut-ex / wallpapers](./mut-ex--wallpapers/) | [Оригинал ↗](https://github.com/mut-ex/wallpapers) |
-| [muzei / muzei](./muzei--muzei/) | [Оригинал ↗](https://github.com/muzei/muzei) |
-| [Mvcvalli / mobile-wallpapers](./Mvcvalli--mobile-wallpapers/) | [Оригинал ↗](https://github.com/Mvcvalli/mobile-wallpapers) |
-| [mylinuxforwork / wallpaper](./mylinuxforwork--wallpaper/) | [Оригинал ↗](https://github.com/mylinuxforwork/wallpaper) |
-| [nevil-ing / AnimeInk-Anime-WallPaper](./nevil-ing--AnimeInk-Anime-WallPaper/) | [Оригинал ↗](https://github.com/nevil-ing/AnimeInk-Anime-WallPaper) |
-| [Nix3l / wallpapers](./Nix3l--wallpapers/) | [Оригинал ↗](https://github.com/Nix3l/wallpapers) |
-| [obrotowy / wallpapers-mobile](./obrotowy--wallpapers-mobile/) | [Оригинал ↗](https://github.com/obrotowy/wallpapers-mobile) |
-| [orangci / walls-catppuccin-mocha](./orangci--walls-catppuccin-mocha/) | [Оригинал ↗](https://github.com/orangci/walls-catppuccin-mocha) |
-| [pop-os / wallpapers](./pop-os--wallpapers/) | [Оригинал ↗](https://github.com/pop-os/wallpapers) |
-| [raven2cz / public-wallpapers](./raven2cz--public-wallpapers/) | [Оригинал ↗](https://github.com/raven2cz/public-wallpapers) |
-| [Reborn-Android-Live-Wallpapers / RE-Android-Live-Wallpapers](./Reborn-Android-Live-Wallpapers--RE-Android-Live-Wallpapers/) | [Оригинал ↗](https://github.com/Reborn-Android-Live-Wallpapers/RE-Android-Live-Wallpapers) |
-| [Samyc2002 / Anime-Wallpapers](./Samyc2002--Anime-Wallpapers/) | [Оригинал ↗](https://github.com/Samyc2002/Anime-Wallpapers) |
-| [sayimburak / wallpapers](./sayimburak--wallpapers/) | [Оригинал ↗](https://github.com/sayimburak/wallpapers) |
-| [sewergweller / walls](./sewergweller--walls/) | [Оригинал ↗](https://github.com/sewergweller/walls) |
-| [SleepyCatHey / CozyPixels](./SleepyCatHey--CozyPixels/) | [Оригинал ↗](https://github.com/SleepyCatHey/CozyPixels) |
-| [SNIPPIK / wallpapers](./SNIPPIK--wallpapers/) | [Оригинал ↗](https://github.com/SNIPPIK/wallpapers) |
-| [Tekkwn1 / Reph-Android-Wallpapers-Port](./Tekkwn1--Reph-Android-Wallpapers-Port/) | [Оригинал ↗](https://github.com/Tekkwn1/Reph-Android-Wallpapers-Port) |
-| [ThePrimeagen / anime](./ThePrimeagen--anime/) | [Оригинал ↗](https://github.com/ThePrimeagen/anime) |
-| [theUnixe / 4K-Wallpaper](./theUnixe--4K-Wallpaper/) | [Оригинал ↗](https://github.com/theUnixe/4K-Wallpaper) |
-| [Vishwajith-Shettigar / Anime-Wallpapers-Android](./Vishwajith-Shettigar--Anime-Wallpapers-Android/) | [Оригинал ↗](https://github.com/Vishwajith-Shettigar/Anime-Wallpapers-Android) |
-| [vyrx-dev / Wallpapers](./vyrx-dev--Wallpapers/) | [Оригинал ↗](https://github.com/vyrx-dev/Wallpapers) |
-| [WaifuPX-DG / WaifuPX](./WaifuPX-DG--WaifuPX/) | [Оригинал ↗](https://github.com/WaifuPX-DG/WaifuPX) |
-| [whoisYoges / lwalpapers](./whoisYoges--lwalpapers/) | [Оригинал ↗](https://github.com/whoisYoges/lwalpapers) |
-| [yuripreparatore / Studio-Ghibli-Nord-Wallpapers](./yuripreparatore--Studio-Ghibli-Nord-Wallpapers/) | [Оригинал ↗](https://github.com/yuripreparatore/Studio-Ghibli-Nord-Wallpapers) |
-| [zhichaoh / catppuccin-wallpapers](./zhichaoh--catppuccin-wallpapers/) | [Оригинал ↗](https://github.com/zhichaoh/catppuccin-wallpapers) |
+| [0Crazy-0 / walls](./0Crazy-0--walls/) | [Original ↗](https://github.com/0Crazy-0/walls) |
+| [Abhi-audemars / AnimeWalls](./Abhi-audemars--AnimeWalls/) | [Original ↗](https://github.com/Abhi-audemars/AnimeWalls) |
+| [AlexandrosLiaskos / Awesome_Wallpapers](./AlexandrosLiaskos--Awesome_Wallpapers/) | [Original ↗](https://github.com/AlexandrosLiaskos/Awesome_Wallpapers) |
+| [ammargitham / WallFlow](./ammargitham--WallFlow/) | [Original ↗](https://github.com/ammargitham/WallFlow) |
+| [AngelJumbo / gruvbox-wallpapers](./AngelJumbo--gruvbox-wallpapers/) | [Original ↗](https://github.com/AngelJumbo/gruvbox-wallpapers) |
+| [anotherhadi / awesome-wallpapers](./anotherhadi--awesome-wallpapers/) | [Original ↗](https://github.com/anotherhadi/awesome-wallpapers) |
+| [Asthetic / AnimeBackgrounds](./Asthetic--AnimeBackgrounds/) | [Original ↗](https://github.com/Asthetic/AnimeBackgrounds) |
+| [Axenide / Wallpapers](./Axenide--Wallpapers/) | [Original ↗](https://github.com/Axenide/Wallpapers) |
+| [b4skyx / dotfiles](./b4skyx--dotfiles/) | [Original ↗](https://github.com/b4skyx/dotfiles) |
+| [D3Ext / aesthetic-wallpapers](./D3Ext--aesthetic-wallpapers/) | [Original ↗](https://github.com/D3Ext/aesthetic-wallpapers) |
+| [dconnolly / chromecast-backgrounds](./dconnolly--chromecast-backgrounds/) | [Original ↗](https://github.com/dconnolly/chromecast-backgrounds) |
+| [deadduck-09 / FireWalls](./deadduck-09--FireWalls/) | [Original ↗](https://github.com/deadduck-09/FireWalls) |
+| [DenverCoder1 / minimalistic-wallpaper-collection](./DenverCoder1--minimalistic-wallpaper-collection/) | [Original ↗](https://github.com/DenverCoder1/minimalistic-wallpaper-collection) |
+| [dharmx / walls](./dharmx--walls/) | [Original ↗](https://github.com/dharmx/walls) |
+| [djhanus / wallpaper-collection](./djhanus--wallpaper-collection/) | [Original ↗](https://github.com/djhanus/wallpaper-collection) |
+| [dpejoh / awesome-wallpapers](./dpejoh--awesome-wallpapers/) | [Original ↗](https://github.com/dpejoh/awesome-wallpapers) |
+| [dusklinux / images](./dusklinux--images/) | [Original ↗](https://github.com/dusklinux/images) |
+| [elementary / wallpapers](./elementary--wallpapers/) | [Original ↗](https://github.com/elementary/wallpapers) |
+| [fenggit / phwalls-wallpapers](./fenggit--phwalls-wallpapers/) | [Original ↗](https://github.com/fenggit/phwalls-wallpapers) |
+| [fr0st-xyz / wallz](./fr0st-xyz--wallz/) | [Original ↗](https://github.com/fr0st-xyz/wallz) |
+| [FrenzyExists / wallpapers](./FrenzyExists--wallpapers/) | [Original ↗](https://github.com/FrenzyExists/wallpapers) |
+| [gh0stzk / dotfiles](./gh0stzk--dotfiles/) | [Original ↗](https://github.com/gh0stzk/dotfiles) |
+| [Hash-Studios / Prism](./Hash-Studios--Prism/) | [Original ↗](https://github.com/Hash-Studios/Prism) |
+| [ISCARI0TXD / dotfiles-and-wallpapers](./ISCARI0TXD--dotfiles-and-wallpapers/) | [Original ↗](https://github.com/ISCARI0TXD/dotfiles-and-wallpapers) |
+| [ItsTerm1n4l / Wallpapers](./ItsTerm1n4l--Wallpapers/) | [Original ↗](https://github.com/ItsTerm1n4l/Wallpapers) |
+| [Joao2Pereira1 / Wallpapers](./Joao2Pereira1--Wallpapers/) | [Original ↗](https://github.com/Joao2Pereira1/Wallpapers) |
+| [JoshuaThadi / Wall-E-Desk](./JoshuaThadi--Wall-E-Desk/) | [Original ↗](https://github.com/JoshuaThadi/Wall-E-Desk) |
+| [kitsunebishi / Wallpapers](./kitsunebishi--Wallpapers/) | [Original ↗](https://github.com/kitsunebishi/Wallpapers) |
+| [krishna4a6av / Wallpapers](./krishna4a6av--Wallpapers/) | [Original ↗](https://github.com/krishna4a6av/Wallpapers) |
+| [limhenry / earthview](./limhenry--earthview/) | [Original ↗](https://github.com/limhenry/earthview) |
+| [linuxdotexe / nordic-wallpapers](./linuxdotexe--nordic-wallpapers/) | [Original ↗](https://github.com/linuxdotexe/nordic-wallpapers) |
+| [logicyugi / Backgrounds](./logicyugi--Backgrounds/) | [Original ↗](https://github.com/logicyugi/Backgrounds) |
+| [lordofhunger / wallpapers](./lordofhunger--wallpapers/) | [Original ↗](https://github.com/lordofhunger/wallpapers) |
+| [LpCodes / wallpaper](./LpCodes--wallpaper/) | [Original ↗](https://github.com/LpCodes/wallpaper) |
+| [Majestic9169 / wallpapers](./Majestic9169--wallpapers/) | [Original ↗](https://github.com/Majestic9169/wallpapers) |
+| [makccr / wallpapers](./makccr--wallpapers/) | [Original ↗](https://github.com/makccr/wallpapers) |
+| [markcc06 / mobile-wallpapers-hd](./markcc06--mobile-wallpapers-hd/) | [Original ↗](https://github.com/markcc06/mobile-wallpapers-hd) |
+| [michaelScopic / Wallpapers](./michaelScopic--Wallpapers/) | [Original ↗](https://github.com/michaelScopic/Wallpapers) |
+| [MilesCorporate / The-Wallpaper-Collection](./MilesCorporate--The-Wallpaper-Collection/) | [Original ↗](https://github.com/MilesCorporate/The-Wallpaper-Collection) |
+| [mut-ex / wallpapers](./mut-ex--wallpapers/) | [Original ↗](https://github.com/mut-ex/wallpapers) |
+| [muzei / muzei](./muzei--muzei/) | [Original ↗](https://github.com/muzei/muzei) |
+| [Mvcvalli / mobile-wallpapers](./Mvcvalli--mobile-wallpapers/) | [Original ↗](https://github.com/Mvcvalli/mobile-wallpapers) |
+| [mylinuxforwork / wallpaper](./mylinuxforwork--wallpaper/) | [Original ↗](https://github.com/mylinuxforwork/wallpaper) |
+| [nevil-ing / AnimeInk-Anime-WallPaper](./nevil-ing--AnimeInk-Anime-WallPaper/) | [Original ↗](https://github.com/nevil-ing/AnimeInk-Anime-WallPaper) |
+| [Nix3l / wallpapers](./Nix3l--wallpapers/) | [Original ↗](https://github.com/Nix3l/wallpapers) |
+| [obrotowy / wallpapers-mobile](./obrotowy--wallpapers-mobile/) | [Original ↗](https://github.com/obrotowy/wallpapers-mobile) |
+| [orangci / walls-catppuccin-mocha](./orangci--walls-catppuccin-mocha/) | [Original ↗](https://github.com/orangci/walls-catppuccin-mocha) |
+| [pop-os / wallpapers](./pop-os--wallpapers/) | [Original ↗](https://github.com/pop-os/wallpapers) |
+| [raven2cz / public-wallpapers](./raven2cz--public-wallpapers/) | [Original ↗](https://github.com/raven2cz/public-wallpapers) |
+| [Reborn-Android-Live-Wallpapers / RE-Android-Live-Wallpapers](./Reborn-Android-Live-Wallpapers--RE-Android-Live-Wallpapers/) | [Original ↗](https://github.com/Reborn-Android-Live-Wallpapers/RE-Android-Live-Wallpapers) |
+| [Samyc2002 / Anime-Wallpapers](./Samyc2002--Anime-Wallpapers/) | [Original ↗](https://github.com/Samyc2002/Anime-Wallpapers) |
+| [sayimburak / wallpapers](./sayimburak--wallpapers/) | [Original ↗](https://github.com/sayimburak/wallpapers) |
+| [sewergweller / walls](./sewergweller--walls/) | [Original ↗](https://github.com/sewergweller/walls) |
+| [SleepyCatHey / CozyPixels](./SleepyCatHey--CozyPixels/) | [Original ↗](https://github.com/SleepyCatHey/CozyPixels) |
+| [SNIPPIK / wallpapers](./SNIPPIK--wallpapers/) | [Original ↗](https://github.com/SNIPPIK/wallpapers) |
+| [Tekkwn1 / Reph-Android-Wallpapers-Port](./Tekkwn1--Reph-Android-Wallpapers-Port/) | [Original ↗](https://github.com/Tekkwn1/Reph-Android-Wallpapers-Port) |
+| [ThePrimeagen / anime](./ThePrimeagen--anime/) | [Original ↗](https://github.com/ThePrimeagen/anime) |
+| [theUnixe / 4K-Wallpaper](./theUnixe--4K-Wallpaper/) | [Original ↗](https://github.com/theUnixe/4K-Wallpaper) |
+| [Vishwajith-Shettigar / Anime-Wallpapers-Android](./Vishwajith-Shettigar--Anime-Wallpapers-Android/) | [Original ↗](https://github.com/Vishwajith-Shettigar/Anime-Wallpapers-Android) |
+| [vyrx-dev / Wallpapers](./vyrx-dev--Wallpapers/) | [Original ↗](https://github.com/vyrx-dev/Wallpapers) |
+| [WaifuPX-DG / WaifuPX](./WaifuPX-DG--WaifuPX/) | [Original ↗](https://github.com/WaifuPX-DG/WaifuPX) |
+| [whoisYoges / lwalpapers](./whoisYoges--lwalpapers/) | [Original ↗](https://github.com/whoisYoges/lwalpapers) |
+| [yuripreparatore / Studio-Ghibli-Nord-Wallpapers](./yuripreparatore--Studio-Ghibli-Nord-Wallpapers/) | [Original ↗](https://github.com/yuripreparatore/Studio-Ghibli-Nord-Wallpapers) |
+| [zhichaoh / catppuccin-wallpapers](./zhichaoh--catppuccin-wallpapers/) | [Original ↗](https://github.com/zhichaoh/catppuccin-wallpapers) |
 
 </details>
 
-[История импорта](https://github.com/skrepka56/all-wallpeper/actions/workflows/import.yml) · [Как устроен импорт](./.github/workflows/import.yml)
+[Import history](https://github.com/skrepka56/all-wallpeper/actions/workflows/import.yml) · [How the import works](./.github/workflows/import.yml)
 
-## Авторы и использование
+## Credits and usage
 
-Условия использования зависят от источника. Перед публикацией изображения проверьте лицензию и указания автора в соответствующем проекте. Если нашли ошибку в авторстве или хотите убрать материал, [создайте обращение](https://github.com/skrepka56/all-wallpeper/issues/new) и приложите ссылки на файл и первоисточник.
+Usage terms vary by source. Before publishing an image, check the license and the creator's guidelines in the corresponding project. If you find an attribution error or would like material removed, [open an issue](https://github.com/skrepka56/all-wallpeper/issues/new) and include links to the file and its original source.
