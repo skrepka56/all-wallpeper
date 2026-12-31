@@ -1,17 +1,22 @@
-name: Import files
+name: Resume wallpaper import
 on:
   push:
+    branches: [resume-wallpapers]
     paths: ['.github/workflows/import.yml']
-  workflow_dispatch:
 permissions:
   contents: write
-concurrency: import-files
+concurrency:
+  group: import-files
+  cancel-in-progress: false
 jobs:
-  copy:
+  part1:
     runs-on: ubuntu-latest
     timeout-minutes: 300
-    steps:
-      - name: Copy repository snapshots in batches
+    outputs:
+      done: ${{ steps.copy.outputs.done }}
+    steps: &copy_steps
+      - id: copy
+        name: Resume from main
         shell: python
         env:
           TOKEN: ${{ github.token }}
@@ -136,8 +141,19 @@ jobs:
               tmp.cleanup()
               start()
           start()
+          last=git('log','-1','--format=%s',parent).decode()
+          source=last.partition(' files through ')[2]
+          first=sources.index(source)+1 if source in sources else 1
+          print('Resuming at source',first,'tracked paths',len(existing),flush=True)
+          deadline=time.monotonic()+270*60
           failed=[]
           for i,repo in enumerate(sources,1):
+              if i<first: continue
+              if time.monotonic()>deadline:
+                  flush()
+                  print('Checkpoint reached. Continuing in next job.',flush=True)
+                  if os.environ['GITHUB_JOB']=='part4' or failed: raise SystemExit('Incomplete import: check job logs')
+                  raise SystemExit(0)
               print(i,repo,flush=True)
               for attempt in range(5):
                   try:
@@ -163,12 +179,39 @@ jobs:
                       break
                   except (OSError,tarfile.TarError,EOFError,http.client.HTTPException,zlib.error) as e:
                       print('Read failure',repo,attempt+1,type(e).__name__,flush=True)
-                      if attempt==4: failed.append(repo+' '+type(e).__name__)
+                      if attempt==4:
+                          print('Skipped after retries',repo,flush=True)
+                          failed.append(repo+' '+type(e).__name__)
                       else: time.sleep(5*(attempt+1))
-              if size>500000000 or i==4: flush()
+              if size>500000000: flush()
               print('Tracked files including pending batch',len(existing),flush=True)
           flush()
           with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as report:
               print('Total tracked paths:',len(existing)-1,'Exceptions:',len(failed),file=report)
               for item in failed[:2000]: print('    '+item,file=report)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as out: print('done=yes',file=out)
           if failed: raise SystemExit('See import exceptions in summary')
+  part2:
+    needs: part1
+    if: ${{ !cancelled() && needs.part1.result != 'skipped' && needs.part1.outputs.done != 'yes' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    outputs:
+      done: ${{ steps.copy.outputs.done }}
+    steps: *copy_steps
+  part3:
+    needs: part2
+    if: ${{ !cancelled() && needs.part2.result != 'skipped' && needs.part2.outputs.done != 'yes' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    outputs:
+      done: ${{ steps.copy.outputs.done }}
+    steps: *copy_steps
+  part4:
+    needs: part3
+    if: ${{ !cancelled() && needs.part3.result != 'skipped' && needs.part3.outputs.done != 'yes' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    outputs:
+      done: ${{ steps.copy.outputs.done }}
+    steps: *copy_steps
