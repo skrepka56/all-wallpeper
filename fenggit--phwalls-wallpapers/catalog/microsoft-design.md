@@ -1,0 +1,47 @@
+# Microsoft Design Stock Wallpapers — Full Model & Resolution Index
+
+[← All Brands (English)](../README.md) · [返回总目录 (简体中文)](../README.zh-CN.md) · [Browse Microsoft Design on PhWalls →](https://phwalls.com/en/desktop/microsoft-design) · [中文页面 →](https://phwalls.com/zh/desktop/microsoft-design)
+
+> Official built-in wallpapers for **Microsoft Design** (Microsoft Design) archived on [PhWalls](https://phwalls.com). All files are free to preview and download in original quality without watermarks.
+
+- **Static collections**: 33 (228 wallpapers)
+- **Live collections**: 0 (0 videos)
+- **Last synced**: 2026-11-28
+
+## Static Stock Wallpapers
+
+| Device / Collection | Release | Count | Original Resolution | Formats | PhWalls Link |
+|---|---|---:|---|---|---|
+| Microsoft Windows Insider 12th-year anniversary | 2026/10 | 10 | 4000×4000 | PNG | [EN](https://phwalls.com/en/desktop/wallpapers/microsoft-design/microsoft-windows-insider-12th-year-anniversary) / [中文](https://phwalls.com/zh/desktop/wallpapers/microsoft-design/microsoft-windows-insider-12th-year-anniversary) |
+| Microsoft Flower Dreams | 2025/12/04 | 4 | 1919×1080 | JPG | [EN](https://phwalls.com/en/desktop/wallpapers/microsoft-design/microsoft-flower-dreams) / [中文](https://phwalls.com/zh/desktop/wallpapers/microsoft-design/microsoft-flower-dreams) |
+| Microsoft Opaline | 2025/12 | 10 | 5000×2813, 3840×2160 | JPG | [EN](https://phwalls.com/en/desktop/wallpapers/microsoft-design/microsoft-opaline) / [中文](https://phwalls.com/zh/desktop/wallpapers/microsoft-design/microsoft-opaline) |
+| Microsoft Cosmos Dreams | 2025/11/19 | 4 | 3840×2160 | JPG | [EN](https://phwalls.com/en/desktop/wallpapers/microsoft-design/microsoft-cosmos-dreams) / [中文](https://phwalls.com/zh/desktop/wallpapers/microsoft-design/microsoft-cosmos-dreams) |
+| Microsoft Halo Drift | 2025/11/19 | 4 | 3840×2160 | JPG | [EN](https://phwalls.com/en/desktop/wallpapers/microsoft-design/microsoft-halo-drift) / [中文](https://phwalls.com/zh/desktop/wallpapers/microsoft-design/microsoft-halo-drift) |
+| Microsoft Little Universe | 2025/11/19 | 4 | 3840×2160 | JPG | [EN](https://phwalls.com/en/desktop/wallpapers/microsoft-design/microsoft-little-universe) / [中文](https://phwalls.com/zh/desktop/wallpapers/microsoft-design/microsoft-little-universe) |
+| Microsoft Geometric Tales | 2025/11/17 | 4 | 3840×2161, 3680×2161 | JPG | [EN](https://phwalls.com/en/desktop/wallpapers/microsoft-design/microsoft-geometric-tales) / [中文](https://phwalls.com/zh/desktop/wallpapers/microsoft-design/microsoft-geometric-tales) |
+| Microsoft Neon Dreams | 2025/11/17 | 4 | 3840×2160 | JPG | [EN](https://phwalls.com/en/desktop/wallpapers/microsoft-design/microsoft-neon-dreams) / [中文](https://phwalls.com/zh/desktop/wallpapers/microsoft-design/microsoft-neon-dreams) |
+| Microsoft Shifting Horizons | 2025/11/13 | 4 | 3680×2160 | JPG | [EN](https://phwalls.com/en/desktop/wallpapers/microsoft-design/microsoft-shifting-horizons) / [中文](https://phwalls.com/zh/desktop/wallpapers/microsoft-design/microsoft-shifting-horizons) |
+| Microsoft Blooming Dimensions | 2025/11/11 | 4 | 3680×2161 | JPG | [EN](https://phwalls.com/en/desktop/wallpapers/microsoft-design/microsoft-blooming-dimensions) / [中文](https://phwalls.com/zh/desktop/wallpapers/microsoft-design/microsoft-blooming-dimensions) |
+| Microsoft Dreamscapes | 2025/11/11 | 4 | 3840×2161, 3680×2161, 3680×2160 | JPG | [EN](https://phwalls.com/en/desktop/wallpapers/microsoft-design/microsoft-dreamscapes) / [中文](https://phwalls.com/zh/desktop/wallpapers/microsoft-design/microsoft-dreamscapes) |
+| Microsoft Hues of Nature | 2025/11/11 | 4 | 3840×2160 | JPG | [EN](https://phwalls.com/en/desktop/wallpapers/microsoft-design/microsoft-hues-of-nature) / [中文](https://phwalls.com/zh/desktop/wallpapers/microsoft-design/microsoft-hues-of-nature) |
+| Microsoft Luminous Flow | 2025/11/11 | 4 | 3680×2160 | JPG | [EN](https://phwalls.com/en/desktop/wallpapers/microsoft-design/microsoft-luminous-flow) / [中文](https://phwalls.com/zh/desktop/wallpapers/microsoft-design/microsoft-luminous-flow) |
+| Microsoft Windows Insider Program 11-year Anniversary | 2025/10 | 4 | 3840×3840, 2560×1707 | PNG | [EN](https://phwalls.com/en/desktop/wallpapers/microsoft-design/microsoft-windows-insider-program-11-year-anniversary) / [中文](https://phwalls.com/zh/desktop/wallpapers/microsoft-design/microsoft-windows-insider-program-11-year-anniversary) |
+| Microsoft 365 Vision | 2025/08 | 1 | 3840×2160 | JPG | [EN](https://phwalls.com/en/desktop/wallpapers/microsoft-design/microsoft-365-vision) / [中文](https://phwalls.com/zh/desktop/wallpapers/microsoft-design/microsoft-365-vision) |
+| Microsoft Copilot App | 2025/08 | 1 | 4000×2251 | PNG | [EN](https://phwalls.com/en/desktop/wallpapers/microsoft-design/microsoft-copilot-app) / [中文](https://phwalls.com/zh/desktop/wallpapers/microsoft-design/microsoft-copilot-app) |
+| Microsoft Fluent UI | 2025/08 | 1 | 3840×2860 | PNG | [EN](https://phwalls.com/en/desktop/wallpapers/microsoft-design/microsoft-fluent-ui) / [中文](https://phwalls.com/zh/desktop/wallpapers/microsoft-design/microsoft-fluent-ui) |
+| Microsoft Horizons | 2025/08 | 10 | 4000×2250, 3840×2160 | PNG | [EN](https://phwalls.com/en/desktop/wallpapers/microsoft-design/microsoft-horizons) / [中文](https://phwalls.com/zh/desktop/wallpapers/microsoft-design/microsoft-horizons) |
+| Microsoft Icon Systems Celebration | 2025/08 | 6 | 3840×2160, 2784×1800, 1080×2220 (+1 more) | JPG | [EN](https://phwalls.com/en/desktop/wallpapers/microsoft-design/microsoft-icon-systems-celebration) / [中文](https://phwalls.com/zh/desktop/wallpapers/microsoft-design/microsoft-icon-systems-celebration) |
+| Microsoft Nostalgic Scenes | 2025/08 | 4 | 4089×2726 | JPG | [EN](https://phwalls.com/en/desktop/wallpapers/microsoft-design/microsoft-nostalgic-scenes) / [中文](https://phwalls.com/zh/desktop/wallpapers/microsoft-design/microsoft-nostalgic-scenes) |
+| Microsoft Windows 11 Themes | 2025/08 | 12 | 3840×2400 | PNG | [EN](https://phwalls.com/en/desktop/wallpapers/microsoft-design/microsoft-windows-11-themes) / [中文](https://phwalls.com/zh/desktop/wallpapers/microsoft-design/microsoft-windows-11-themes) |
+| Microsoft Windows Fluent Emoji | 2025/08 | 15 | 3840×2160 | JPG | [EN](https://phwalls.com/en/desktop/wallpapers/microsoft-design/microsoft-windows-fluent-emoji) / [中文](https://phwalls.com/zh/desktop/wallpapers/microsoft-design/microsoft-windows-fluent-emoji) |
+| Microsoft Windows From Around The World | 2025/08 | 8 | 8436×4745, 7008×4672, 6774×4492 (+5 more) | JPG | [EN](https://phwalls.com/en/desktop/wallpapers/microsoft-design/microsoft-windows-from-around-the-world) / [中文](https://phwalls.com/zh/desktop/wallpapers/microsoft-design/microsoft-windows-from-around-the-world) |
+| Microsoft Windows Insider Program 10-year Anniversary | 2025/08 | 4 | 3840×2160, 3840×1600 | PNG | [EN](https://phwalls.com/en/desktop/wallpapers/microsoft-design/microsoft-windows-insider-program-10-year-anniversary) / [中文](https://phwalls.com/zh/desktop/wallpapers/microsoft-design/microsoft-windows-insider-program-10-year-anniversary) |
+| Microsoft Pride 2025 | 2025/06 | 22 | 3840×2160, 1440×3040 | JPG | [EN](https://phwalls.com/en/desktop/wallpapers/microsoft-design/microsoft-pride-2025) / [中文](https://phwalls.com/zh/desktop/wallpapers/microsoft-design/microsoft-pride-2025) |
+| Microsoft's 50th Anniversary | 2025/04 | 16 | 3840×2160, 3468×1440, 3440×1400 | JPG | [EN](https://phwalls.com/en/desktop/wallpapers/microsoft-design/microsoft-s-50th-anniversary) / [中文](https://phwalls.com/zh/desktop/wallpapers/microsoft-design/microsoft-s-50th-anniversary) |
+| Microsoft Ethereal Motion Dark Mode | 2025/02 | 5 | 3680×2160 | PNG | [EN](https://phwalls.com/en/desktop/wallpapers/microsoft-design/microsoft-ethereal-motion-dark-mode) / [中文](https://phwalls.com/zh/desktop/wallpapers/microsoft-design/microsoft-ethereal-motion-dark-mode) |
+| Microsoft Ethereal Motion Light Mode | 2025/02 | 5 | 3680×2160 | PNG | [EN](https://phwalls.com/en/desktop/wallpapers/microsoft-design/microsoft-ethereal-motion-light-mode) / [中文](https://phwalls.com/zh/desktop/wallpapers/microsoft-design/microsoft-ethereal-motion-light-mode) |
+| Microsoft Immersive Hues | 2025/02 | 8 | 3680×2160 | PNG | [EN](https://phwalls.com/en/desktop/wallpapers/microsoft-design/microsoft-immersive-hues) / [中文](https://phwalls.com/zh/desktop/wallpapers/microsoft-design/microsoft-immersive-hues) |
+| Microsoft Fluid Textures | 2025/01 | 14 | 3840×2160 | PNG | [EN](https://phwalls.com/en/desktop/wallpapers/microsoft-design/microsoft-fluid-textures) / [中文](https://phwalls.com/zh/desktop/wallpapers/microsoft-design/microsoft-fluid-textures) |
+| Microsoft Abstract Dreamscapes | 2024/12 | 10 | 3680×2160 | PNG | [EN](https://phwalls.com/en/desktop/wallpapers/microsoft-design/microsoft-abstract-dreamscapes) / [中文](https://phwalls.com/zh/desktop/wallpapers/microsoft-design/microsoft-abstract-dreamscapes) |
+| Microsoft Abstract Dreamscapes Mobile | 2024/12 | 10 | 1125×2436 | PNG | [EN](https://phwalls.com/en/desktop/wallpapers/microsoft-design/microsoft-abstract-dreamscapes-mobile) / [中文](https://phwalls.com/zh/desktop/wallpapers/microsoft-design/microsoft-abstract-dreamscapes-mobile) |
+| Microsoft Surface | 2019/10/02 | 8 | 3840×2561, 3840×2560, 3840×2556 | JPG | [EN](https://phwalls.com/en/desktop/wallpapers/microsoft-design/microsoft-surface) / [中文](https://phwalls.com/zh/desktop/wallpapers/microsoft-design/microsoft-surface) |
