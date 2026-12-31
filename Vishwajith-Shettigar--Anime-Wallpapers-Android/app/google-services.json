@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "349687044166",
+    "project_id": "animewallpaper-bf2ca",
+    "storage_bucket": "animewallpaper-bf2ca.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:349687044166:android:422d531d8661e2f09fd247",
+        "android_client_info": {
+          "package_name": "lyka.anime.animewallpapers"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDAumfyIb2Mq0pCBz_P-JeUhmGZC8_pMRc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:349687044166:android:faea542275f6fa139fd247",
+        "android_client_info": {
+          "package_name": "lyka.aot.aotwallpaper"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDAumfyIb2Mq0pCBz_P-JeUhmGZC8_pMRc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
