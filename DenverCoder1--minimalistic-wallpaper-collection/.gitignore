@@ -1,0 +1,6 @@
+.vscode
+.vercel
+.env
+.venv
+.env*
+config.php
