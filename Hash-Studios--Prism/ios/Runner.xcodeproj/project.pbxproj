@@ -1,0 +1,1702 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 54;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0B704B4F4DBF6A607C2962CE /* PrismMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EDBBD0CEBAAD971688C94D8 /* PrismMark.swift */; };
+		0D12AE98E5A25E988D68E999 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4628189A894BF46B5FBE9C14 /* ShareViewController.swift */; };
+		0E6B440C28BE8144826905CE /* PrismLiveActivityHostApiImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22E99657F3D782CFA81804A0 /* PrismLiveActivityHostApiImpl.swift */; };
+		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
+		22D28F7ADFF30AE628F367E5 /* PrismWidgetCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5582AD0CC007DF7E42C5C4F3 /* PrismWidgetCore.swift */; };
+		247AA6605A492FE9D33F4563 /* ReviewQueueLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78682323619092F262F63F1F /* ReviewQueueLiveActivity.swift */; };
+		25711A4F081F5FB1EB5F519B /* AdServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5C9AAA1AFE82CD3123009E47 /* AdServices.framework */; };
+		331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 331C807B294A618700263BE5 /* RunnerTests.swift */; };
+		33B8471D0232D1076D2037EE /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BEC6D556129DD921EECC2EB0 /* UIKit.framework */; };
+		3AF4C0821EECAF8B91C9CBDE /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3989A2E1A49DA0972F2F073F /* Foundation.framework */; };
+		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
+		49A21DC6CD01AA904EFEC06A /* ShareInboxTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D45DA01E3240B6D94B1BC080 /* ShareInboxTests.swift */; };
+		58A9A7D3A843CF5745C6B7AA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CF67332C1B25AC39C6E79175 /* Assets.xcassets */; };
+		5920794BCC4D452375CFB024 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 69F98FAB8A6E03272F13AD94 /* SwiftUI.framework */; };
+		61BE7685064569FC040D6D4F /* PrismLiveActivityApi.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ADD13323370451410076B0B /* PrismLiveActivityApi.swift */; };
+		678DAE84DEDA8AAE691AF970 /* PrismReviewAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = D285CB7BFFB13C4D115A97AD /* PrismReviewAttributes.swift */; };
+		69F750A8DD2FBCA0F7253C4A /* PrismReviewAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = D285CB7BFFB13C4D115A97AD /* PrismReviewAttributes.swift */; };
+		6AA412212685AF60DAEDFC11 /* AiGenerationLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29EA2745B3B0919540277FF5 /* AiGenerationLiveActivity.swift */; };
+		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
+		7AA5A798A95327B6E16B7061 /* ShareInbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49E63EB71A2583C9DE2EEA18 /* ShareInbox.swift */; };
+		80829770FEAECBC54B91620E /* PushImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52958DD6875B7C58E1AE24B1 /* PushImage.swift */; };
+		8A08C38E0108F7BB1C02CF07 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B214F81AAFD36B14DFF576AF /* Localizable.xcstrings */; };
+		8D0E75540C2C7F0C27CC937D /* PrismAiGenerationAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A531019312F124499790F0E /* PrismAiGenerationAttributes.swift */; };
+		905157478EC0231A913BB5D5 /* PrismShortcutWallpaperFallback.swift in Sources */ = {isa = PBXBuildFile; fileRef = A22B00142F00000200B2B2B2 /* PrismShortcutWallpaperFallback.swift */; };
+		957BC8598CFA267F41AEA57A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 19F697B24D4B7DAE3DBDB7A3 /* PrivacyInfo.xcprivacy */; };
+		97C146FC1CF9000F007C117D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FA1CF9000F007C117D /* Main.storyboard */; };
+		97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FD1CF9000F007C117D /* Assets.xcassets */; };
+		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
+		9D3DD7B66D74A8585E9A417B /* PrismWidgetHostApiImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4BE3ACDAFB10356A5E2E91C /* PrismWidgetHostApiImpl.swift */; };
+		A11A00012F00000100A1A1A1 /* PrismMediaApi.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11A00032F00000100A1A1A1 /* PrismMediaApi.swift */; };
+		A11A00022F00000100A1A1A1 /* PrismMediaHostApiImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11A00042F00000100A1A1A1 /* PrismMediaHostApiImpl.swift */; };
+		A11A00112F00000100A1A1A1 /* PrismMediaFiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11A00122F00000100A1A1A1 /* PrismMediaFiles.swift */; };
+		A11A00132F00000100A1A1A1 /* MediaFixture.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11A00142F00000100A1A1A1 /* MediaFixture.swift */; };
+		A11A00152F00000100A1A1A1 /* MediaFilesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11A00162F00000100A1A1A1 /* MediaFilesTests.swift */; };
+		A22B00012F00000200B2B2B2 /* PrismShortcutFavourites.swift in Sources */ = {isa = PBXBuildFile; fileRef = A22B00022F00000200B2B2B2 /* PrismShortcutFavourites.swift */; };
+		A22B00032F00000200B2B2B2 /* PrismShortcutImageKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = A22B00042F00000200B2B2B2 /* PrismShortcutImageKind.swift */; };
+		A22B00052F00000200B2B2B2 /* PrismFirestoreREST.swift in Sources */ = {isa = PBXBuildFile; fileRef = A22B00062F00000200B2B2B2 /* PrismFirestoreREST.swift */; };
+		A22B00072F00000200B2B2B2 /* PrismShortcutWallpaperLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = A22B00082F00000200B2B2B2 /* PrismShortcutWallpaperLoader.swift */; };
+		A22B00092F00000200B2B2B2 /* GetPrismWallpaperIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = A22B000A2F00000200B2B2B2 /* GetPrismWallpaperIntent.swift */; };
+		A22B000B2F00000200B2B2B2 /* PrismShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = A22B000C2F00000200B2B2B2 /* PrismShortcuts.swift */; };
+		A22B000D2F00000200B2B2B2 /* PrismShortcutsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A22B000E2F00000200B2B2B2 /* PrismShortcutsTests.swift */; };
+		A22B00112F00000200B2B2B2 /* PrismShortcutLocalFileResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = A22B00122F00000200B2B2B2 /* PrismShortcutLocalFileResolver.swift */; };
+		A22B00132F00000200B2B2B2 /* PrismShortcutWallpaperFallback.swift in Sources */ = {isa = PBXBuildFile; fileRef = A22B00142F00000200B2B2B2 /* PrismShortcutWallpaperFallback.swift */; };
+		A33C00012F00000300C3C3C3 /* PrismAppIconApi.swift in Sources */ = {isa = PBXBuildFile; fileRef = A33C00032F00000300C3C3C3 /* PrismAppIconApi.swift */; };
+		A33C00022F00000300C3C3C3 /* PrismAppIconHostApiImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = A33C00042F00000300C3C3C3 /* PrismAppIconHostApiImpl.swift */; };
+		A44D00012F00000400D4D4D4 /* PrismShareApi.swift in Sources */ = {isa = PBXBuildFile; fileRef = A44D00032F00000400D4D4D4 /* PrismShareApi.swift */; };
+		A44D00022F00000400D4D4D4 /* PrismShareHostApiImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = A44D00042F00000400D4D4D4 /* PrismShareHostApiImpl.swift */; };
+		A48BE21768F58C734FE49EBC /* PrismWidgetApi.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAA7C1732C0AB38F7D41FF24 /* PrismWidgetApi.swift */; };
+		A55D00012F00000500D5D5D5 /* PrismTiltStream.swift in Sources */ = {isa = PBXBuildFile; fileRef = A55D00022F00000500D5D5D5 /* PrismTiltStream.swift */; };
+		A77E00012F00000700E7E7E7 /* PrismLivePhotoApi.swift in Sources */ = {isa = PBXBuildFile; fileRef = A77E00022F00000700E7E7E7 /* PrismLivePhotoApi.swift */; };
+		A77E00032F00000700E7E7E7 /* PrismLivePhotoHostApiImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = A77E00042F00000700E7E7E7 /* PrismLivePhotoHostApiImpl.swift */; };
+		A77E00052F00000700E7E7E7 /* PrismLivePhotoRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A77E00062F00000700E7E7E7 /* PrismLivePhotoRenderer.swift */; };
+		A77E00072F00000700E7E7E7 /* PrismLivePhotoExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A77E00082F00000700E7E7E7 /* PrismLivePhotoExporter.swift */; };
+		A77E00092F00000700E7E7E7 /* LivePhotoExportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A77E000A2F00000700E7E7E7 /* LivePhotoExportTests.swift */; };
+		AB12CD352F00FEED00A1B2C3 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = AB12CD342F00FEED00A1B2C3 /* PrivacyInfo.xcprivacy */; };
+		AD2CCAFA11662F0CCE3568CD /* PrismSharedInboxChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D096045A87D071EB4DD1A17 /* PrismSharedInboxChannel.swift */; };
+		B4368DB205ADE53330950D72 /* PrismWidgetCoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D78DB29DC77CCF28588E2FCB /* PrismWidgetCoreTests.swift */; };
+		B6EF627DD1DDCBD71AFC22B0 /* PrismAiGenerationAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A531019312F124499790F0E /* PrismAiGenerationAttributes.swift */; };
+		BD5CCF96EF293FB979BE693B /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 402416D25FFBC0715F0FF6D0 /* WidgetKit.framework */; };
+		BDEF4D482F75E279000D5834 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = BDEF4D472F75E279000D5834 /* AppIcon.icon */; };
+		C0C000012F00000500C0C0C0 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = C0C000032F00000500C0C0C0 /* Localizable.xcstrings */; };
+		C0C000022F00000500C0C0C0 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = C0C000042F00000500C0C0C0 /* InfoPlist.strings */; };
+		C15845A222C3C334C3EA4BB9 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 5B930EBC7C844BB5EBE88886 /* GoogleService-Info.plist */; };
+		C1792CBEAB162799AF6D105F /* PrismNotificationService.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 155D09353231B7290DE73394 /* PrismNotificationService.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		C5BCD2CDF49F4EBF8C439A46 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A8250CDAF72330F9342754DB /* Localizable.xcstrings */; };
+		C6FDAF8F3E6F51200CAE2E47 /* UniformTypeIdentifiers.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1B6B067CFFF8C340C7D18748 /* UniformTypeIdentifiers.framework */; };
+		C979720DC55F8C99FA40444A /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 337217B02AF3CD4A996392A7 /* Pods_Runner.framework */; };
+		CB3E6401A63B6A96BEAB208D /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9F9B19AE0168FB3A49296F8 /* NotificationService.swift */; };
+		CECE4458739EED2CAFD464F2 /* PrismLiveActivitiesBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D1498DCA8759FC2E88CED33 /* PrismLiveActivitiesBundle.swift */; };
+		CEFF9E09CE70A3A040DE016E /* PrismShareExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E1E09F10050AE6150EE98540 /* PrismShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		D066A1779F936B19675AF526 /* PrismWidgetCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5582AD0CC007DF7E42C5C4F3 /* PrismWidgetCore.swift */; };
+		D12B50137992C50AB14B6E98 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3989A2E1A49DA0972F2F073F /* Foundation.framework */; };
+		D50319D70041800FD6DC735E /* PrismFirestoreREST.swift in Sources */ = {isa = PBXBuildFile; fileRef = A22B00062F00000200B2B2B2 /* PrismFirestoreREST.swift */; };
+		D7264D905CF021C2B1B569EB /* ActivityKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B27066127D3E6E886F45F476 /* ActivityKit.framework */; };
+		D8F0A1B12F10000100C0FFEE /* PrismShortcutFolders.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8F0A1B22F10000100C0FFEE /* PrismShortcutFolders.swift */; };
+		D8F0A1B32F10000100C0FFEE /* PrismShortcutFoldersTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8F0A1B42F10000100C0FFEE /* PrismShortcutFoldersTests.swift */; };
+		D8F0A1B52F10000100C0FFEE /* AppShortcuts.strings in Resources */ = {isa = PBXBuildFile; fileRef = D8F0A1B62F10000100C0FFEE /* AppShortcuts.strings */; };
+		DBA3AC274F35537BDFB1D6A2 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3989A2E1A49DA0972F2F073F /* Foundation.framework */; };
+		DDB17E827C76FC1F4A04108E /* PrismLiveActivities.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A3D90DBEFE231CF039ED51FA /* PrismLiveActivities.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		E1DA00012F10000100C0FFEE /* PrismDayNight.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1DA00022F10000100C0FFEE /* PrismDayNight.swift */; };
+		E1DA00032F10000100C0FFEE /* PrismDayNightTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1DA00042F10000100C0FFEE /* PrismDayNightTests.swift */; };
+		E42E34F8F7F044770F4382FD /* PrismWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31B5CCC836A13CF431D095EE /* PrismWidgets.swift */; };
+		EDFEF042AE5A29766DF6F16E /* Pods_RunnerTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 902DE74569C91B07ADA011DE /* Pods_RunnerTests.framework */; };
+		F2994E14520BE67F49C2B8F2 /* ShareInbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49E63EB71A2583C9DE2EEA18 /* ShareInbox.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		05737953655E49171CE80CA5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 97C146E61CF9000F007C117D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EC85D29168918C98140EC6A7;
+			remoteInfo = PrismLiveActivities;
+		};
+		08D6E11D36DEA3ACB2E68297 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 97C146E61CF9000F007C117D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8425EA95C7F3C3B6A1528F5E;
+			remoteInfo = PrismShareExtension;
+		};
+		22EC426706064A10EFB363A8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 97C146E61CF9000F007C117D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 214D8EE0C66341B5BD805C1D;
+			remoteInfo = PrismNotificationService;
+		};
+		331C8085294A63A400263BE5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 97C146E61CF9000F007C117D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 97C146ED1CF9000F007C117D;
+			remoteInfo = Runner;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		37B6360FEE15EA3A2BA14054 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				DDB17E827C76FC1F4A04108E /* PrismLiveActivities.appex in Embed Foundation Extensions */,
+				C1792CBEAB162799AF6D105F /* PrismNotificationService.appex in Embed Foundation Extensions */,
+				CEFF9E09CE70A3A040DE016E /* PrismShareExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9705A1C41CF9048500538489 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GeneratedPluginRegistrant.h; sourceTree = "<group>"; };
+		1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GeneratedPluginRegistrant.m; sourceTree = "<group>"; };
+		155D09353231B7290DE73394 /* PrismNotificationService.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PrismNotificationService.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		19F697B24D4B7DAE3DBDB7A3 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		1B4AAFF0A9D8F70D4A85DE8A /* Pods-RunnerTests.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.profile.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.profile.xcconfig"; sourceTree = "<group>"; };
+		1B6B067CFFF8C340C7D18748 /* UniformTypeIdentifiers.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UniformTypeIdentifiers.framework; path = System/Library/Frameworks/UniformTypeIdentifiers.framework; sourceTree = SDKROOT; };
+		1D096045A87D071EB4DD1A17 /* PrismSharedInboxChannel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PrismSharedInboxChannel.swift; sourceTree = "<group>"; };
+		1D1D00012F000005001D1D1D /* id */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = id; path = id.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		22E99657F3D782CFA81804A0 /* PrismLiveActivityHostApiImpl.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PrismLiveActivityHostApiImpl.swift; sourceTree = "<group>"; };
+		29EA2745B3B0919540277FF5 /* AiGenerationLiveActivity.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AiGenerationLiveActivity.swift; sourceTree = "<group>"; };
+		2ADD13323370451410076B0B /* PrismLiveActivityApi.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PrismLiveActivityApi.swift; sourceTree = "<group>"; };
+		31B5CCC836A13CF431D095EE /* PrismWidgets.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PrismWidgets.swift; sourceTree = "<group>"; };
+		3201B58D5427FC4696D50443 /* PrismShareExtension.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = PrismShareExtension.entitlements; sourceTree = "<group>"; };
+		331C807B294A618700263BE5 /* RunnerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunnerTests.swift; sourceTree = "<group>"; };
+		331C8081294A63A400263BE5 /* RunnerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RunnerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		337217B02AF3CD4A996392A7 /* Pods_Runner.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Runner.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		3989A2E1A49DA0972F2F073F /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = AppFrameworkInfo.plist; path = Flutter/AppFrameworkInfo.plist; sourceTree = "<group>"; };
+		3D1498DCA8759FC2E88CED33 /* PrismLiveActivitiesBundle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PrismLiveActivitiesBundle.swift; sourceTree = "<group>"; };
+		3ED3690D0481676834D4338C /* PrismLiveActivities.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = PrismLiveActivities.entitlements; sourceTree = "<group>"; };
+		402416D25FFBC0715F0FF6D0 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		4628189A894BF46B5FBE9C14 /* ShareViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		484900012F00000500C0C0C0 /* hi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hi; path = hi.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		49E63EB71A2583C9DE2EEA18 /* ShareInbox.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShareInbox.swift; sourceTree = "<group>"; };
+		4A531019312F124499790F0E /* PrismAiGenerationAttributes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PrismAiGenerationAttributes.swift; sourceTree = "<group>"; };
+		4DD029782933C8F28EAC5A08 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		4FA6A81A40904B6A1196A994 /* Pods-RunnerTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debug.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debug.xcconfig"; sourceTree = "<group>"; };
+		52958DD6875B7C58E1AE24B1 /* PushImage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PushImage.swift; sourceTree = "<group>"; };
+		5582AD0CC007DF7E42C5C4F3 /* PrismWidgetCore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PrismWidgetCore.swift; sourceTree = "<group>"; };
+		5B930EBC7C844BB5EBE88886 /* GoogleService-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "Runner/GoogleService-Info.plist"; sourceTree = "<group>"; };
+		5C9AAA1AFE82CD3123009E47 /* AdServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AdServices.framework; path = System/Library/Frameworks/AdServices.framework; sourceTree = SDKROOT; };
+		5F30113EB2BBA328C8ABAB1A /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		69F98FAB8A6E03272F13AD94 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Runner-Bridging-Header.h"; sourceTree = "<group>"; };
+		74858FAE1ED2DC5600515810 /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		77A10F9D2F4BE9E300A7A4C1 /* Runner.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Runner.entitlements; sourceTree = "<group>"; };
+		78682323619092F262F63F1F /* ReviewQueueLiveActivity.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ReviewQueueLiveActivity.swift; sourceTree = "<group>"; };
+		7AFA3C8E1D35360C0083082E /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Release.xcconfig; path = Flutter/Release.xcconfig; sourceTree = "<group>"; };
+		7E69F23E6FCBB6678409DC32 /* Pods-RunnerTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.release.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.release.xcconfig"; sourceTree = "<group>"; };
+		7EDBBD0CEBAAD971688C94D8 /* PrismMark.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PrismMark.swift; sourceTree = "<group>"; };
+		902DE74569C91B07ADA011DE /* Pods_RunnerTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_RunnerTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		9740EEB21CF90195004384FC /* Debug.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; name = Debug.xcconfig; path = Flutter/Debug.xcconfig; sourceTree = "<group>"; };
+		9740EEB31CF90195004384FC /* Generated.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; name = Generated.xcconfig; path = Flutter/Generated.xcconfig; sourceTree = "<group>"; };
+		97C146EE1CF9000F007C117D /* Runner.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Runner.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		97C146FB1CF9000F007C117D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		97C146FD1CF9000F007C117D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		97C147001CF9000F007C117D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		9D9E126310B1D295AE518430 /* PrismNotificationService.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = PrismNotificationService.xcconfig; sourceTree = "<group>"; };
+		A11A00032F00000100A1A1A1 /* PrismMediaApi.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrismMediaApi.swift; sourceTree = "<group>"; };
+		A11A00042F00000100A1A1A1 /* PrismMediaHostApiImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrismMediaHostApiImpl.swift; sourceTree = "<group>"; };
+		A11A00122F00000100A1A1A1 /* PrismMediaFiles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PrismMediaFiles.swift; path = Media/PrismMediaFiles.swift; sourceTree = "<group>"; };
+		A11A00142F00000100A1A1A1 /* MediaFixture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaFixture.swift; sourceTree = "<group>"; };
+		A11A00162F00000100A1A1A1 /* MediaFilesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaFilesTests.swift; sourceTree = "<group>"; };
+		A22B00022F00000200B2B2B2 /* PrismShortcutFavourites.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrismShortcutFavourites.swift; sourceTree = "<group>"; };
+		A22B00042F00000200B2B2B2 /* PrismShortcutImageKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrismShortcutImageKind.swift; sourceTree = "<group>"; };
+		A22B00062F00000200B2B2B2 /* PrismFirestoreREST.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrismFirestoreREST.swift; sourceTree = "<group>"; };
+		A22B00082F00000200B2B2B2 /* PrismShortcutWallpaperLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrismShortcutWallpaperLoader.swift; sourceTree = "<group>"; };
+		A22B000A2F00000200B2B2B2 /* GetPrismWallpaperIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetPrismWallpaperIntent.swift; sourceTree = "<group>"; };
+		A22B000C2F00000200B2B2B2 /* PrismShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrismShortcuts.swift; sourceTree = "<group>"; };
+		A22B000E2F00000200B2B2B2 /* PrismShortcutsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrismShortcutsTests.swift; sourceTree = "<group>"; };
+		A22B00122F00000200B2B2B2 /* PrismShortcutLocalFileResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrismShortcutLocalFileResolver.swift; sourceTree = "<group>"; };
+		A22B00142F00000200B2B2B2 /* PrismShortcutWallpaperFallback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrismShortcutWallpaperFallback.swift; sourceTree = "<group>"; };
+		A33C00032F00000300C3C3C3 /* PrismAppIconApi.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrismAppIconApi.swift; sourceTree = "<group>"; };
+		A33C00042F00000300C3C3C3 /* PrismAppIconHostApiImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrismAppIconHostApiImpl.swift; sourceTree = "<group>"; };
+		A3D90DBEFE231CF039ED51FA /* PrismLiveActivities.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; name = PrismLiveActivities.appex; path = PrismLiveActivities.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A44D00032F00000400D4D4D4 /* PrismShareApi.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrismShareApi.swift; sourceTree = "<group>"; };
+		A44D00042F00000400D4D4D4 /* PrismShareHostApiImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrismShareHostApiImpl.swift; sourceTree = "<group>"; };
+		A55D00022F00000500D5D5D5 /* PrismTiltStream.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrismTiltStream.swift; sourceTree = "<group>"; };
+		A77E00022F00000700E7E7E7 /* PrismLivePhotoApi.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrismLivePhotoApi.swift; sourceTree = "<group>"; };
+		A77E00042F00000700E7E7E7 /* PrismLivePhotoHostApiImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrismLivePhotoHostApiImpl.swift; sourceTree = "<group>"; };
+		A77E00062F00000700E7E7E7 /* PrismLivePhotoRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PrismLivePhotoRenderer.swift; path = LivePhoto/PrismLivePhotoRenderer.swift; sourceTree = "<group>"; };
+		A77E00082F00000700E7E7E7 /* PrismLivePhotoExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PrismLivePhotoExporter.swift; path = LivePhoto/PrismLivePhotoExporter.swift; sourceTree = "<group>"; };
+		A77E000A2F00000700E7E7E7 /* LivePhotoExportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LivePhotoExportTests.swift; sourceTree = "<group>"; };
+		A8250CDAF72330F9342754DB /* Localizable.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		AA15469276B281169B70FCEB /* Pods-Runner.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"; sourceTree = "<group>"; };
+		AB12CD342F00FEED00A1B2C3 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		B214F81AAFD36B14DFF576AF /* Localizable.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		B27066127D3E6E886F45F476 /* ActivityKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ActivityKit.framework; path = System/Library/Frameworks/ActivityKit.framework; sourceTree = SDKROOT; };
+		B2B000012F00000600B2B2B2 /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		B7F918F115DF34E0AEB95362 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		BB9209AB2B5015E277569E3E /* PrismShareExtension.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = PrismShareExtension.xcconfig; sourceTree = "<group>"; };
+		BDEF4D472F75E279000D5834 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		BEC6D556129DD921EECC2EB0 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
+		C092B4C245239C1BAF0C8B09 /* Pods-Runner.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile.xcconfig"; sourceTree = "<group>"; };
+		C0C000032F00000500C0C0C0 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		C0C000052F00000500C0C0C0 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		C0C000062F00000500C0C0C0 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		CF67332C1B25AC39C6E79175 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D285CB7BFFB13C4D115A97AD /* PrismReviewAttributes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PrismReviewAttributes.swift; sourceTree = "<group>"; };
+		D45DA01E3240B6D94B1BC080 /* ShareInboxTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShareInboxTests.swift; sourceTree = "<group>"; };
+		D78DB29DC77CCF28588E2FCB /* PrismWidgetCoreTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PrismWidgetCoreTests.swift; sourceTree = "<group>"; };
+		D8F0A1B22F10000100C0FFEE /* PrismShortcutFolders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrismShortcutFolders.swift; sourceTree = "<group>"; };
+		D8F0A1B42F10000100C0FFEE /* PrismShortcutFoldersTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrismShortcutFoldersTests.swift; sourceTree = "<group>"; };
+		D8F0A1C02F10000100C0FFEE /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
+		D8F0A1C12F10000100C0FFEE /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
+		D8F0A1C22F10000100C0FFEE /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
+		D8F0A1C32F10000100C0FFEE /* hi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hi; path = hi.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
+		D8F0A1C42F10000100C0FFEE /* id */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = id; path = id.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
+		D8F0A1C52F10000100C0FFEE /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/AppShortcuts.strings"; sourceTree = "<group>"; };
+		D9F9B19AE0168FB3A49296F8 /* NotificationService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		E1DA00022F10000100C0FFEE /* PrismDayNight.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrismDayNight.swift; sourceTree = "<group>"; };
+		E1DA00042F10000100C0FFEE /* PrismDayNightTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrismDayNightTests.swift; sourceTree = "<group>"; };
+		E1E09F10050AE6150EE98540 /* PrismShareExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; name = PrismShareExtension.appex; path = PrismShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		E25621154191D74D2412417D /* PrismLiveActivities.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = PrismLiveActivities.xcconfig; sourceTree = "<group>"; };
+		E4BE3ACDAFB10356A5E2E91C /* PrismWidgetHostApiImpl.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PrismWidgetHostApiImpl.swift; sourceTree = "<group>"; };
+		E5C000062F00000500C0C0C0 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		E61BCD3C6B0EC8CCF0872892 /* Pods-Runner.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"; sourceTree = "<group>"; };
+		EAA7C1732C0AB38F7D41FF24 /* PrismWidgetApi.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PrismWidgetApi.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		01DF473705B38F0532B2E9FD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DBA3AC274F35537BDFB1D6A2 /* Foundation.framework in Frameworks */,
+				33B8471D0232D1076D2037EE /* UIKit.framework in Frameworks */,
+				C6FDAF8F3E6F51200CAE2E47 /* UniformTypeIdentifiers.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9717C9E02A6E42890D9D846F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EDFEF042AE5A29766DF6F16E /* Pods_RunnerTests.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		97C146EB1CF9000F007C117D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				25711A4F081F5FB1EB5F519B /* AdServices.framework in Frameworks */,
+				C979720DC55F8C99FA40444A /* Pods_Runner.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AB100AD7FC94BB4E2C7BF0E0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3AF4C0821EECAF8B91C9CBDE /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F7FA75AC55C94E728097A381 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D12B50137992C50AB14B6E98 /* Foundation.framework in Frameworks */,
+				BD5CCF96EF293FB979BE693B /* WidgetKit.framework in Frameworks */,
+				5920794BCC4D452375CFB024 /* SwiftUI.framework in Frameworks */,
+				D7264D905CF021C2B1B569EB /* ActivityKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		06DF1ADF5E82A9E4A26AF3A5 /* LiveActivityShared */ = {
+			isa = PBXGroup;
+			children = (
+				4A531019312F124499790F0E /* PrismAiGenerationAttributes.swift */,
+				D285CB7BFFB13C4D115A97AD /* PrismReviewAttributes.swift */,
+			);
+			name = LiveActivityShared;
+			path = LiveActivityShared;
+			sourceTree = "<group>";
+		};
+		2E37C8BC07D14FAB089F3B3B /* PrismLiveActivities */ = {
+			isa = PBXGroup;
+			children = (
+				E25621154191D74D2412417D /* PrismLiveActivities.xcconfig */,
+				5F30113EB2BBA328C8ABAB1A /* Info.plist */,
+				3ED3690D0481676834D4338C /* PrismLiveActivities.entitlements */,
+				CF67332C1B25AC39C6E79175 /* Assets.xcassets */,
+				29EA2745B3B0919540277FF5 /* AiGenerationLiveActivity.swift */,
+				3D1498DCA8759FC2E88CED33 /* PrismLiveActivitiesBundle.swift */,
+				7EDBBD0CEBAAD971688C94D8 /* PrismMark.swift */,
+				78682323619092F262F63F1F /* ReviewQueueLiveActivity.swift */,
+				31B5CCC836A13CF431D095EE /* PrismWidgets.swift */,
+				A8250CDAF72330F9342754DB /* Localizable.xcstrings */,
+			);
+			name = PrismLiveActivities;
+			path = PrismLiveActivities;
+			sourceTree = "<group>";
+		};
+		3155203E707021049D3F38E1 /* PrismShareExtension */ = {
+			isa = PBXGroup;
+			children = (
+				BB9209AB2B5015E277569E3E /* PrismShareExtension.xcconfig */,
+				B7F918F115DF34E0AEB95362 /* Info.plist */,
+				3201B58D5427FC4696D50443 /* PrismShareExtension.entitlements */,
+				B214F81AAFD36B14DFF576AF /* Localizable.xcstrings */,
+				4628189A894BF46B5FBE9C14 /* ShareViewController.swift */,
+				19F697B24D4B7DAE3DBDB7A3 /* PrivacyInfo.xcprivacy */,
+			);
+			name = PrismShareExtension;
+			path = PrismShareExtension;
+			sourceTree = "<group>";
+		};
+		331C8082294A63A400263BE5 /* RunnerTests */ = {
+			isa = PBXGroup;
+			children = (
+				331C807B294A618700263BE5 /* RunnerTests.swift */,
+				A11A00142F00000100A1A1A1 /* MediaFixture.swift */,
+				A77E000A2F00000700E7E7E7 /* LivePhotoExportTests.swift */,
+				A11A00162F00000100A1A1A1 /* MediaFilesTests.swift */,
+				A22B000E2F00000200B2B2B2 /* PrismShortcutsTests.swift */,
+				D8F0A1B42F10000100C0FFEE /* PrismShortcutFoldersTests.swift */,
+				E1DA00042F10000100C0FFEE /* PrismDayNightTests.swift */,
+				D78DB29DC77CCF28588E2FCB /* PrismWidgetCoreTests.swift */,
+				D45DA01E3240B6D94B1BC080 /* ShareInboxTests.swift */,
+			);
+			path = RunnerTests;
+			sourceTree = "<group>";
+		};
+		6EE49B42FAB38BAFE1787773 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				337217B02AF3CD4A996392A7 /* Pods_Runner.framework */,
+				902DE74569C91B07ADA011DE /* Pods_RunnerTests.framework */,
+				E831E6028703278E1EA1EE72 /* iOS */,
+				402416D25FFBC0715F0FF6D0 /* WidgetKit.framework */,
+				5C9AAA1AFE82CD3123009E47 /* AdServices.framework */,
+				69F98FAB8A6E03272F13AD94 /* SwiftUI.framework */,
+				B27066127D3E6E886F45F476 /* ActivityKit.framework */,
+				BEC6D556129DD921EECC2EB0 /* UIKit.framework */,
+				1B6B067CFFF8C340C7D18748 /* UniformTypeIdentifiers.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		84D66B639C7E7FBCD2F3B1A3 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				52958DD6875B7C58E1AE24B1 /* PushImage.swift */,
+			);
+			name = Core;
+			path = Core;
+			sourceTree = "<group>";
+		};
+		9740EEB11CF90186004384FC /* Flutter */ = {
+			isa = PBXGroup;
+			children = (
+				3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */,
+				9740EEB21CF90195004384FC /* Debug.xcconfig */,
+				7AFA3C8E1D35360C0083082E /* Release.xcconfig */,
+				9740EEB31CF90195004384FC /* Generated.xcconfig */,
+			);
+			name = Flutter;
+			sourceTree = "<group>";
+		};
+		97C146E51CF9000F007C117D = {
+			isa = PBXGroup;
+			children = (
+				9740EEB11CF90186004384FC /* Flutter */,
+				97C146F01CF9000F007C117D /* Runner */,
+				97C146EF1CF9000F007C117D /* Products */,
+				331C8082294A63A400263BE5 /* RunnerTests */,
+				AF30F3DF74DBA2F685713FFA /* Pods */,
+				5B930EBC7C844BB5EBE88886 /* GoogleService-Info.plist */,
+				6EE49B42FAB38BAFE1787773 /* Frameworks */,
+				2E37C8BC07D14FAB089F3B3B /* PrismLiveActivities */,
+				06DF1ADF5E82A9E4A26AF3A5 /* LiveActivityShared */,
+				AD50F151C93729C3845664F1 /* PrismNotificationService */,
+				3155203E707021049D3F38E1 /* PrismShareExtension */,
+				FD1D0F4C97B777675967D5CA /* ShareInboxShared */,
+			);
+			sourceTree = "<group>";
+		};
+		97C146EF1CF9000F007C117D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				97C146EE1CF9000F007C117D /* Runner.app */,
+				331C8081294A63A400263BE5 /* RunnerTests.xctest */,
+				A3D90DBEFE231CF039ED51FA /* PrismLiveActivities.appex */,
+				155D09353231B7290DE73394 /* PrismNotificationService.appex */,
+				E1E09F10050AE6150EE98540 /* PrismShareExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		97C146F01CF9000F007C117D /* Runner */ = {
+			isa = PBXGroup;
+			children = (
+				97C146FA1CF9000F007C117D /* Main.storyboard */,
+				97C146FD1CF9000F007C117D /* Assets.xcassets */,
+				BDEF4D472F75E279000D5834 /* AppIcon.icon */,
+				97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */,
+				97C147021CF9000F007C117D /* Info.plist */,
+				C0C000032F00000500C0C0C0 /* Localizable.xcstrings */,
+				D8F0A1B62F10000100C0FFEE /* AppShortcuts.strings */,
+				C0C000042F00000500C0C0C0 /* InfoPlist.strings */,
+				AB12CD342F00FEED00A1B2C3 /* PrivacyInfo.xcprivacy */,
+				77A10F9D2F4BE9E300A7A4C1 /* Runner.entitlements */,
+				1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */,
+				1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */,
+				74858FAE1ED2DC5600515810 /* AppDelegate.swift */,
+				A11A00042F00000100A1A1A1 /* PrismMediaHostApiImpl.swift */,
+				A33C00042F00000300C3C3C3 /* PrismAppIconHostApiImpl.swift */,
+				A55D00022F00000500D5D5D5 /* PrismTiltStream.swift */,
+				A44D00042F00000400D4D4D4 /* PrismShareHostApiImpl.swift */,
+				A11A00122F00000100A1A1A1 /* PrismMediaFiles.swift */,
+				A77E00082F00000700E7E7E7 /* PrismLivePhotoExporter.swift */,
+				A77E00062F00000700E7E7E7 /* PrismLivePhotoRenderer.swift */,
+				A77E00042F00000700E7E7E7 /* PrismLivePhotoHostApiImpl.swift */,
+				A11A00052F00000100A1A1A1 /* Pigeon */,
+				A22B000F2F00000200B2B2B2 /* Shortcuts */,
+				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
+				22E99657F3D782CFA81804A0 /* PrismLiveActivityHostApiImpl.swift */,
+				E4BE3ACDAFB10356A5E2E91C /* PrismWidgetHostApiImpl.swift */,
+				1D096045A87D071EB4DD1A17 /* PrismSharedInboxChannel.swift */,
+			);
+			path = Runner;
+			sourceTree = "<group>";
+		};
+		A11A00052F00000100A1A1A1 /* Pigeon */ = {
+			isa = PBXGroup;
+			children = (
+				A11A00032F00000100A1A1A1 /* PrismMediaApi.swift */,
+				A33C00032F00000300C3C3C3 /* PrismAppIconApi.swift */,
+				A44D00032F00000400D4D4D4 /* PrismShareApi.swift */,
+				2ADD13323370451410076B0B /* PrismLiveActivityApi.swift */,
+				EAA7C1732C0AB38F7D41FF24 /* PrismWidgetApi.swift */,
+				A77E00022F00000700E7E7E7 /* PrismLivePhotoApi.swift */,
+			);
+			path = Pigeon;
+			sourceTree = "<group>";
+		};
+		A22B000F2F00000200B2B2B2 /* Shortcuts */ = {
+			isa = PBXGroup;
+			children = (
+				A22B00102F00000200B2B2B2 /* Core */,
+				A22B00082F00000200B2B2B2 /* PrismShortcutWallpaperLoader.swift */,
+				A22B000A2F00000200B2B2B2 /* GetPrismWallpaperIntent.swift */,
+				A22B000C2F00000200B2B2B2 /* PrismShortcuts.swift */,
+			);
+			path = Shortcuts;
+			sourceTree = "<group>";
+		};
+		A22B00102F00000200B2B2B2 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				A22B00022F00000200B2B2B2 /* PrismShortcutFavourites.swift */,
+				D8F0A1B22F10000100C0FFEE /* PrismShortcutFolders.swift */,
+				E1DA00022F10000100C0FFEE /* PrismDayNight.swift */,
+				A22B00042F00000200B2B2B2 /* PrismShortcutImageKind.swift */,
+				A22B00122F00000200B2B2B2 /* PrismShortcutLocalFileResolver.swift */,
+				A22B00142F00000200B2B2B2 /* PrismShortcutWallpaperFallback.swift */,
+				A22B00062F00000200B2B2B2 /* PrismFirestoreREST.swift */,
+				5582AD0CC007DF7E42C5C4F3 /* PrismWidgetCore.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		AD50F151C93729C3845664F1 /* PrismNotificationService */ = {
+			isa = PBXGroup;
+			children = (
+				D9F9B19AE0168FB3A49296F8 /* NotificationService.swift */,
+				84D66B639C7E7FBCD2F3B1A3 /* Core */,
+				4DD029782933C8F28EAC5A08 /* Info.plist */,
+				9D9E126310B1D295AE518430 /* PrismNotificationService.xcconfig */,
+			);
+			name = PrismNotificationService;
+			path = PrismNotificationService;
+			sourceTree = "<group>";
+		};
+		AF30F3DF74DBA2F685713FFA /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				AA15469276B281169B70FCEB /* Pods-Runner.debug.xcconfig */,
+				E61BCD3C6B0EC8CCF0872892 /* Pods-Runner.release.xcconfig */,
+				C092B4C245239C1BAF0C8B09 /* Pods-Runner.profile.xcconfig */,
+				4FA6A81A40904B6A1196A994 /* Pods-RunnerTests.debug.xcconfig */,
+				7E69F23E6FCBB6678409DC32 /* Pods-RunnerTests.release.xcconfig */,
+				1B4AAFF0A9D8F70D4A85DE8A /* Pods-RunnerTests.profile.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
+		};
+		E831E6028703278E1EA1EE72 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				3989A2E1A49DA0972F2F073F /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		FD1D0F4C97B777675967D5CA /* ShareInboxShared */ = {
+			isa = PBXGroup;
+			children = (
+				49E63EB71A2583C9DE2EEA18 /* ShareInbox.swift */,
+			);
+			name = ShareInboxShared;
+			path = ShareInboxShared;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		214D8EE0C66341B5BD805C1D /* PrismNotificationService */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 973F8E86B5CA097D713D7D4F /* Build configuration list for PBXNativeTarget "PrismNotificationService" */;
+			buildPhases = (
+				4F7A7C84BDB317F573171C54 /* Sources */,
+				AB100AD7FC94BB4E2C7BF0E0 /* Frameworks */,
+				0DBCB99A080DF937F68590E9 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PrismNotificationService;
+			productName = PrismNotificationService;
+			productReference = 155D09353231B7290DE73394 /* PrismNotificationService.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		331C8080294A63A400263BE5 /* RunnerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 331C8087294A63A400263BE5 /* Build configuration list for PBXNativeTarget "RunnerTests" */;
+			buildPhases = (
+				EA2B7FA3BB2D42FD13C961C5 /* [CP] Check Pods Manifest.lock */,
+				331C807D294A63A400263BE5 /* Sources */,
+				331C807F294A63A400263BE5 /* Resources */,
+				9717C9E02A6E42890D9D846F /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				331C8086294A63A400263BE5 /* PBXTargetDependency */,
+			);
+			name = RunnerTests;
+			productName = RunnerTests;
+			productReference = 331C8081294A63A400263BE5 /* RunnerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		8425EA95C7F3C3B6A1528F5E /* PrismShareExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 27EA17A2A08D4F0A52E8C0A1 /* Build configuration list for PBXNativeTarget "PrismShareExtension" */;
+			buildPhases = (
+				0675751FBE3F4345FEA9684B /* Sources */,
+				01DF473705B38F0532B2E9FD /* Frameworks */,
+				7493718B33BDBEF9C5F24CD4 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PrismShareExtension;
+			productName = PrismShareExtension;
+			productReference = E1E09F10050AE6150EE98540 /* PrismShareExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		97C146ED1CF9000F007C117D /* Runner */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 97C147051CF9000F007C117D /* Build configuration list for PBXNativeTarget "Runner" */;
+			buildPhases = (
+				1AA5D93AF993FF8370358065 /* [CP] Check Pods Manifest.lock */,
+				9740EEB61CF901F6004384FC /* Run Script */,
+				97C146EA1CF9000F007C117D /* Sources */,
+				97C146EB1CF9000F007C117D /* Frameworks */,
+				97C146EC1CF9000F007C117D /* Resources */,
+				9705A1C41CF9048500538489 /* Embed Frameworks */,
+				37B6360FEE15EA3A2BA14054 /* Embed Foundation Extensions */,
+				3B06AD1E1E4923F5004D2608 /* Thin Binary */,
+				D7685F5D2DC521475093A62D /* [CP] Embed Pods Frameworks */,
+				6BE71652FB15CCFDCFC39518 /* [CP] Copy Pods Resources */,
+				B8F1C0422FE0551300A12026 /* Strip embedded SDK symbols */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AB80B4AF72861831BDAA910A /* PBXTargetDependency */,
+				6EECD6965885FA89300A23F5 /* PBXTargetDependency */,
+				8FABEBB1619E06CD50190C38 /* PBXTargetDependency */,
+			);
+			name = Runner;
+			productName = Runner;
+			productReference = 97C146EE1CF9000F007C117D /* Runner.app */;
+			productType = "com.apple.product-type.application";
+		};
+		EC85D29168918C98140EC6A7 /* PrismLiveActivities */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3C6CA725360A250B5792BE24 /* Build configuration list for PBXNativeTarget "PrismLiveActivities" */;
+			buildPhases = (
+				AF681670A8B056BD844D4362 /* Sources */,
+				F7FA75AC55C94E728097A381 /* Frameworks */,
+				D1499BBBC64F1EBF61ED8730 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PrismLiveActivities;
+			productName = PrismLiveActivities;
+			productReference = A3D90DBEFE231CF039ED51FA /* PrismLiveActivities.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		97C146E61CF9000F007C117D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1510;
+				ORGANIZATIONNAME = "";
+				TargetAttributes = {
+					331C8080294A63A400263BE5 = {
+						CreatedOnToolsVersion = 14.0;
+						TestTargetID = 97C146ED1CF9000F007C117D;
+					};
+					97C146ED1CF9000F007C117D = {
+						CreatedOnToolsVersion = 7.3.1;
+						LastSwiftMigration = 1100;
+					};
+				};
+			};
+			buildConfigurationList = 97C146E91CF9000F007C117D /* Build configuration list for PBXProject "Runner" */;
+			compatibilityVersion = "Xcode 9.3";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				id,
+				"pt-BR",
+				de,
+				hi,
+				es,
+				Base,
+			);
+			mainGroup = 97C146E51CF9000F007C117D;
+			productRefGroup = 97C146EF1CF9000F007C117D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				97C146ED1CF9000F007C117D /* Runner */,
+				331C8080294A63A400263BE5 /* RunnerTests */,
+				EC85D29168918C98140EC6A7 /* PrismLiveActivities */,
+				214D8EE0C66341B5BD805C1D /* PrismNotificationService */,
+				8425EA95C7F3C3B6A1528F5E /* PrismShareExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0DBCB99A080DF937F68590E9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		331C807F294A63A400263BE5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7493718B33BDBEF9C5F24CD4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8A08C38E0108F7BB1C02CF07 /* Localizable.xcstrings in Resources */,
+				957BC8598CFA267F41AEA57A /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		97C146EC1CF9000F007C117D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */,
+				3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */,
+				97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */,
+				97C146FC1CF9000F007C117D /* Main.storyboard in Resources */,
+				C15845A222C3C334C3EA4BB9 /* GoogleService-Info.plist in Resources */,
+				BDEF4D482F75E279000D5834 /* AppIcon.icon in Resources */,
+				AB12CD352F00FEED00A1B2C3 /* PrivacyInfo.xcprivacy in Resources */,
+				C0C000012F00000500C0C0C0 /* Localizable.xcstrings in Resources */,
+				D8F0A1B52F10000100C0FFEE /* AppShortcuts.strings in Resources */,
+				C0C000022F00000500C0C0C0 /* InfoPlist.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D1499BBBC64F1EBF61ED8730 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				58A9A7D3A843CF5745C6B7AA /* Assets.xcassets in Resources */,
+				C5BCD2CDF49F4EBF8C439A46 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		1AA5D93AF993FF8370358065 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-Runner-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		3B06AD1E1E4923F5004D2608 /* Thin Binary */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${TARGET_BUILD_DIR}/${INFOPLIST_PATH}",
+			);
+			name = "Thin Binary";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "/bin/sh \"$FLUTTER_ROOT/packages/flutter_tools/bin/xcode_backend.sh\" embed_and_thin";
+		};
+		6BE71652FB15CCFDCFC39518 /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		9740EEB61CF901F6004384FC /* Run Script */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Run Script";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "python3 \"$SRCROOT/../tool/check_ios_admob.py\" || exit 1\n/bin/sh \"$FLUTTER_ROOT/packages/flutter_tools/bin/xcode_backend.sh\" build";
+		};
+		B8F1C0422FE0551300A12026 /* Strip embedded SDK symbols */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/scripts/strip_embedded_frameworks.sh",
+			);
+			name = "Strip embedded SDK symbols";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "/bin/bash \"${SRCROOT}/scripts/strip_embedded_frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		D7685F5D2DC521475093A62D /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		EA2B7FA3BB2D42FD13C961C5 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-RunnerTests-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0675751FBE3F4345FEA9684B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0D12AE98E5A25E988D68E999 /* ShareViewController.swift in Sources */,
+				7AA5A798A95327B6E16B7061 /* ShareInbox.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		331C807D294A63A400263BE5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */,
+				A11A00132F00000100A1A1A1 /* MediaFixture.swift in Sources */,
+				A77E00092F00000700E7E7E7 /* LivePhotoExportTests.swift in Sources */,
+				A11A00152F00000100A1A1A1 /* MediaFilesTests.swift in Sources */,
+				A22B000D2F00000200B2B2B2 /* PrismShortcutsTests.swift in Sources */,
+				D8F0A1B32F10000100C0FFEE /* PrismShortcutFoldersTests.swift in Sources */,
+				E1DA00032F10000100C0FFEE /* PrismDayNightTests.swift in Sources */,
+				B4368DB205ADE53330950D72 /* PrismWidgetCoreTests.swift in Sources */,
+				49A21DC6CD01AA904EFEC06A /* ShareInboxTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4F7A7C84BDB317F573171C54 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CB3E6401A63B6A96BEAB208D /* NotificationService.swift in Sources */,
+				80829770FEAECBC54B91620E /* PushImage.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		97C146EA1CF9000F007C117D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A11A00012F00000100A1A1A1 /* PrismMediaApi.swift in Sources */,
+				A11A00022F00000100A1A1A1 /* PrismMediaHostApiImpl.swift in Sources */,
+				A33C00012F00000300C3C3C3 /* PrismAppIconApi.swift in Sources */,
+				A33C00022F00000300C3C3C3 /* PrismAppIconHostApiImpl.swift in Sources */,
+				A55D00012F00000500D5D5D5 /* PrismTiltStream.swift in Sources */,
+				A44D00012F00000400D4D4D4 /* PrismShareApi.swift in Sources */,
+				A44D00022F00000400D4D4D4 /* PrismShareHostApiImpl.swift in Sources */,
+				A11A00112F00000100A1A1A1 /* PrismMediaFiles.swift in Sources */,
+				A77E00072F00000700E7E7E7 /* PrismLivePhotoExporter.swift in Sources */,
+				A77E00052F00000700E7E7E7 /* PrismLivePhotoRenderer.swift in Sources */,
+				A77E00032F00000700E7E7E7 /* PrismLivePhotoHostApiImpl.swift in Sources */,
+				A22B00012F00000200B2B2B2 /* PrismShortcutFavourites.swift in Sources */,
+				D8F0A1B12F10000100C0FFEE /* PrismShortcutFolders.swift in Sources */,
+				E1DA00012F10000100C0FFEE /* PrismDayNight.swift in Sources */,
+				A22B00032F00000200B2B2B2 /* PrismShortcutImageKind.swift in Sources */,
+				A22B00112F00000200B2B2B2 /* PrismShortcutLocalFileResolver.swift in Sources */,
+				A22B00132F00000200B2B2B2 /* PrismShortcutWallpaperFallback.swift in Sources */,
+				A22B00052F00000200B2B2B2 /* PrismFirestoreREST.swift in Sources */,
+				A22B00072F00000200B2B2B2 /* PrismShortcutWallpaperLoader.swift in Sources */,
+				A22B00092F00000200B2B2B2 /* GetPrismWallpaperIntent.swift in Sources */,
+				A22B000B2F00000200B2B2B2 /* PrismShortcuts.swift in Sources */,
+				74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */,
+				1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */,
+				8D0E75540C2C7F0C27CC937D /* PrismAiGenerationAttributes.swift in Sources */,
+				0E6B440C28BE8144826905CE /* PrismLiveActivityHostApiImpl.swift in Sources */,
+				61BE7685064569FC040D6D4F /* PrismLiveActivityApi.swift in Sources */,
+				678DAE84DEDA8AAE691AF970 /* PrismReviewAttributes.swift in Sources */,
+				D066A1779F936B19675AF526 /* PrismWidgetCore.swift in Sources */,
+				A48BE21768F58C734FE49EBC /* PrismWidgetApi.swift in Sources */,
+				A77E00012F00000700E7E7E7 /* PrismLivePhotoApi.swift in Sources */,
+				9D3DD7B66D74A8585E9A417B /* PrismWidgetHostApiImpl.swift in Sources */,
+				F2994E14520BE67F49C2B8F2 /* ShareInbox.swift in Sources */,
+				AD2CCAFA11662F0CCE3568CD /* PrismSharedInboxChannel.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AF681670A8B056BD844D4362 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6AA412212685AF60DAEDFC11 /* AiGenerationLiveActivity.swift in Sources */,
+				CECE4458739EED2CAFD464F2 /* PrismLiveActivitiesBundle.swift in Sources */,
+				0B704B4F4DBF6A607C2962CE /* PrismMark.swift in Sources */,
+				B6EF627DD1DDCBD71AFC22B0 /* PrismAiGenerationAttributes.swift in Sources */,
+				247AA6605A492FE9D33F4563 /* ReviewQueueLiveActivity.swift in Sources */,
+				69F750A8DD2FBCA0F7253C4A /* PrismReviewAttributes.swift in Sources */,
+				22D28F7ADFF30AE628F367E5 /* PrismWidgetCore.swift in Sources */,
+				D50319D70041800FD6DC735E /* PrismFirestoreREST.swift in Sources */,
+				905157478EC0231A913BB5D5 /* PrismShortcutWallpaperFallback.swift in Sources */,
+				E42E34F8F7F044770F4382FD /* PrismWidgets.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		331C8086294A63A400263BE5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 97C146ED1CF9000F007C117D /* Runner */;
+			targetProxy = 331C8085294A63A400263BE5 /* PBXContainerItemProxy */;
+		};
+		6EECD6965885FA89300A23F5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = PrismNotificationService;
+			target = 214D8EE0C66341B5BD805C1D /* PrismNotificationService */;
+			targetProxy = 22EC426706064A10EFB363A8 /* PBXContainerItemProxy */;
+		};
+		8FABEBB1619E06CD50190C38 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = PrismShareExtension;
+			target = 8425EA95C7F3C3B6A1528F5E /* PrismShareExtension */;
+			targetProxy = 08D6E11D36DEA3ACB2E68297 /* PBXContainerItemProxy */;
+		};
+		AB80B4AF72861831BDAA910A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = PrismLiveActivities;
+			target = EC85D29168918C98140EC6A7 /* PrismLiveActivities */;
+			targetProxy = 05737953655E49171CE80CA5 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		97C146FA1CF9000F007C117D /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				97C146FB1CF9000F007C117D /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+		97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				97C147001CF9000F007C117D /* Base */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+		C0C000042F00000500C0C0C0 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				C0C000052F00000500C0C0C0 /* en */,
+				1D1D00012F000005001D1D1D /* id */,
+				B2B000012F00000600B2B2B2 /* pt-BR */,
+				C0C000062F00000500C0C0C0 /* de */,
+				484900012F00000500C0C0C0 /* hi */,
+				E5C000062F00000500C0C0C0 /* es */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		D8F0A1B62F10000100C0FFEE /* AppShortcuts.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				D8F0A1C02F10000100C0FFEE /* en */,
+				D8F0A1C12F10000100C0FFEE /* de */,
+				D8F0A1C22F10000100C0FFEE /* es */,
+				D8F0A1C32F10000100C0FFEE /* hi */,
+				D8F0A1C42F10000100C0FFEE /* id */,
+				D8F0A1C52F10000100C0FFEE /* pt-BR */,
+			);
+			name = AppShortcuts.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		0BFA119E1CE1C647B231B749 /* Profile */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E25621154191D74D2412417D /* PrismLiveActivities.xcconfig */;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = PrismLiveActivities/PrismLiveActivities.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = X2955Z4CKQ;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PrismLiveActivities/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Prism;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.hash.prism.LiveActivities;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Profile;
+		};
+		249021D3217E4FDB00AE95B9 /* Profile */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Profile;
+		};
+		249021D4217E4FDB00AE95B9 /* Profile */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7AFA3C8E1D35360C0083082E /* Release.xcconfig */;
+			buildSettings = {
+				ADMOB_IOS_APP_ID = "ca-app-pub-3940256099942544~1458002511";
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIconNoir AppIconGlass AppIconSunset AppIconMono";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = X2955Z4CKQ;
+				ENABLE_BITCODE = NO;
+				INFOPLIST_FILE = Runner/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.hash.prism;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Profile;
+		};
+		331C8088294A63A400263BE5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4FA6A81A40904B6A1196A994 /* Pods-RunnerTests.debug.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = "";
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.prism.RunnerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Runner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Runner";
+			};
+			name = Debug;
+		};
+		331C8089294A63A400263BE5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7E69F23E6FCBB6678409DC32 /* Pods-RunnerTests.release.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = "";
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.prism.RunnerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Runner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Runner";
+			};
+			name = Release;
+		};
+		331C808A294A63A400263BE5 /* Profile */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1B4AAFF0A9D8F70D4A85DE8A /* Pods-RunnerTests.profile.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = "";
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.prism.RunnerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Runner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Runner";
+			};
+			name = Profile;
+		};
+		55FEC13825DB5CB36F3E8EB5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = BB9209AB2B5015E277569E3E /* PrismShareExtension.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = PrismShareExtension/PrismShareExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = X2955Z4CKQ;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PrismShareExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Prism;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.hash.prism.ShareExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		824780553308054F14B90A7E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9D9E126310B1D295AE518430 /* PrismNotificationService.xcconfig */;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = X2955Z4CKQ;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PrismNotificationService/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Prism;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.hash.prism.NotificationService;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		835951EDB9812887BD08762C /* Profile */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9D9E126310B1D295AE518430 /* PrismNotificationService.xcconfig */;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = X2955Z4CKQ;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PrismNotificationService/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Prism;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.hash.prism.NotificationService;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Profile;
+		};
+		840C85A0EAAE11F0A11DEC46 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = BB9209AB2B5015E277569E3E /* PrismShareExtension.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = PrismShareExtension/PrismShareExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = X2955Z4CKQ;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PrismShareExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Prism;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.hash.prism.ShareExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		97C147031CF9000F007C117D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = AppIcon;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		97C147041CF9000F007C117D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = AppIcon;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		97C147061CF9000F007C117D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9740EEB21CF90195004384FC /* Debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIconNoir AppIconGlass AppIconSunset AppIconMono";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = X2955Z4CKQ;
+				ENABLE_BITCODE = NO;
+				INFOPLIST_FILE = Runner/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.hash.prism;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Debug;
+		};
+		97C147071CF9000F007C117D /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7AFA3C8E1D35360C0083082E /* Release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIconNoir AppIconGlass AppIconSunset AppIconMono";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = X2955Z4CKQ;
+				ENABLE_BITCODE = NO;
+				INFOPLIST_FILE = Runner/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.hash.prism;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Release;
+		};
+		B8D5D449A1986F3BA1ADA5A1 /* Profile */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = BB9209AB2B5015E277569E3E /* PrismShareExtension.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = PrismShareExtension/PrismShareExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = X2955Z4CKQ;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PrismShareExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Prism;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.hash.prism.ShareExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Profile;
+		};
+		BF514146A897A09FB53706C5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9D9E126310B1D295AE518430 /* PrismNotificationService.xcconfig */;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = X2955Z4CKQ;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PrismNotificationService/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Prism;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.hash.prism.NotificationService;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		E32365DB45F52B8FC2DDC887 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E25621154191D74D2412417D /* PrismLiveActivities.xcconfig */;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = PrismLiveActivities/PrismLiveActivities.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = X2955Z4CKQ;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PrismLiveActivities/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Prism;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.hash.prism.LiveActivities;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		EB9C2CB22AFCA61BA2B18671 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E25621154191D74D2412417D /* PrismLiveActivities.xcconfig */;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = PrismLiveActivities/PrismLiveActivities.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = X2955Z4CKQ;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PrismLiveActivities/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Prism;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.hash.prism.LiveActivities;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		27EA17A2A08D4F0A52E8C0A1 /* Build configuration list for PBXNativeTarget "PrismShareExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				840C85A0EAAE11F0A11DEC46 /* Release */,
+				55FEC13825DB5CB36F3E8EB5 /* Debug */,
+				B8D5D449A1986F3BA1ADA5A1 /* Profile */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		331C8087294A63A400263BE5 /* Build configuration list for PBXNativeTarget "RunnerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				331C8088294A63A400263BE5 /* Debug */,
+				331C8089294A63A400263BE5 /* Release */,
+				331C808A294A63A400263BE5 /* Profile */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3C6CA725360A250B5792BE24 /* Build configuration list for PBXNativeTarget "PrismLiveActivities" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E32365DB45F52B8FC2DDC887 /* Release */,
+				EB9C2CB22AFCA61BA2B18671 /* Debug */,
+				0BFA119E1CE1C647B231B749 /* Profile */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		973F8E86B5CA097D713D7D4F /* Build configuration list for PBXNativeTarget "PrismNotificationService" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BF514146A897A09FB53706C5 /* Release */,
+				824780553308054F14B90A7E /* Debug */,
+				835951EDB9812887BD08762C /* Profile */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		97C146E91CF9000F007C117D /* Build configuration list for PBXProject "Runner" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				97C147031CF9000F007C117D /* Debug */,
+				97C147041CF9000F007C117D /* Release */,
+				249021D3217E4FDB00AE95B9 /* Profile */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		97C147051CF9000F007C117D /* Build configuration list for PBXNativeTarget "Runner" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				97C147061CF9000F007C117D /* Debug */,
+				97C147071CF9000F007C117D /* Release */,
+				249021D4217E4FDB00AE95B9 /* Profile */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 97C146E61CF9000F007C117D /* Project object */;
+}

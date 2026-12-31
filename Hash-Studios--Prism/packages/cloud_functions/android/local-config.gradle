@@ -1,0 +1,6 @@
+ext {
+    compileSdk=36
+    minSdk=23
+    javaVersion = JavaVersion.toVersion(17)
+    androidGradlePluginVersion = '9.3.1'
+}

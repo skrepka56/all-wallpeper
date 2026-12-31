@@ -1,0 +1,132 @@
+{
+  "functions/src/backfillFavouriteContributions.ts": {
+    "npm": "migrate:favourite-contributions",
+    "pr": "#642",
+    "note": "No run note found. PR #642 has a test command only. npm script points at lib/backfillFavouriteContributions.js."
+  },
+  "functions/src/scripts/backfillAiGenerationReceipts.ts": {
+    "npm": "migrate:ai-receipts",
+    "pr": "#620",
+    "note": "2026-11-19 dry run (needs STUDIO_SECRET): 70 pending AI walls, 0 to write. Done."
+  },
+  "functions/src/scripts/backfillCreatorUids.ts": {
+    "npm": "migrate:creator-uids",
+    "pr": "#653",
+    "note": "2026-11-19 dry run: assigned=0 cleared=0 of 4,018. Done."
+  },
+  "functions/src/scripts/backfillDesktopCompanions.ts": {
+    "npm": "studio:desktop-backfill",
+    "pr": "#783",
+    "note": "Owner notes: deployed 2026-11-02. A nightly task runs the backfill. No run note in the PR body."
+  },
+  "functions/src/scripts/backfillPublicProfiles.ts": {
+    "npm": "migrate:profiles",
+    "pr": "#653",
+    "note": "PR #886: the backfill ran. A 2026-11-19 dry run gave no output in 110 minutes and was stopped."
+  },
+  "functions/src/scripts/backfillPublishedAt.ts": {
+    "npm": "migrate:published-at",
+    "pr": "#851",
+    "note": "2026-11-19 dry run: planned=0 of 2,661. Done."
+  },
+  "functions/src/scripts/backfillSmartWallKeys.ts": {
+    "npm": "",
+    "pr": "#845",
+    "note": "2026-11-19 dry run: write=0 delete=0 of 3,451. Done. Needs R2_PREVIEW_BASE_URL in the shell."
+  },
+  "functions/src/scripts/backfillUsernameLower.ts": {
+    "npm": "migrate:username-lower",
+    "pr": "#369",
+    "note": "2026-12-11: the 10 flagged users were deleted-account tombstones, which the script now skips. Dry run: changed=0 of 55,758. Done, no apply needed."
+  },
+  "functions/src/scripts/backfillWallAuthors.ts": {
+    "npm": "migrate:wall-authors",
+    "pr": "#610",
+    "note": "2026-11-19 dry run: changed=0 of 4,014. Done."
+  },
+  "functions/src/scripts/backfillWallCategories.ts": {
+    "npm": "recategorize:walls",
+    "pr": "#538",
+    "note": "2026-11-19 dry run: changed=0 of 2,661. The #884 apply is done."
+  },
+  "functions/src/scripts/backfillWallCollections.ts": {
+    "npm": "migrate:wall-collections",
+    "pr": "#517",
+    "note": "2026-11-19: --apply with owner OK filed 8 walls (12 writes). Dry run after: 0 left."
+  },
+  "functions/src/scripts/backfillWallColors.ts": {
+    "npm": "",
+    "pr": "#480",
+    "note": "2026-11-19: --apply with owner OK wrote 5 walls. Dry run after: 0 left. Needs R2_PREVIEW_BASE_URL in the shell."
+  },
+  "functions/src/scripts/backfillWallDepth.ts": {
+    "npm": "",
+    "pr": "#514",
+    "note": "2026-12-11 read-only count: 2,725 of 2,782 reviewed walls have depth v1 (17 auto, 23 menu), so an earlier --apply ran without a note. 57 left. Blocked: fal returns 403 (exhausted balance), which also stops onWallCategorize. Top up fal, then --apply with the owner's OK."
+  },
+  "functions/src/scripts/backfillWallSearchTerms.ts": {
+    "npm": "migrate:wall-search-terms",
+    "pr": "#607",
+    "note": "2026-11-19 dry run: changed=0 of 2,661. Done."
+  },
+  "functions/src/scripts/backfillWallSignatures.ts": {
+    "npm": "",
+    "pr": "#608",
+    "note": "2026-11-19: --apply with owner OK wrote 3 walls. Dry run after: 0 left."
+  },
+  "functions/src/scripts/backfillWallSpatial.ts": {
+    "npm": "migrate:wall-spatial",
+    "pr": "#721",
+    "note": "Owner notes: merged, deployed and backfilled 2026-10-28 (411 great, 661 ok). The PR body has only the commands."
+  },
+  "functions/src/scripts/backfillWallStudio.ts": {
+    "npm": "",
+    "pr": "#797",
+    "note": "2026-11-19 dry run: matched=0 of 252 Studio walls. Done."
+  },
+  "functions/src/scripts/buildWrapped.ts": {
+    "npm": "",
+    "pr": "#786",
+    "note": "2026-11-19 dry run: 55,433 users read, 16 eligible, 56 skipped (96 minutes). Not applied; the job runs with the owner's OK before 1 December."
+  },
+  "functions/src/scripts/dedupeWallIds.ts": {
+    "npm": "migrate:dedupe-wall-ids",
+    "pr": "#604",
+    "note": "2026-11-19 dry run: no duplicate ids. Done."
+  },
+  "functions/src/scripts/economyConfig.ts": {
+    "npm": "economy:config",
+    "pr": "#491",
+    "note": "2026-11-19 dry run: economyConfig/current is version 2 with the #892 weeklyEvent. Done."
+  },
+  "functions/src/scripts/grantTestCoins.ts": {
+    "npm": "",
+    "pr": "",
+    "note": "No note in a PR or the docs. Ops script for test accounts, not a backfill."
+  },
+  "functions/src/scripts/migrateGithubToR2.ts": {
+    "npm": "migrate:github-to-r2",
+    "pr": "#609",
+    "note": "Owner notes: 2,426 of 2,434 walls moved to R2 on 2026-10-21. 8 are blocked."
+  },
+  "functions/src/scripts/qualifyFavouriteKeys.ts": {
+    "npm": "migrate:favourite-keys",
+    "pr": "#843",
+    "note": "2026-12-11: --apply with owner OK moved 28,680 docs (22,348 Wallhaven, 6,332 Pexels), 0 failed, in 2 passes (Mac 7,712; us-central1 VM 20,968). Dry run after: toMove=0, 28,807 keyed of 103,822. Done; #524 closed."
+  },
+  "functions/src/scripts/reserveDrop.ts": {
+    "npm": "drops:reserve",
+    "pr": "",
+    "note": "No note in a PR or the docs. Ops script, not a backfill."
+  },
+  "functions/src/scripts/seedChallengeThemes.ts": {
+    "npm": "",
+    "pr": "#759",
+    "note": "2026-11-19: all 6 challengeThemes docs exist. Done."
+  },
+  "functions/src/scripts/setupStudioAccount.ts": {
+    "npm": "studio:account",
+    "pr": "#472",
+    "note": "No note in a PR or the docs. One-time Studio setup script."
+  }
+}

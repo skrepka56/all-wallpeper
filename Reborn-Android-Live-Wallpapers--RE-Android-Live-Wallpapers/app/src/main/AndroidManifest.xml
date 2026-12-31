@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-feature android:name="android.software.live_wallpaper" />
+
+    <!--
+      目标是 OpenGL ES 3.2：全部壁纸用 ESSL 300/310 着色器，雨的粒子走 compute + SSBO。
+
+      不再支持 ES 2，也不向下兼容 3.0/3.1 —— 声明成硬性要求，应用商店据此过滤。
+      这一点必须与实际用到的能力保持一致：如果代码里用了 compute 而这里只声明 3.0，
+      装得上的机器里就会有一部分跑起来是坏的（雨不见了），而且不报错。
+
+      注意 EGL 侧不需要区分小版本：EGL_CONTEXT_CLIENT_VERSION 只认主版本，
+      写 3 拿到的就是驱动支持的最高 3.x（见 EglSetup）。
+    -->
+    <uses-feature
+        android:glEsVersion="0x00030002"
+        android:required="true" />
+
+    <!--
+      这三个硬件**都不是必需的** —— 各只有一张壁纸用到，缺了照样能跑：
+        相机   → 只有 WalkAround（Camera.open）
+        麦克风 → 只有辉光管选「麦克风」音源时
+        定位   → 只有草地壁纸的天气
+      而权限会**隐含**同名 feature，且 required 默认为 true —— Play 据此把没有这些硬件的
+      设备整个过滤掉。所以要显式写 required="false" 覆盖掉。
+      （`aapt dump badging <apk>` 用的就是 Play 那套规则，改完照它核对。）
+    -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+
+    <!--
+      权限按字母序。**不要**往回加下面这三条，它们看上去合理但其实都不起作用：
+        BIND_WALLPAPER        signature 级，普通应用申请不到；真正生效的是 service 上的
+                              android:permission（见下面的 ProxyWallpaperService）
+        SET_WALLPAPER         全代码没有任何设置壁纸的调用 —— 只有
+                              ACTION_LIVE_WALLPAPER_CHOOSER 这类系统 UI 流程，不需要权限
+        READ_EXTERNAL_STORAGE 选图走 SAF（takePersistableUriPermission），读的是用户授权的
+                              URI；全仓库没有外部存储或媒体读取
+    -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- 更新包落在公共 Downloads；API 29+ 走分区存储，不再需要（见 UpdateDownloader） -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+
+    <application
+        android:label="${appLabel}"
+        android:icon="@drawable/ic_launcher_wallpaper">
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!--
+            Main Settings —— 这里**不写** android:label。
+            activity 的 label 会覆盖应用名，而这是启动器入口：写了它桌面就显示「壁纸设置」
+            而不是应用名。应用内的标题由 SettingsActivity 运行时 setTitle(R.string.settings_title)
+            负责，所以删掉不影响界面。
+        -->
+        <activity
+            android:exported="true"
+            android:name="com.reandroid.settings.SettingsActivity"
+            android:theme="@style/Theme.WallpaperSettings">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:exported="true"
+            android:label="@string/about_title"
+            android:name="com.reandroid.settings.AboutActivity"
+            android:theme="@style/Theme.WallpaperSettings" />
+
+        <activity
+            android:exported="false"
+            android:label="@string/pref_apply_api_title"
+            android:name="com.reandroid.settings.OpenWeatherApiGuideActivity"
+            android:theme="@style/Theme.WallpaperSettings" />
+
+        <!-- Generic plugin settings (system wallpaper preview Settings button) -->
+        <activity
+            android:name="com.reandroid.settings.PluginSettingsActivity"
+            android:theme="@style/Theme.WallpaperSettings"
+            android:exported="true" />
+
+        <!-- 纯壁纸全屏预览（标题长按进入）：锁方向，系统栏全隐藏 -->
+        <activity
+            android:name="com.reandroid.settings.FullscreenPreviewActivity"
+            android:theme="@style/Theme.WallpaperSettings"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:exported="false" />
+
+
+        <!-- === Single wallpaper service (plugin architecture) === -->
+        <service
+            android:name="com.reandroid.plugin.ProxyWallpaperService"
+            android:exported="true"
+            android:label="${appLabel}"
+            android:permission="android.permission.BIND_WALLPAPER"
+            android:enabled="true">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.wallpaper"
+                android:resource="@xml/proxy_wallpaper" />
+        </service>
+
+    </application>
+
+</manifest>

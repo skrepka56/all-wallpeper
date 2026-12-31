@@ -1,0 +1,24 @@
+{
+  "prefs": [
+    {
+      "type": "switch",
+      "key": "mushroom_auto_orbit",
+      "title": "mushroom_auto_orbit",
+      "default": true
+    },
+    {
+      "type": "switch",
+      "key": "mushroom_procedural_grass",
+      "title": "mushroom_procedural_grass",
+      "default": false
+    },
+    {
+      "type": "seekbar",
+      "key": "mushroom_butterflies",
+      "title": "mushroom_butterflies",
+      "min": 0,
+      "max": 6,
+      "default": 2
+    }
+  ]
+}

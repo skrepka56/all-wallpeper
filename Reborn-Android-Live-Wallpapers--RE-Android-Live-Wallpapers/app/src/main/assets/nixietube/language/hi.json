@@ -1,0 +1,11 @@
+{
+  "nixie_time_format": "समय का प्रारूप",
+  "nixie_time_format_label_12": "12 घंटे",
+  "nixie_time_format_label_24": "24 घंटे",
+  "title": "निक्सी ट्यूब",
+  "nixie_audio_enabled": "ऑडियो प्रतिक्रियाशील",
+  "nixie_audio_source": "ऑडियो स्रोत",
+  "nixie_audio_source_label_0": "सिस्टम ऑडियो",
+  "nixie_audio_source_label_1": "माइक्रोफ़ोन",
+  "nixie_threshold_db": "ट्रिगर थ्रेशोल्ड (dBFS)"
+}

@@ -1,0 +1,950 @@
+plugins {
+    id 'com.android.application'
+}
+
+import com.android.build.api.artifact.SingleArtifact
+import com.android.tools.r8.D8
+import com.android.tools.r8.D8Command
+import com.android.tools.r8.DirectoryClassFileProvider
+import com.android.tools.r8.OutputMode
+import java.math.RoundingMode
+import java.security.KeyFactory
+import java.security.KeyPairGenerator
+import java.security.Signature
+import java.security.spec.PKCS8EncodedKeySpec
+import java.util.TimeZone
+import java.util.concurrent.Executors
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
+import javax.inject.Inject
+import org.apache.tools.ant.taskdefs.condition.Os
+import java.util.Properties
+import org.gradle.api.DefaultTask
+import org.gradle.api.file.ConfigurableFileCollection
+import org.gradle.api.file.DirectoryProperty
+import org.gradle.api.file.FileSystemOperations
+import org.gradle.api.provider.ListProperty
+import org.gradle.api.provider.MapProperty
+import org.gradle.api.provider.Property
+import org.gradle.api.tasks.Classpath
+import org.gradle.api.tasks.Input
+import org.gradle.api.tasks.InputDirectory
+import org.gradle.api.tasks.InputFile
+import org.gradle.api.tasks.OutputDirectory
+import org.gradle.api.tasks.PathSensitive
+import org.gradle.api.tasks.TaskAction
+
+/**
+ * 按变体挑选 assets：全量变体默认全收；来源分组只收本组的目录。
+ * 输出目录交给 AGP 的 variant API 注册，打包前自动运行。
+ */
+abstract class SyncSelectedAssets extends DefaultTask {
+    File sourceDir
+    List<String> includes = []
+    List<String> excludes = []
+
+    @InputDirectory
+    File getSourceDir() { sourceDir }
+
+    /** 空集合表示全收。 */
+    @Input
+    List<String> getIncludes() { includes }
+
+    @Input
+    List<String> getExcludes() { excludes }
+
+    @OutputDirectory
+    abstract DirectoryProperty getOutputDir()
+
+    @TaskAction
+    void sync() {
+        File out = outputDir.get().asFile
+        out.deleteDir()
+        out.mkdirs()
+        def all = (sourceDir.listFiles() ?: []).findAll { it.isDirectory() }*.name
+        def excludedTop = excludes as Set
+        def selected = includes.isEmpty() ? all : includes
+        selected.findAll { !excludedTop.contains(it) }.each { name ->
+            project.copy {
+                from(new File(sourceDir, name))
+                into(new File(out, name))
+            }
+        }
+    }
+}
+
+/** 将 AGP 编译好的 SPIR-V 放进同一个变体已选中的壁纸素材目录。 */
+abstract class RelocateVulkanShaders extends DefaultTask {
+    @InputDirectory
+    @PathSensitive(PathSensitivity.RELATIVE)
+    abstract DirectoryProperty getInputDir()
+
+    @OutputDirectory
+    abstract DirectoryProperty getOutputDir()
+
+    @Inject
+    abstract FileSystemOperations getFileSystemOperations()
+
+    @TaskAction
+    void relocate() {
+        File mergedAssets = inputDir.get().asFile
+        fileSystemOperations.sync {
+            from(mergedAssets)
+            into(outputDir.get().asFile)
+            includeEmptyDirs = false
+            eachFile { details ->
+                String[] segments = details.relativePath.segments
+                if (segments[0] != 'shaders' || !details.name.endsWith('.spv')) return
+                if (segments.length < 3) {
+                    throw new GradleException("Vulkan shader must be in a wallpaper directory: ${details.path}")
+                }
+                String owner = segments[1]
+                if (!new File(mergedAssets, owner).isDirectory()) {
+                    details.exclude()
+                    return
+                }
+                details.path = "${owner}/shaders/Vulkan/" + segments.drop(2).join('/')
+            }
+        }
+    }
+}
+
+/** Writes independent wallpaper packages and removes their assets from the host. */
+abstract class SplitExternalWallpaperPacks extends DefaultTask {
+    @InputDirectory
+    @PathSensitive(PathSensitivity.RELATIVE)
+    abstract DirectoryProperty getInputDir()
+
+    @InputFile
+    @PathSensitive(PathSensitivity.NONE)
+    abstract RegularFileProperty getSigningKey()
+
+    @InputFile
+    @PathSensitive(PathSensitivity.NONE)
+    abstract RegularFileProperty getPublicKey()
+
+    @Input
+    abstract ListProperty<String> getWallpaperIds()
+
+    @OutputDirectory
+    abstract DirectoryProperty getOutputDir()
+
+    @OutputDirectory
+    abstract DirectoryProperty getPackDirectory()
+
+    @Inject
+    abstract FileSystemOperations getFileSystemOperations()
+
+    @TaskAction
+    void split() {
+        File source = inputDir.get().asFile
+        def catalog = new groovy.json.JsonSlurper().parse(new File(source, 'wallpaper-dex.json'))
+        List<String> ids = wallpaperIds.get()
+        def key = KeyFactory.getInstance('RSA')
+                .generatePrivate(new PKCS8EncodedKeySpec(signingKey.get().asFile.bytes))
+        byte[] signer = publicKey.get().asFile.bytes
+        def signature = Signature.getInstance('SHA256withRSA')
+        signature.initSign(key)
+        File packs = packDirectory.get().asFile
+        packs.mkdirs()
+        for (String id : ids) {
+            byte[] payload = buildPayload(source, id, catalog[id])
+            signature.update(payload)
+            byte[] signed = signature.sign()
+            new File(packs, id + '.rewall').withDataOutputStream { out ->
+                out.writeInt(0x52455731) // REW1
+                out.writeShort(signer.length)
+                out.writeShort(signed.length)
+                out.write(signer)
+                out.write(signed)
+                out.write(payload)
+            }
+        }
+        (packs.listFiles() ?: []).findAll {
+            it.name.endsWith('.rewall') && !ids.contains(it.name - '.rewall')
+        }.each {
+            if (!it.delete()) throw new GradleException("Cannot remove obsolete package ${it}")
+        }
+
+        def removed = ids as Set
+        def usedParents = catalog.findAll { id, parent -> !removed.contains(id) && parent }
+                .values().toSet()
+        removed.addAll(ids.collect { catalog[it] }.findAll { it && !usedParents.contains(it) })
+        File host = outputDir.get().asFile
+        fileSystemOperations.sync {
+            from(source)
+            exclude(removed.collect { "${it}/**" } + ['wallpaper-dex.json'])
+            into(host)
+        }
+        def bundled = catalog.findAll { id, parent -> !removed.contains(id) }
+        new File(host, 'wallpaper-dex.json').setText(groovy.json.JsonOutput.toJson(bundled) + '\n', 'UTF-8')
+    }
+
+    private byte[] buildPayload(File source, String id, String parent) {
+        if (parent == null || !new File(source, "${id}/classes.dex").isFile()) {
+            throw new GradleException("Missing external DEX for ${id}")
+        }
+        def payload = new ByteArrayOutputStream()
+        def zip = new ZipOutputStream(payload)
+        try {
+            zip.putNextEntry(new ZipEntry('pack.json'))
+            zip.write(groovy.json.JsonOutput.toJson([id: id, hostApi: 1]).getBytes('UTF-8'))
+            zip.closeEntry()
+            addTree(zip, new File(source, id), id, true)
+            if (parent) {
+                addTree(zip, new File(source, parent), "${id}/shared/${parent}", false)
+            }
+        } finally {
+            zip.close()
+        }
+        return payload.toByteArray()
+    }
+
+    private void addTree(ZipOutputStream zip, File directory, String prefix, boolean includeDex) {
+        project.fileTree(directory) {
+            if (!includeDex) exclude('classes.dex')
+        }.files.sort().each { file ->
+            String path = directory.toPath().relativize(file.toPath()).toString()
+                    .replace(File.separatorChar, '/' as char)
+            zip.putNextEntry(new ZipEntry("${prefix}/${path}"))
+            file.withInputStream { zip << it }
+            zip.closeEntry()
+        }
+    }
+}
+
+abstract class PrepareWallpaperPackKey extends DefaultTask {
+    @OutputDirectory
+    abstract DirectoryProperty getKeyDirectory()
+
+    @TaskAction
+    void prepare() {
+        ensureLocalKey(keyDirectory.get().asFile)
+    }
+
+    static void ensureLocalKey(File directory) {
+        File privateKey = new File(directory, 'private.der')
+        File publicKey = new File(directory, 'public.der')
+        if (privateKey.isFile() && publicKey.isFile()) return
+        def generator = KeyPairGenerator.getInstance('RSA')
+        generator.initialize(2048)
+        def keys = generator.generateKeyPair()
+        directory.mkdirs()
+        privateKey.bytes = keys.private.encoded
+        publicKey.bytes = keys.public.encoded
+    }
+}
+
+/** Package one wallpaper or shared implementation as an asset DEX. */
+abstract class DexWallpaperModule extends DefaultTask {
+    @Classpath
+    abstract ConfigurableFileCollection getAndroidLibraries()
+
+    @Classpath
+    abstract ConfigurableFileCollection getModuleClasspath()
+
+    @Classpath
+    abstract ConfigurableFileCollection getSharedClasses()
+
+    @InputDirectory
+    @PathSensitive(PathSensitivity.RELATIVE)
+    abstract DirectoryProperty getModuleClasses()
+
+    @Input
+    abstract Property<String> getModuleId()
+
+    @Input
+    abstract ListProperty<String> getEntryClasses()
+
+    @Input
+    abstract Property<Integer> getMinimumApi()
+
+    @OutputDirectory
+    abstract DirectoryProperty getOutputDir()
+
+    @TaskAction
+    void dex() {
+        File assets = outputDir.get().asFile
+        assets.deleteDir()
+        File output = new File(assets, moduleId.get())
+        output.mkdirs()
+        File classes = moduleClasses.get().asFile
+        def programDirs = [classes] + sharedClasses.files
+        entryClasses.get().each { entry ->
+            String path = entry.replace('.', '/') + '.class'
+            if (!programDirs.any { new File(it, path).isFile() } &&
+                    !moduleClasspath.any { it.isDirectory() && new File(it, path).isFile() }) {
+                throw new GradleException("${moduleId.get()} has no compiled entry class ${entry}")
+            }
+        }
+        // Use the same D8 version as AGP's host dex tasks.
+        def command = D8Command.builder()
+                .setMinApiLevel(minimumApi.get())
+                .setOutput(output.toPath(), OutputMode.DexIndexed)
+                .addLibraryFiles(androidLibraries.files.collect { it.toPath() })
+                .addProgramFiles(programDirs.collectMany { directory ->
+                    project.fileTree(directory) { include '**/*.class' }.files.sort().collect { it.toPath() }
+                })
+        moduleClasspath.each { dependency ->
+            if (dependency.isDirectory()) {
+                command.addClasspathResourceProvider(DirectoryClassFileProvider.fromDirectory(dependency.toPath()))
+            } else {
+                command.addClasspathFiles(dependency.toPath())
+            }
+        }
+        def workers = Executors.newFixedThreadPool(2)
+        try {
+            D8.run(command.build(), workers)
+        } finally {
+            workers.shutdown()
+        }
+        if (output.listFiles()*.name != ['classes.dex']) {
+            throw new GradleException("${moduleId.get()} must produce exactly one classes.dex")
+        }
+    }
+}
+
+/** Maps each generated DEX to its optional shared parent. */
+abstract class WriteWallpaperDexCatalog extends DefaultTask {
+    @Input
+    abstract MapProperty<String, String> getParents()
+
+    @OutputDirectory
+    abstract DirectoryProperty getOutputDir()
+
+    @TaskAction
+    void writeCatalog() {
+        File output = outputDir.get().asFile
+        output.mkdirs()
+        new File(output, 'wallpaper-dex.json').setText(
+                groovy.json.JsonOutput.toJson(new TreeMap(parents.get())) + '\n', 'UTF-8')
+    }
+}
+
+def versionPropsFile = rootProject.file('gradle.properties')
+def versionProps = new Properties()
+if (versionPropsFile.exists()) {
+    versionPropsFile.withInputStream { versionProps.load(it) }
+}
+
+def appVersionCode = (versionProps.getProperty('APP_VERSION_CODE', '1') as String).toInteger()
+def appVersionName = versionProps.getProperty('APP_VERSION_NAME', '1.0') as String
+
+def requestedTasks = gradle.startParameter.taskNames.collect { it.toLowerCase() }
+def debugExternalWallpaperPacks = providers.gradleProperty('externalWallpaperPacks').isPresent()
+def externalCubeTrial = !debugExternalWallpaperPacks && providers.gradleProperty('externalCubeTrial').isPresent()
+def debugExternalPackBuild = debugExternalWallpaperPacks || externalCubeTrial
+def packKeyDirectory = rootProject.file('.gradle/external-wallpaper-packs')
+if (debugExternalPackBuild) {
+    PrepareWallpaperPackKey.ensureLocalKey(packKeyDirectory)
+}
+def prepareWallpaperPackKey = tasks.register('prepareWallpaperPackKey', PrepareWallpaperPackKey) {
+    keyDirectory.set(packKeyDirectory)
+}
+def releaseRequested = requestedTasks.any { it.contains('release') }
+def isNightlyBuildRequested = requestedTasks.any { it.contains('nightly') } && !releaseRequested
+
+/**
+ * 开发向的构建（debug / nightly）：版本名带构建时间戳。
+ *
+ * <p>看的是**命令行任务名**而不是变体；`./gradlew assemble`、`build` 这类不带
+ * debug/release 字样的调用会被当成正式包（失败方向安全）。
+ */
+def isDevBuildRequested = (isNightlyBuildRequested || requestedTasks.any { it.contains('debug') }) &&
+        !releaseRequested
+
+/**
+ * 隐藏壁纸（assets/<id>/info.json 里 "hidden": true）不编入发布包：
+ * 全量包只在 debug / nightly 保留，release 过滤；来源分组包一律不带。
+ * 即使某个隐藏壁纸列在分组清单里（water / plant3d），也会在这里被排除。
+ *
+ * 列表从 info.json 自动推导，不写死名字。
+ */
+def hiddenAssetDirs = []
+file('src/main/assets').listFiles()?.each { dir ->
+    if (!dir.isDirectory()) return
+    def info = new File(dir, 'info.json')
+    if (!info.exists()) return
+    try {
+        if (new groovy.json.JsonSlurper().parseText(info.text).hidden == true) {
+            hiddenAssetDirs << dir.name
+        }
+    } catch (Exception ignored) {
+        // 解析失败就当它不是隐藏壁纸，不因为一个坏 json 影响构建
+    }
+}
+
+def groupAssetDirs = [
+        basic    : ['fall', 'galaxy', 'grass', 'nexus', 'polarclock', 'walkaround', 'water'],
+        mtk      : ['bokeh', 'fireworks', 'grass', 'plant3d', 'wildworld'],
+        musicvis : ['musicvis', 'vis1', 'vis2', 'vis3', 'vis4', 'vis5', 'vis6'],
+        samsung  : ['aurora1', 'aurora2', 'bluesea', 'deepsea', 'dandelion', 'luminousdots',
+                    'microbes', 'ocean', 'oceanwaves', 'weatherwallpapers', 'windmill'],
+]
+def groupByWallpaper = [:]
+groupAssetDirs.each { group, ids -> ids.each { id -> groupByWallpaper[id] = group } }
+
+/** 单个壁纸包除了自己的目录，还要带上的共享 assets。 */
+def sharedAssetsForWallpaper = { String id ->
+    def extra = []
+    if (id.startsWith('vis')) extra << 'musicvis'
+    if (id == 'ocean' || id == 'windmill') extra << 'weatherwallpapers'
+    extra
+}
+
+def wallpaperTitle = { File dir ->
+    def lang = new File(dir, 'language/default.json')
+    if (!lang.exists()) return dir.name
+    try {
+        return new groovy.json.JsonSlurper().parseText(lang.text).title ?: dir.name
+    } catch (Exception ignored) {
+        return dir.name
+    }
+}
+
+/** 可见壁纸：用来生成单壁纸安装包（隐藏壁纸不生成）。 */
+def visibleWallpapers = []
+file('src/main/assets').listFiles()?.sort { it.name }?.each { dir ->
+    if (!dir.isDirectory()) return
+    def info = new File(dir, 'info.json')
+    if (!info.exists()) return
+    def json
+    try {
+        json = new groovy.json.JsonSlurper().parseText(info.text)
+    } catch (Exception ignored) {
+        return
+    }
+    if (json.hidden == true) return
+    visibleWallpapers << [id: dir.name, title: wallpaperTitle(dir), group: groupByWallpaper[dir.name]]
+}
+
+/** 分组实际打进去的壁纸（隐藏壁纸已在 assets 生成时排除）。 */
+def effectiveGroupIds = { String group ->
+    groupAssetDirs[group].findAll { !hiddenAssetDirs.contains(it) }
+}
+
+/** 一个壁纸通过反射加载的类名。 */
+def reflectiveClassesFor = { String id ->
+    def info = file("src/main/assets/${id}/info.json")
+    if (!info.exists()) return []
+    def json
+    try {
+        json = new groovy.json.JsonSlurper().parseText(info.text)
+    } catch (Exception ignored) {
+        return []
+    }
+    return ['plugin', 'previewClass', 'pluginVk', 'fragment']
+            .collect { json[it] as String }
+            .findAll { it != null && !it.isEmpty() }
+}
+
+/** 为变体生成只保留选中壁纸反射类的 R8 规则。 */
+def variantRulesFor = { String name, Collection<String> ids ->
+    def classes = ids.collectMany { id -> reflectiveClassesFor(id) }.unique()
+    def f = file("$buildDir/generated/proguard/${name}.pro")
+    f.parentFile.mkdirs()
+    def text = new StringBuilder()
+    text.append("# Generated: keep only the reflectively loaded classes for this variant.\n")
+    classes.each { c -> text.append("-keep class ${c} { *; }\n") }
+    f.text = text.toString()
+    return f
+}
+
+// 同时请求开发包与 release 时（例如 `./gradlew assemble`）只能二选一，
+// 这里按正式包处理并明确告知，避免开发包少素材时一头雾水。
+if (releaseRequested && requestedTasks.any { it.contains('debug') || it.contains('nightly') }) {
+    println("[assets] 本次构建同时包含开发包(debug/nightly)与 release，按正式包处理，" +
+            "隐藏壁纸不编入：" + hiddenAssetDirs +
+            "  单独出开发包请执行 assembleDebug / assembleNightly")
+}
+def debugTimestamp = new Date().format('yyyy.MM.dd.HH.mm', TimeZone.getTimeZone('Asia/Shanghai'))
+def resolvedAppVersionName = !isDevBuildRequested
+        ? appVersionName
+        : (isNightlyBuildRequested ? "Nightly${debugTimestamp}" : "DeBug${debugTimestamp}")
+
+def bumpAppVersion = {
+    Properties props = new Properties()
+    if (versionPropsFile.exists()) {
+        versionPropsFile.withInputStream { props.load(it) }
+    }
+
+    int currentCode = (props.getProperty('APP_VERSION_CODE', '1') as String).toInteger()
+    String currentName = props.getProperty('APP_VERSION_NAME', '1.0') as String
+
+    BigDecimal nextName = new BigDecimal(currentName)
+            .add(new BigDecimal('0.1'))
+            .setScale(1, RoundingMode.HALF_UP)
+
+    props.setProperty('APP_VERSION_CODE', String.valueOf(currentCode + 1))
+    props.setProperty('APP_VERSION_NAME', nextName.toPlainString())
+
+    versionPropsFile.withOutputStream { output ->
+        props.store(output, 'App version managed by Gradle')
+    }
+
+    println("[version] Release built. Next versionName=${nextName.toPlainString()}, versionCode=${currentCode + 1}")
+}
+
+android {
+    /*
+     * ASTC 贴图本来就是压缩态，再让 aapt deflate 一遍只是白花安装期和读取期的 CPU。
+     */
+    aaptOptions {
+        noCompress 'astc'
+    }
+
+	compileSdk 35
+	namespace "com.reandroid.wallpaper"
+
+    ndkVersion "25.2.9519653"
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    sourceSets {
+        main {
+            jniLibs.srcDirs = ['src/main/jniLibs']
+            shaders.srcDirs = ['src/main/shaders']
+            // assets 由下面的 variant API 按来源分组生成；main 不再直接打包全量 assets。
+            assets.srcDirs = []
+        }
+        // Keep testing hidden wallpapers without putting their classes in the release APK.
+        maybeCreate('testRelease').java.srcDirs(
+                hiddenAssetDirs.collect { id -> "src/main/java/com/reandroid/wallpaper/${id}" })
+        maybeCreate('testDebugStage3').java.srcDir('src/main/java/com/reandroid/wallpaper')
+        maybeCreate('testReleaseStage3').java.srcDir('src/main/java/com/reandroid/wallpaper')
+        // 单壁纸包沿用所属分组的权限裁剪；不在任何分组里的壁纸使用 main 的完整权限。
+        visibleWallpapers.each { w ->
+            if (w.group != null) {
+                maybeCreate(w.id).manifest.srcFile "src/${w.group}/AndroidManifest.xml"
+            }
+        }
+    }
+
+    defaultConfig {
+        applicationId "com.reandroid.wallpaper"
+        minSdk 24
+        targetSdk 35
+        versionCode appVersionCode
+        versionName resolvedAppVersionName
+
+        ndk {
+            abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86', 'x86_64'
+        }
+
+        /*
+         * 夜间通道的两块信息。
+         *
+         * BUILD_TIME_MS —— 这次构建的时刻。夜间版的检查更新拿它和 release 的 published_at
+         *   比**日期**（夜间包每天一条，日粒度就够；也不用 versionCode —— 它与正式包同号）。
+         *   配置期求值。
+         * IS_NIGHTLY —— 只有 nightly 变体会覆盖成 true；关于页据此决定显不显示那个入口。
+         */
+        buildConfigField "long", "BUILD_TIME_MS", "${System.currentTimeMillis()}L"
+        buildConfigField "boolean", "IS_NIGHTLY", "false"
+        buildConfigField "boolean", "IS_GROUP_APP", "false"
+        buildConfigField "boolean", "HAS_WEATHER", "true"
+        buildConfigField "boolean", "USE_WALLPAPER_DEX", "false"
+        buildConfigField "boolean", "ENABLE_EXTERNAL_WALLPAPER_PACKS", "false"
+        buildConfigField "String", "TRUSTED_WALLPAPER_PACK_KEY", '""'
+
+        // 应用名由 manifest 占位符提供：全量包走本地化字符串，分组包用各自的固定名字。
+        manifestPlaceholders = [appLabel: "@string/wallpapers"]
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    lint {
+        // arrays in locale-specific folders (zh-rCN, ja, ko, etc.) override base values
+        // without a corresponding base declaration — these are intentional translations,
+        // not leftover cruft.
+        disable 'ExtraTranslation'
+    }
+
+    signingConfigs {
+        release {
+            // 使用 gradle.properties 中定义的变量（安全访问，避免未定义属性抛出异常）
+            def releaseStoreFile = project.hasProperty('RELEASE_STORE_FILE') ? project.property('RELEASE_STORE_FILE') : "${rootDir}/NNBW666.jks"
+            storeFile rootProject.file(releaseStoreFile)
+
+            storePassword project.hasProperty('RELEASE_STORE_PASSWORD') ? project.property('RELEASE_STORE_PASSWORD') : ''
+            keyAlias project.hasProperty('RELEASE_KEY_ALIAS') ? project.property('RELEASE_KEY_ALIAS') : ''
+            keyPassword project.hasProperty('RELEASE_KEY_PASSWORD') ? project.property('RELEASE_KEY_PASSWORD') : ''
+        }
+
+        /*
+         * 夜间通道的调试签名 —— **提交进仓库**的固定密钥。
+         *
+         * 为什么要提交：CI 的 runner 每次都是新机器，`~/.android/debug.keystore` 不存在时
+         * 会**现生成一把随机密钥**，于是今天的夜间包和明天签名不同、互相覆盖不了
+         * （INSTALL_FAILED_UPDATE_INCOMPATIBLE，只能先卸载 → 设置与壁纸绑定全丢）。
+         *
+         * 为什么可以公开：调试密钥按约定就是公开的（别名/密码固定 androiddebugkey / android），
+         * 而且它只签**包名带 .nightly** 的那个包 —— 泄露也签不出能覆盖正式版的更新
+         * （正式签名是上面那把自己保管的）。仓库里唯一放行的签名文件就是它，见 ci_checks。
+         */
+        debug {
+            storeFile rootProject.file('debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+            shrinkResources false
+        }
+        releaseStage3 {
+            initWith release
+            buildConfigField 'boolean', 'USE_WALLPAPER_DEX', 'true'
+            buildConfigField 'boolean', 'ENABLE_EXTERNAL_WALLPAPER_PACKS', 'true'
+        }
+        debug {
+            // 使用与 release 相同的 signingConfig（可改为单独的 debug keystore）
+            signingConfig signingConfigs.release
+        }
+        debugStage3 {
+            initWith debug
+            applicationIdSuffix debugExternalWallpaperPacks ? '.stage3.external' :
+                    (externalCubeTrial ? '.stage3.packtrial' : '.stage3')
+            signingConfig signingConfigs.debug
+            manifestPlaceholders = [appLabel: debugExternalWallpaperPacks ? 'Reborn External Wallpapers' :
+                    (externalCubeTrial ? 'Reborn Cube Pack Trial' : 'Reborn Stage 3')]
+            buildConfigField 'boolean', 'USE_WALLPAPER_DEX', 'true'
+            buildConfigField 'boolean', 'ENABLE_EXTERNAL_WALLPAPER_PACKS', 'true'
+            if (debugExternalPackBuild) {
+                buildConfigField 'String', 'TRUSTED_WALLPAPER_PACK_KEY',
+                        '"' + new File(packKeyDirectory, 'public.der').bytes.encodeBase64().toString() + '"'
+            }
+        }
+        /*
+         * 每日构建通道：与正式版**并存**（独立包名），供测试者装当天的最新提交。
+         *
+         * initWith debug 继承 debuggable 等；但**签名必须显式覆盖** —— debug 那份刻意复用了
+         * release 签名（方便本地 debug 覆盖安装正式版），nightly 若继承它就能覆盖用户的正式安装。
+         * 这里先用 signingConfigs.debug（本机稳定）。接 CI 时要换成提交进仓库的那把调试密钥库：
+         * runner 每次现生成的话密钥都不同，夜间包互相覆盖不了（INSTALL_FAILED_UPDATE_INCOMPATIBLE）。
+         */
+        nightly {
+            initWith debug
+            applicationIdSuffix ".nightly"
+            signingConfig signingConfigs.debug
+            buildConfigField "boolean", "IS_NIGHTLY", "true"
+        }
+        /*
+         * 来源分组的独立安装包。和 nightly 一样是独立 buildType，因此
+         * assembleDebug / assembleRelease 仍然只产出全量包；分组包用
+         * :app:assembleBasic 这类任务单独构建。各自只打包本组 assets。
+         */
+        basic {
+            initWith release
+            applicationIdSuffix ".basic"
+            signingConfig signingConfigs.release
+            buildConfigField "boolean", "IS_GROUP_APP", "true"
+            manifestPlaceholders = [appLabel: "Reborn Basic Live Wallpaper"]
+            minifyEnabled true
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),
+                    'proguard-rules.pro',
+                    variantRulesFor('basic', effectiveGroupIds('basic'))
+        }
+        mtk {
+            initWith release
+            applicationIdSuffix ".mtk"
+            signingConfig signingConfigs.release
+            buildConfigField "boolean", "IS_GROUP_APP", "true"
+            manifestPlaceholders = [appLabel: "Reborn MTK Live Wallpaper"]
+            minifyEnabled true
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),
+                    'proguard-rules.pro',
+                    variantRulesFor('mtk', effectiveGroupIds('mtk'))
+        }
+        musicvis {
+            initWith release
+            applicationIdSuffix ".musicvis"
+            signingConfig signingConfigs.release
+            buildConfigField "boolean", "IS_GROUP_APP", "true"
+            buildConfigField "boolean", "HAS_WEATHER", "false"
+            manifestPlaceholders = [appLabel: "Reborn MusicVisualization Live Wallpaper"]
+            minifyEnabled true
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),
+                    'proguard-rules.pro',
+                    variantRulesFor('musicvis', effectiveGroupIds('musicvis'))
+        }
+        samsung {
+            initWith release
+            applicationIdSuffix ".samsung"
+            signingConfig signingConfigs.release
+            buildConfigField "boolean", "IS_GROUP_APP", "true"
+            manifestPlaceholders = [appLabel: "Reborn Samsung Live Wallpaper"]
+            minifyEnabled true
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),
+                    'proguard-rules.pro',
+                    variantRulesFor('samsung', effectiveGroupIds('samsung'))
+        }
+        /*
+         * 单壁纸安装包：每个可见壁纸一个独立 buildType，只打这个壁纸的 assets。
+         * 和分组包一样不进入 assembleDebug / assembleRelease；用 :app:assemble<id> 单独构建。
+         */
+        def reservedBuildTypes = ['debug', 'debugStage3', 'release', 'releaseStage3',
+                                  'nightly', 'basic', 'mtk', 'musicvis', 'samsung']
+        visibleWallpapers.each { w ->
+            if (reservedBuildTypes.contains(w.id)) return
+            create(w.id) {
+                initWith release
+                applicationIdSuffix ".${w.id}"
+                signingConfig signingConfigs.release
+                buildConfigField "boolean", "IS_GROUP_APP", "true"
+                buildConfigField "boolean", "HAS_WEATHER",
+                        "${['grass', 'ocean', 'windmill'].contains(w.id)}"
+                manifestPlaceholders = [appLabel: "${w.title} Live Wallpaper"]
+                minifyEnabled true
+                shrinkResources false
+                proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),
+                        'proguard-rules.pro',
+                        variantRulesFor(w.id, [w.id])
+            }
+        }
+    }
+}
+
+// Enable imports after grouped and single-wallpaper build types have copied release defaults.
+android.buildTypes.release.buildConfigField('boolean', 'ENABLE_EXTERNAL_WALLPAPER_PACKS', 'true')
+
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        def buildType = variant.buildType
+        def variantName = variant.name.capitalize()
+        def releaseExternal = buildType == 'releaseStage3'
+        def debugStage3 = buildType == 'debugStage3'
+        def allExternal = releaseExternal || (debugStage3 && debugExternalWallpaperPacks)
+        def groupAssets = groupAssetDirs[buildType]
+        def single = visibleWallpapers.find { it.id == buildType }
+        def isGroup = groupAssets != null
+        def isSingle = single != null
+        def included = isGroup
+                ? groupAssets
+                : (isSingle ? [single.id] + sharedAssetsForWallpaper(single.id) : [])
+        // 隐藏壁纸：全量包只在 release 过滤；分组包和单壁纸包都不带其它隐藏壁纸。
+        def excluded = (isGroup || buildType == 'release') ? hiddenAssetDirs : []
+        def task = tasks.register("sync${variant.name.capitalize()}Assets", SyncSelectedAssets) {
+            sourceDir = file('src/main/assets')
+            includes = included
+            excludes = excluded
+            outputDir.set(layout.buildDirectory.dir("generated/assets/${variant.name}"))
+        }
+        variant.sources.assets?.addGeneratedSourceDirectory(task, { it.outputDir })
+        if (debugStage3 || releaseExternal) {
+            def wallpaperCode = file('src/main/java/com/reandroid/wallpaper')
+            def modules = [:]
+            ['musicvis', 'weatherwallpapers'].each { id ->
+                modules[id] = [sources: fileTree(new File(wallpaperCode, id)) { include '*.java' },
+                               parent: '', entries: []]
+            }
+            file('src/main/assets').listFiles().sort { it.name }.each { dir ->
+                File info = new File(dir, 'info.json')
+                if (!info.isFile()) return
+                def metadata = new groovy.json.JsonSlurper().parse(info)
+                String plugin = metadata.plugin
+                if (!plugin || !plugin.startsWith('com.reandroid.wallpaper.')) {
+                    throw new GradleException("Missing wallpaper plugin class in ${info}")
+                }
+                String packageName = plugin.substring(0, plugin.lastIndexOf('.'))
+                String parent = sharedAssetsForWallpaper(dir.name).find { modules.containsKey(it) } ?: ''
+                modules[dir.name] = [
+                    sources: fileTree("src/main/java/${packageName.replace('.', '/')}") {
+                        include '**/*.java'
+                    },
+                    parent: parent,
+                    entries: [plugin, metadata.pluginVk, metadata.previewClass, metadata.fragment]
+                            .findAll { it }
+                ]
+            }
+            def assigned = modules.values().collectMany { it.sources.files }.countBy { it }
+            def misplaced = fileTree(wallpaperCode).matching { include '**/*.java' }.files.findAll {
+                assigned[it] != 1
+            }
+            if (!misplaced.isEmpty()) {
+                throw new GradleException("Wallpaper sources must belong to exactly one module: ${misplaced}")
+            }
+
+            // AGP registers its compile task after onVariants callbacks.
+            def hostTask = "compile${variantName}JavaWithJavac"
+            def host = providers.provider { tasks.named(hostTask, JavaCompile).get() }
+            def bootClasspath = sdkComponents.bootClasspath
+            def compilations = [:]
+            modules.each { id, module ->
+                def hostDependencies = files(host.map { it.classpath },
+                        host.flatMap { it.destinationDirectory })
+                def moduleDependencies = files(hostDependencies)
+                def parentClasses = null
+                if (module.parent) {
+                    parentClasses = compilations[module.parent].flatMap { it.destinationDirectory }
+                    moduleDependencies.from(parentClasses)
+                }
+                def compileModule = tasks.register("compile${variantName}${id.capitalize()}Module", JavaCompile) {
+                    dependsOn(hostTask)
+                    source(module.sources)
+                    classpath = moduleDependencies
+                    options.bootstrapClasspath = files(bootClasspath)
+                    options.encoding = 'UTF-8'
+                    javaCompiler.set(host.flatMap { it.javaCompiler })
+                    sourceCompatibility = '1.8'
+                    targetCompatibility = '1.8'
+                    destinationDirectory.set(layout.buildDirectory.dir("intermediates/${variant.name}/wallpaper-classes/${id}"))
+                }
+                compilations[id] = compileModule
+                def dexModule = tasks.register("dex${variantName}${id.capitalize()}Module", DexWallpaperModule) {
+                    androidLibraries.from(bootClasspath)
+                    if (allExternal && parentClasses != null) {
+                        moduleClasspath.from(hostDependencies)
+                        sharedClasses.from(parentClasses)
+                    } else {
+                        moduleClasspath.from(moduleDependencies)
+                    }
+                    moduleClasses.set(compileModule.flatMap { it.destinationDirectory })
+                    moduleId.set(id)
+                    entryClasses.set(module.entries)
+                    minimumApi.set(variant.minSdk.apiLevel)
+                    outputDir.set(layout.buildDirectory.dir("generated/${variant.name}/wallpaper-dex/${id}"))
+                }
+                if (!allExternal || !module.entries.isEmpty()) {
+                    variant.sources.assets?.addGeneratedSourceDirectory(dexModule, { it.outputDir })
+                }
+            }
+            def catalog = tasks.register("write${variantName}WallpaperDexCatalog", WriteWallpaperDexCatalog) {
+                parents.set(modules.collectEntries { id, module -> [(id): module.parent] })
+                outputDir.set(layout.buildDirectory.dir("generated/${variant.name}/wallpaper-catalog"))
+            }
+            variant.sources.assets?.addGeneratedSourceDirectory(catalog, { it.outputDir })
+        }
+        def relocateShaders = tasks.register(
+                "relocate${variant.name.capitalize()}VulkanShaders", RelocateVulkanShaders)
+        variant.artifacts.use(relocateShaders)
+                .wiredWithDirectories({ it.inputDir }, { it.outputDir })
+                .toTransform(SingleArtifact.ASSETS.INSTANCE)
+        if (allExternal || (debugStage3 && externalCubeTrial)) {
+            def ids = allExternal
+                    ? file('src/main/assets').listFiles().findAll { new File(it, 'info.json').isFile() }.name.sort()
+                    : ['cube']
+            def splitPacks = tasks.register("split${variantName}WallpaperPacks", SplitExternalWallpaperPacks) {
+                signingKey.set(prepareWallpaperPackKey.flatMap { it.keyDirectory.file('private.der') })
+                publicKey.set(prepareWallpaperPackKey.flatMap { it.keyDirectory.file('public.der') })
+                wallpaperIds.set(ids)
+                def subdirectory = releaseExternal ? 'all' : (allExternal ? 'debug-all' : 'cube-trial')
+                packDirectory.set(layout.buildDirectory.dir("outputs/wallpaper-packs/${subdirectory}"))
+            }
+            variant.artifacts.use(splitPacks)
+                    .wiredWithDirectories({ it.inputDir }, { it.outputDir })
+                    .toTransform(SingleArtifact.ASSETS.INSTANCE)
+            if (allExternal) {
+                def archivePacks = tasks.register(releaseExternal
+                        ? 'archiveExternalWallpaperPacks' : 'archiveDebugExternalWallpaperPacks', Zip) {
+                    from(splitPacks.flatMap { it.packDirectory }) {
+                        include '*.rewall'
+                    }
+                    destinationDirectory.set(layout.buildDirectory.dir('outputs/wallpaper-packs'))
+                    archiveFileName.set(releaseExternal ? 'all-wallpaper-packs.zip' : 'all-debug-wallpaper-packs.zip')
+                    entryCompression = ZipEntryCompression.STORED
+                    reproducibleFileOrder = true
+                    preserveFileTimestamps = false
+                }
+                tasks.matching { it.name == "assemble${variantName}" }.configureEach {
+                    dependsOn(archivePacks)
+                }
+            }
+        }
+    }
+}
+
+// Release already omits hidden assets. Omit their matching Java packages without enabling R8.
+tasks.withType(JavaCompile).configureEach {
+    if (name == 'compileReleaseJavaWithJavac') {
+        exclude(hiddenAssetDirs.collect { id -> "com/reandroid/wallpaper/${id}/**" })
+    }
+    if (name == 'compileDebugStage3JavaWithJavac' || name == 'compileReleaseStage3JavaWithJavac') {
+        exclude('com/reandroid/wallpaper/*/**/*.java')
+    }
+}
+
+def ndkBuildExecutable = new File(android.ndkDirectory, Os.isFamily(Os.FAMILY_WINDOWS) ? 'ndk-build.cmd' : 'ndk-build')
+tasks.register('buildVulkanNative', Exec) {
+    workingDir file('src/main/jni')
+    commandLine ndkBuildExecutable.absolutePath,
+            'NDK_PROJECT_PATH=null',
+            'APP_BUILD_SCRIPT=Android.mk',
+            'NDK_APPLICATION_MK=Application.mk',
+            'NDK_OUT=../../../build/galaxyvk/obj',
+            'NDK_LIBS_OUT=../jniLibs',
+            'APP_ABI=arm64-v8a,armeabi-v7a,x86,x86_64',
+            'APP_PLATFORM=android-24'
+}
+
+tasks.named('preBuild').configure {
+    dependsOn(tasks.named('buildVulkanNative'))
+}
+
+tasks.named('clean').configure {
+    doLast {
+        delete file('src/main/jniLibs')
+        delete file('src/main/jni/obj')
+        delete file('src/main/jni/libs')
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.3.1'
+    implementation 'androidx.cardview:cardview:1.0.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'com.github.bumptech.glide:glide:4.16.0'
+    implementation 'androidx.preference:preference:1.1.1'
+    implementation 'androidx.viewpager2:viewpager2:1.0.0'
+
+    // Test
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.mockito:mockito-core:4.11.0'
+}
+
+/*
+ * 把 assets 声明成单元测试的输入。
+ *
+ * 有几个测试是在**运行时**去读 src/main/assets 下的文件的（GrassShaderCompileTest 读
+ * 着色器、SunLutAssetsTest 读贴图）。Gradle 看不到这种关系 —— 它只按已声明的输入算
+ * up-to-date 和缓存键，于是"只改了着色器、没改测试源码"时，
+ * :app:testDebugUnitTest 会直接报 UP-TO-DATE 并把上一次的绿端回来，**一次都没跑**。
+ *
+ * 这个坑很难发现，因为它只在"先跑绿一次、再改资源、再跑"的顺序下出现：如果刚编辑过测试
+ * 源码，编译任务会重跑、顺带把测试任务也带成 out-of-date，看起来一切正常。
+ *
+ * 实测（注入一行语法错误的着色器后）：加这段之前 "UP-TO-DATE / BUILD SUCCESSFUL"，
+ * 加之后正常 FAILED。缓存键对"着色器都对"和"少了一条着色器"原本完全相同，
+ * 也就是说 Gradle 根本区分不了这两种状态。
+ */
+tasks.withType(Test).configureEach {
+    inputs.dir("src/main/assets")
+        .withPropertyName("testReadAssets")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.dir("src/main/shaders")
+        .withPropertyName("testReadVulkanShaders")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+}
+
+def shouldBumpAfterBuild = false
+gradle.taskGraph.whenReady { graph ->
+    shouldBumpAfterBuild = graph.hasTask(':app:assembleRelease') || graph.hasTask('assembleRelease')
+}
+
+gradle.buildFinished { result ->
+    if (shouldBumpAfterBuild && result.failure == null) {
+        bumpAppVersion()
+    }
+}

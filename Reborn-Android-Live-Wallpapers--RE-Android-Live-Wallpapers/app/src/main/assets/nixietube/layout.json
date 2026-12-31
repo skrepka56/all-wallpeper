@@ -1,0 +1,48 @@
+{
+  "prefs": [
+    {
+      "type": "list",
+      "key": "nixie_time_format",
+      "title": "nixie_time_format",
+      "default": "24",
+      "values": [
+        "12",
+        "24"
+      ],
+      "labels": [
+        "nixie_time_format_label_12",
+        "nixie_time_format_label_24"
+      ]
+    },
+    {
+      "type": "switch",
+      "key": "nixie_audio_enabled",
+      "title": "nixie_audio_enabled",
+      "default": "true"
+    },
+    {
+      "type": "list",
+      "key": "nixie_audio_source",
+      "title": "nixie_audio_source",
+      "default": "0",
+      "values": [
+        "0",
+        "1"
+      ],
+      "labels": [
+        "nixie_audio_source_label_0",
+        "nixie_audio_source_label_1"
+      ],
+      "dependency": "nixie_audio_enabled"
+    },
+    {
+      "type": "seekbar",
+      "key": "nixie_threshold_db",
+      "title": "nixie_threshold_db",
+      "default": "-25",
+      "min": -60,
+      "max": -10,
+      "dependency": "nixie_audio_enabled"
+    }
+  ]
+}

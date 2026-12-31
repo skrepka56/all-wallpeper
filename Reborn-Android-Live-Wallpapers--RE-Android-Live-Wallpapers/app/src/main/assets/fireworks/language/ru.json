@@ -1,0 +1,21 @@
+{
+  "title": "Фейерверки",
+  "pref_fireworks_group_burst": "Фейерверк",
+  "pref_fireworks_group_background": "Фон",
+  "pref_custom_background": "",
+  "pref_reset_background": "",
+  "pref_fireworks_count_title": "Количество фейерверков",
+  "pref_fireworks_count_summary": "Сколько фейерверков одновременно взлетает и взрывается",
+  "pref_fireworks_tails_title": "Шлейфы взрыва",
+  "pref_fireworks_tails_summary": "Разлетающиеся искры оставляют светящиеся шлейфы; выше нагрузка",
+  "pref_fireworks_palette_title": "Палитра",
+  "pref_fireworks_palette_summary": "Оригинал выбирает каждый канал случайно (тускло); яркая использует насыщенные тона",
+  "pref_fireworks_palette_label_original": "Оригинал",
+  "pref_fireworks_palette_label_vivid": "Яркая",
+  "pref_fireworks_enhanced_title": "Улучшенные взрывы",
+  "pref_fireworks_enhanced_summary": "Девять форм взрыва, ракеты с целью, ореол ракеты и мерцание",
+  "pref_fireworks_custom_background_summary": "Нажмите, чтобы выбрать пользовательское фоновое изображение",
+  "pref_fireworks_custom_background_title": "Пользовательское фоновое изображение",
+  "pref_fireworks_reset_background_summary": "Удалить пользовательский фон и использовать стандартный",
+  "pref_fireworks_reset_background_title": "Сбросить на фон по умолчанию"
+}

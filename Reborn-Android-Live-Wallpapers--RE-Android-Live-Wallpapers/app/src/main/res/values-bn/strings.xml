@@ -1,0 +1,191 @@
+<!--
+    Copyright (C) 2026 The Reborn Android Live Wallpapers authors
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+         http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+-->
+
+<resources>
+    <string name="about_app_info">অ্যাপ তথ্য</string>
+    <string name="about_bilibili">বিলিবিলি</string>
+    <string name="about_bilibili_url">https://space.bilibili.com/470023065</string>
+    <string name="about_check_nightly">আপডেট দেখুন (নাইটলি)</string>
+    <string name="about_developer">ডেভেলপার</string>
+    <string name="about_disclaimer">দাবিত্যাগ</string>
+    <string name="about_disclaimer_detail">Apache License 2.0-এর অধীনে প্রকাশিত। এই পণ্যের কিছু অংশ অন্যের কাজের উপর ভিত্তি করে তৈরি, যার অধিকার সংশ্লিষ্ট মালিকদের কাছে রয়েছে।</string>
+    <string name="about_disclaimer_title">লাইসেন্স ও স্বীকৃতি</string>
+    <string name="about_email_address">3471348199@qq.com</string>
+    <string name="about_email_address_alt">xujiekai508@gmail.com</string>
+    <string name="about_email_gmail">Gmail</string>
+    <string name="about_email_qq">QQ মেইল</string>
+    <string name="about_feedback">মতামত</string>
+    <string name="about_feedback_contact">মতামতের জন্য, উপরের যোগাযোগের তথ্য ব্যবহার করুন।</string>
+    <string name="about_links">লিঙ্ক এবং যোগাযোগ</string>
+    <string name="about_official_website">ওপেন সোর্স</string>
+    <string name="about_official_website_url">https://github.com/dynnbw/RE-Android-Live-Wallpapers</string>
+    <string name="about_qq">QQ চ্যানেল</string>
+    <!-- 沿用默认: about_qq_url -->
+    <string name="about_thanks">ধন্যবাদ</string>
+    <string name="about_thanks_original">মূল লেখকদের ধন্যবাদ</string>
+    <string name="about_thanks_original_detail">মূল: মিডিয়াটেক, গুগল, স্যামসাং</string>
+    <string name="about_title">পরিচিতি</string>
+    <string name="action_clear_debug_log">লগ বাফার পরিষ্কার করুন</string>
+    <string name="action_debug_location_override">ডিবাগ অবস্থান ওভাররাইড</string>
+    <string name="action_export_debug_log">ডিবাগ লগ রপ্তানি করুন</string>
+    <string name="action_export_settings">ওয়ালপেপার সেটিংস এক্সপোর্ট করুন</string>
+    <string name="action_import_settings">ওয়ালপেপার সেটিংস ইমপোর্ট করুন</string>
+    <string name="app_name">আরইঅ্যানড্রয়েড লাইভ ওয়ালপেপার</string>
+    <string name="app_version_summary">সংস্করণ: %1$s</string>
+    <string name="check_for_updates">Check for Updates</string>
+    <string name="clock_settings">পোলার ঘড়ি সেটিংস</string>
+    <string name="config_open_browser_failed">ব্রাউজার খুলতে অক্ষম</string>
+    <string name="debug_location_clear">পরিষ্কার করুন</string>
+    <string name="debug_location_cleared">ডিবাগ অবস্থান পরিষ্কার করা হয়েছে</string>
+    <string name="debug_location_format">বিন্যাস: অক্ষাংশ, দ্রাঘিমাংশ</string>
+    <string name="debug_location_hint">অক্ষাংশ, দ্রাঘিমাংশ (যেমন 51.5074, -0.1278)</string>
+    <string name="debug_location_invalid">অবৈধ সংখ্যা</string>
+    <string name="debug_location_message">সূর্য/চাঁদের হিসাবের জন্য GPS স্থানাঙ্ক বদলান।\nখালি রাখলে স্বয়ংক্রিয় অবস্থানে ফিরে যাবে।</string>
+    <string name="debug_location_set">ডিবাগ অবস্থান সেট: %1$s, %2$s</string>
+    <string name="debug_location_title">ডিবাগ অবস্থান ওভাররাইড</string>
+    <string name="deepsea_custom_background_summary">একটি পটভূমি ছবি বাছুন</string>
+    <string name="deepsea_custom_background_title">কাস্টম পটভূমি</string>
+    <string name="deepsea_reset_background_summary">কাস্টম পটভূমি মুছে অন্তর্নির্মিতটি ব্যবহার করুন</string>
+    <string name="deepsea_reset_background_title">পটভূমি রিসেট করুন</string>
+    <string name="fireworks_background_reset_toast">ডিফল্ট পটভূমি পুনরুদ্ধার করা হয়েছে</string>
+    <string name="fireworks_custom_background_set_toast">কাস্টম পটভূমি সেট করা হয়েছে। কার্যকর করতে ওয়ালপেপার পুনরায় প্রয়োগ করুন।</string>
+    <string name="grid_feedback_caption">GitHub-এ issue খুলুন</string>
+    <!-- 壁纸磁贴占位格（反馈入口）：壁纸数量为奇数时补在最后一格 -->
+    <string name="grid_feedback_title">ফিডব্যাক ও অনুরোধ</string>
+    <!-- 沿用默认: grid_feedback_url -->
+    <string name="miui_permission_go_settings">সেটিংসে যান</string>
+    <string name="miui_permission_message">প্রিভিউ খুলতে MIUI-তে ম্যানুয়ালি "লাইভ ওয়ালপেপার পরিষেবা" অনুমতি সক্ষম করা প্রয়োজন।\n\nঠিক আছে ট্যাপ করুন, তারপর অনুমতি ব্যবস্থাপনায় এটি সক্ষম করুন।</string>
+    <string name="miui_permission_open_failed">সেটিংস খুলতে অক্ষম</string>
+    <string name="miui_permission_title">অনুমতি প্রয়োজন</string>
+    <string name="no_browser_found">কোন ব্রাউজার পাওয়া যায়নি</string>
+    <string name="no_email_found">কোন ইমেইল অ্যাপ পাওয়া যায়নি</string>
+    <string name="pref_apply_api_title">এপিআই এর জন্য আবেদন করুন</string>
+    <string name="pref_fireworks_custom_background_summary">কাস্টম পটভূমি ছবি বাছতে ট্যাপ করুন</string>
+    <string name="pref_fireworks_custom_background_title">কাস্টম পটভূমি ছবি</string>
+    <string name="pref_fireworks_grass_night_summary">তারাভরা আকাশ ও দোলায়মান ঘাস; ঘাসের পিছনে আতশবাজি</string>
+    <string name="pref_fireworks_grass_night_title">রাতের ঘাস দৃশ্য</string>
+    <string name="pref_fireworks_reset_background_summary">কাস্টম পটভূমি মুছে ডিফল্টটি ব্যবহার করুন</string>
+    <string name="pref_fireworks_reset_background_title">ডিফল্ট পটভূমিতে রিসেট করুন</string>
+    <string name="pref_frame_rate_follow_screen">স্ক্রিন রিফ্রেশ রেট অনুসরণ করুন</string>
+    <string name="pref_frame_rate_power_save">পাওয়ার সেভ মোডে কমান</string>
+    <string name="pref_frame_rate_power_save_summary">ফোন পাওয়ার সেভ মোডে থাকলে ফ্রেম রেট স্বয়ংক্রিয়ভাবে কমে যায়</string>
+    <string name="pref_global_frame_rate">বৈশ্বিক ফ্রেম রেট</string>
+    <string name="pref_microbes_color_mode_modern">নতুন</string>
+    <string name="pref_microbes_color_mode_original">মূল</string>
+    <string name="pref_nexus_custom_background_summary">একটি পটভূমি ছবি বাছুন</string>
+    <string name="pref_nexus_custom_background_title">কাস্টম পটভূমি</string>
+    <string name="pref_nexus_reset_background_summary">কাস্টম পটভূমি মুছে অন্তর্নির্মিতটি ব্যবহার করুন</string>
+    <string name="pref_nexus_reset_background_title">পটভূমি রিসেট করুন</string>
+    <string name="pref_open_wallpaper_chooser">ওয়ালপেপার নির্বাচক খুলুন</string>
+    <string name="pref_open_wallpaper_picker">ওয়ালপেপার হিসেবে সেট করুন</string>
+    <string name="pref_open_wallpaper_picker_failed">ওয়ালপেপার প্রিভিউ সমর্থিত নয়</string>
+    <string name="pref_openweather_api_key_title">ওপেনওয়েদার এপিআই কী</string>
+    <string name="pref_use_vulkan_summary">পরীক্ষামূলক, এখনও স্থিতিশীল নয়। ওয়ালপেপার পুনরায় প্রয়োগ করুন।</string>
+    <string name="pref_use_vulkan_title">Vulkan রেন্ডারার</string>
+    <string name="pref_use_vulkan_unsupported">এই ডিভাইসটি Vulkan সমর্থন করে না।</string>
+    <string name="pref_weather_api_guide_common">ধাপ ৬: সমস্যা সমাধান\n- কীটি সম্পূর্ণভাবে অতিরিক্ত স্পেস বা লাইন ব্রেক ছাড়া কপি করা হয়েছে কিনা যাচাই করুন।\n- একটি নতুন এপিআই কী সক্রিয় হতে ১০-৩০ মিনিট সময় নিতে পারে; অপেক্ষা করুন এবং আবার চেষ্টা করুন।\n- অ্যাপে অবস্থানের অনুমতি সক্ষম আছে কিনা নিশ্চিত করুন।</string>
+    <string name="pref_weather_api_guide_illustration">এপিআই টিউটোরিয়াল চিত্র</string>
+    <string name="pref_weather_api_guide_intro">ওপেনওয়েদার এপিআই কী সেটআপ এবং কনফিগারেশন গাইড।</string>
+    <string name="pref_weather_api_guide_link_text">https://openweathermap.org/</string>
+    <string name="pref_weather_api_guide_open_web_button">ওপেনওয়েদার ওয়েবসাইট খুলুন</string>
+    <string name="pref_weather_api_guide_prepare">ধাপ ১: প্রস্তুতি\n- একটি ইমেইল ঠিকানা যা যাচাইকরণ বার্তা পেতে পারে\n- একটি নেটওয়ার্ক পরিবেশ যা ওপেনওয়েদার ওয়েবসাইটে পৌঁছাতে পারে</string>
+    <string name="pref_weather_api_guide_step_config1">ধাপ ৫: ওয়ালপেপার অ্যাপে এপিআই কী কনফিগার করুন\n১. ওয়ালপেপার অ্যাপ খুলুন এবং উপরের ডানদিকে মেঘ আইকনে ট্যাপ করুন।</string>
+    <string name="pref_weather_api_guide_step_config2">২. পপআপ মেনু থেকে "ওপেনওয়েদার এপিআই কী" নির্বাচন করুন।</string>
+    <string name="pref_weather_api_guide_step_config3">৩. কপি করা এপিআই কী ইনপুট বক্সে পেস্ট করুন এবং সংরক্ষণ করতে "Confirm" এ ট্যাপ করুন।</string>
+    <string name="pref_weather_api_guide_step_config4">৪. পরীক্ষা করতে "এখনই আবহাওয়া রিফ্রেশ করুন" এ ট্যাপ করুন। যদি ওয়ালপেপার স্বাভাবিকভাবে আবহাওয়ার তথ্য লোড করে, তাহলে কনফিগারেশন সফল।</string>
+    <string name="pref_weather_api_guide_step_key1">ধাপ ৪: আপনার এপিআই কী পান\n১. যাচাইকরণের পরে, ওপেনওয়েদারে ফিরে যান এবং সাইন ইন করুন।\n২. আপনার অ্যাকাউন্ট ড্যাশবোর্ডে, নেভিগেশন মেনু থেকে "API Keys" খুলুন।</string>
+    <string name="pref_weather_api_guide_step_key2">৩. এপিআই ব্যবস্থাপনা পৃষ্ঠায়, ডিফল্টভাবে উত্পন্ন কী কপি করুন (সাধারণত নাম "Default", অবস্থা "Active"), অথবা একটি নাম লিখুন এবং একটি নতুন কী তৈরি করতে "Generate" এ ট্যাপ করুন।</string>
+    <string name="pref_weather_api_guide_step_key3">গুরুত্বপূর্ণ: বিনামূল্যের কীগুলি প্রতি মিনিটে ৬০ কল এবং প্রতি দিনে ১০০০-এ সীমাবদ্ধ, যা ব্যক্তিগত ওয়ালপেপার ব্যবহারের জন্য যথেষ্ট। অপব্যবহার এবং অ্যাকাউন্ট থ্রটলিং এড়াতে আপনার কী সর্বজনীনভাবে শেয়ার করবেন না।</string>
+    <string name="pref_weather_api_guide_step_register1">ধাপ ২: একটি ওপেনওয়েদার অ্যাকাউন্ট নিবন্ধন করুন\n১. https://openweathermap.org/ খুলুন এবং উপরের ডানদিকে কমলা লগইন বাটনে ট্যাপ করুন (ছবি ১ দেখুন)।</string>
+    <string name="pref_weather_api_guide_step_register2">২. সাইন-ইন পৃষ্ঠায়, "Create an Account" এ ট্যাপ করুন।</string>
+    <string name="pref_weather_api_guide_step_register3">৩. নিবন্ধন ফর্ম পূরণ করুন (ছবি ৩ দেখুন):\n ব্যবহারকারীর নাম: অ্যাকাউন্ট সনাক্তকরণের জন্য কাস্টম নাম\n ইমেইল লিখুন: যাচাইকরণ এবং অ্যাকাউন্ট পুনরুদ্ধারের জন্য আপনার বৈধ ইমেইল ঠিকানা\n পাসওয়ার্ড: আপনার পাসওয়ার্ড সেট করুন\n পাসওয়ার্ড পুনরায় লিখুন: একই পাসওয়ার্ড আবার লিখুন\nনিবন্ধনের জন্য ফর্ম জমা দিন।</string>
+    <string name="pref_weather_api_guide_step_verify1">ধাপ ৩: আপনার ইমেইল যাচাই করুন\n১. নিবন্ধনের পরে, পৃষ্ঠা দেখায়: আমরা নিশ্চিতকরণ লিঙ্ক xxx@xx.com-এ পাঠিয়েছি। দয়া করে আপনার ইমেইল চেক করুন। ২. আপনার ইমেইল খুলুন, ওপেনওয়েদারের বার্তাটি সন্ধান করুন, এবং যাচাইকরণ সম্পূর্ণ করতে "Verify your email" বাটনে ট্যাপ করুন (ছবি ৫ দেখুন)\nযদি আপনি ইমেইল না পান, স্প্যাম বা প্রমোশন ফোল্ডার চেক করুন।</string>
+    <string name="pref_weather_api_guide_step_verify2">২. আপনার ইমেইল খুলুন, ওপেনওয়েদারের বার্তাটি সন্ধান করুন, এবং যাচাইকরণ সম্পূর্ণ করতে "Verify your email" বাটনে ট্যাপ করুন।</string>
+    <string name="pref_weather_api_guide_step_verify3">যদি আপনি ইমেইল না পান, স্প্যাম বা প্রমোশন ফোল্ডার চেক করুন।</string>
+    <string name="pref_weather_debug_override">আবহাওয়া ওভাররাইড প্রয়োগ করা হয়েছে: %1$s</string>
+    <string name="pref_weather_debug_restore">সাধারণ আবহাওয়া লজিকে ফিরেছে</string>
+    <string name="pref_weather_debug_title">আবহাওয়া ডিবাগ</string>
+    <string name="pref_weather_last_refresh">শেষ রিফ্রেশ: %1$s</string>
+    <string name="pref_weather_last_refresh_unknown">শেষ রিফ্রেশ: অজানা</string>
+    <string name="pref_weather_refresh_now">এখনই আবহাওয়া রিফ্রেশ করুন</string>
+    <string name="pref_weather_refresh_now_failed">আবহাওয়া রিফ্রেশ ব্যর্থ</string>
+    <string name="pref_weather_refresh_now_success">আবহাওয়া রিফ্রেশ সম্পূর্ণ</string>
+    <string name="pref_weather_source_action_api">API সেট করুন</string>
+    <string name="pref_weather_source_action_guide">গাইড</string>
+    <string name="pref_weather_source_cma">চীন আবহাওয়া প্রশাসন</string>
+    <string name="pref_weather_source_cma_note">কী প্রয়োজন নেই, শুধু মূল ভূখণ্ড চীন</string>
+    <string name="pref_weather_source_openmeteo">Open-Meteo</string>
+    <string name="pref_weather_source_openmeteo_note">কী প্রয়োজন নেই, সারা বিশ্বে</string>
+    <string name="pref_weather_source_openweather">OpenWeather</string>
+    <string name="pref_weather_source_openweather_note">API কী প্রয়োজন</string>
+    <string name="pref_weather_source_title">আবহাওয়া ডেটা সূত্র</string>
+    <string name="pref_weather_update_interval">আবহাওয়া আপডেট ব্যবধান</string>
+    <string name="preview_fullscreen_landscape">ল্যান্ডস্কেপ</string>
+    <string name="preview_fullscreen_portrait">পোর্ট্রেট</string>
+    <string name="preview_fullscreen_title">পূর্ণস্ক্রিন পূর্বরূপ %1$s</string>
+    <string name="reset_action_confirm">পুনরুদ্ধার করুন</string>
+    <string name="reset_all_settings_done">সমস্ত সেটিংস ডিফল্টে পুনরুদ্ধার করা হয়েছে</string>
+    <string name="reset_all_settings_message">সমস্ত ওয়ালপেপার এবং বৈশ্বিক সেটিংস তাদের ডিফল্ট মানগুলিতে পুনরুদ্ধার করবেন?</string>
+    <string name="reset_all_settings_title">সমস্ত ডিফল্ট পুনরুদ্ধার করুন</string>
+    <string name="reset_current_settings_summary">এই ওয়ালপেপারের সেটিংস ডিফল্টে পুনরুদ্ধার করুন</string>
+    <string name="reset_current_settings_title">ডিফল্ট সেটিংস পুনরুদ্ধার করুন</string>
+    <string name="settings_export_done">সেটিংস এক্সপোর্ট হয়েছে।</string>
+    <string name="settings_export_import_failed">সেটিংস এক্সপোর্ট বা ইমপোর্ট ব্যর্থ হয়েছে।</string>
+    <string name="settings_import_confirm">ইমপোর্ট করলে ব্যাকআপের একই নামের সেটিংস প্রতিস্থাপিত হবে। চালিয়ে যাবেন?</string>
+    <string name="settings_import_done">সেটিংস ইমপোর্ট হয়েছে। ওয়ালপেপার আবার প্রয়োগ করুন।</string>
+    <string name="settings_title">লাইভ ওয়ালপেপার সেটিংস</string>
+    <string name="up_to_date_message">You\'re up to date (v%1$s)</string>
+    <string name="update_available_title">New Version v%1$s</string>
+    <string name="update_button">Download</string>
+    <string name="update_check_failed">Failed to check for updates: %1$s</string>
+    <string name="update_download_direct">সরাসরি ডাউনলোড</string>
+    <string name="update_downloading_title">Downloading update…</string>
+    <string name="update_later_button">Later</string>
+    <string name="update_open_failed">লিঙ্কটি খোলা যায়নি</string>
+    <string name="update_open_release_page">রিলিজ পেজ খুলুন</string>
+    <string name="update_signature_change_message">এই আপডেটটি সাইনিং সার্টিফিকেট পরিবর্তন করে। প্রথমে সেটিংস এক্সপোর্ট করুন, তারপর এই সংস্করণটি আনইনস্টল করে রিলিজ পেজ থেকে নতুন সংস্করণ ইনস্টল করুন। পুনরায় ইনস্টল করার পরে সেটিংস ইমপোর্ট করতে পারবেন।</string>
+    <!-- 未翻译: wallpaper_pack_batch_confirm_title -->
+    <!-- 未翻译: wallpaper_pack_batch_confirmation -->
+    <!-- 未翻译: wallpaper_pack_batch_empty -->
+    <!-- 未翻译: wallpaper_pack_batch_import -->
+    <!-- 未翻译: wallpaper_pack_batch_result -->
+    <!-- 未翻译: wallpaper_pack_batch_row -->
+    <!-- 未翻译: wallpaper_pack_batch_select_all -->
+    <!-- 未翻译: wallpaper_pack_batch_skipped -->
+    <!-- 未翻译: wallpaper_pack_batch_title -->
+    <!-- 未翻译: wallpaper_pack_choice -->
+    <!-- 未翻译: wallpaper_pack_confirm_install -->
+    <!-- 未翻译: wallpaper_pack_confirmation -->
+    <!-- 未翻译: wallpaper_pack_confirmation_title -->
+    <!-- 未翻译: wallpaper_pack_delete -->
+    <!-- 未翻译: wallpaper_pack_delete_config -->
+    <!-- 未翻译: wallpaper_pack_delete_config_failed -->
+    <!-- 未翻译: wallpaper_pack_delete_confirm -->
+    <!-- 未翻译: wallpaper_pack_delete_done -->
+    <!-- 未翻译: wallpaper_pack_delete_empty -->
+    <!-- 未翻译: wallpaper_pack_delete_failed -->
+    <!-- 未翻译: wallpaper_pack_import -->
+    <!-- 未翻译: wallpaper_pack_import_failed -->
+    <!-- 未翻译: wallpaper_pack_import_success -->
+    <!-- 未翻译: wallpaper_pack_invalid_signature -->
+    <!-- 未翻译: wallpaper_pack_status_invalid -->
+    <!-- 未翻译: wallpaper_pack_status_third_party -->
+    <!-- 未翻译: wallpaper_pack_status_unsigned -->
+    <!-- 未翻译: wallpaper_pack_third_party_signature -->
+    <!-- 未翻译: wallpaper_pack_unsigned -->
+    <string name="wallpapers">আরইঅ্যানড্রয়েড লাইভ ওয়ালপেপার</string>
+    <string name="weather_toolbar_title">আবহাওয়া সেটিংস</string>
+</resources>

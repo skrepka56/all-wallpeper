@@ -1,0 +1,19 @@
+{
+  "title": "森林",
+  "forest_bg_theme": "背景",
+  "forest_bg_theme_label_warm": "暖陽",
+  "forest_bg_theme_label_night": "夜色",
+  "forest_overlay_strength": "光暈強度",
+  "forest_overlay_strength_label_0": "關閉",
+  "forest_overlay_strength_label_60": "柔和",
+  "forest_overlay_strength_label_100": "標準",
+  "forest_overlay_strength_label_140": "明亮",
+  "forest_stem_count": "藤蔓數量",
+  "forest_touch_particles": "觸控粒子",
+  "forest_daynight": "日夜變換",
+  "forest_battery_balls": "電量光球",
+  "forest_particle_style": "觸控粒子樣式",
+  "forest_particle_style_label_original": "原版",
+  "forest_particle_style_label_classic": "經典",
+  "desc": "陽光穿過搖曳的藤蔓，粒子在空中漂浮。"
+}

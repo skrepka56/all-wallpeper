@@ -1,0 +1,191 @@
+<!--
+    Copyright (C) 2026 The Reborn Android Live Wallpapers authors
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+         http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+-->
+
+<resources>
+    <string name="about_app_info">Informações do Aplicativo</string>
+    <string name="about_bilibili">Bilibili</string>
+    <string name="about_bilibili_url">https://space.bilibili.com/470023065</string>
+    <string name="about_check_nightly">Verificar atualizações (nightly)</string>
+    <string name="about_developer">Desenvolvedor</string>
+    <string name="about_disclaimer">Aviso Legal</string>
+    <string name="about_disclaimer_detail">Publicado sob a licença Apache 2.0. Algumas partes deste produto são baseadas no trabalho de outros; os direitos permanecem com seus respectivos titulares.</string>
+    <string name="about_disclaimer_title">Licença e atribuição</string>
+    <string name="about_email_address">3471348199@qq.com</string>
+    <string name="about_email_address_alt">xujiekai508@gmail.com</string>
+    <string name="about_email_gmail">Gmail</string>
+    <string name="about_email_qq">E-mail do QQ</string>
+    <string name="about_feedback">Feedback</string>
+    <string name="about_feedback_contact">Para feedback, use as informações de contato acima.</string>
+    <string name="about_links">Links e Contato</string>
+    <string name="about_official_website">Código Aberto</string>
+    <string name="about_official_website_url">https://github.com/dynnbw/RE-Android-Live-Wallpapers</string>
+    <string name="about_qq">Canal QQ</string>
+    <!-- 沿用默认: about_qq_url -->
+    <string name="about_thanks">Agradecimentos</string>
+    <string name="about_thanks_original">Agradecimentos aos autores originais</string>
+    <string name="about_thanks_original_detail">Original: MediaTek, Google, Samsung</string>
+    <string name="about_title">Sobre</string>
+    <string name="action_clear_debug_log">Limpar o buffer de log</string>
+    <string name="action_debug_location_override">Substituir a localização de depuração</string>
+    <string name="action_export_debug_log">Exportar log de depuração</string>
+    <string name="action_export_settings">Exportar configurações dos papéis de parede</string>
+    <string name="action_import_settings">Importar configurações dos papéis de parede</string>
+    <string name="app_name">REAndroid Papéis de Parede Vivos</string>
+    <string name="app_version_summary">Versão: %1$s</string>
+    <string name="check_for_updates">Verificar atualizações</string>
+    <string name="clock_settings">Configurações do Relógio Polar</string>
+    <string name="config_open_browser_failed">Não foi possível abrir o navegador</string>
+    <string name="debug_location_clear">Limpar</string>
+    <string name="debug_location_cleared">Localização de depuração limpa</string>
+    <string name="debug_location_format">Formato: lat, lng</string>
+    <string name="debug_location_hint">lat, lng (ex.: 51.5074, -0.1278)</string>
+    <string name="debug_location_invalid">Números inválidos</string>
+    <string name="debug_location_message">Substitui as coordenadas de GPS do cálculo do sol e da lua.\nDeixe vazio para voltar à localização automática.</string>
+    <string name="debug_location_set">Localização de depuração definida: %1$s, %2$s</string>
+    <string name="debug_location_title">Substituição de localização de depuração</string>
+    <string name="deepsea_custom_background_summary">Escolher uma imagem de fundo</string>
+    <string name="deepsea_custom_background_title">Fundo personalizado</string>
+    <string name="deepsea_reset_background_summary">Limpar o fundo personalizado e usar o interno</string>
+    <string name="deepsea_reset_background_title">Redefinir fundo</string>
+    <string name="fireworks_background_reset_toast">Fundo padrão restaurado</string>
+    <string name="fireworks_custom_background_set_toast">Fundo personalizado definido. Reaplique o papel de parede para que tenha efeito.</string>
+    <string name="grid_feedback_caption">Abrir uma issue no GitHub</string>
+    <!-- 壁纸磁贴占位格（反馈入口）：壁纸数量为奇数时补在最后一格 -->
+    <string name="grid_feedback_title">Feedback e pedidos de porte</string>
+    <!-- 沿用默认: grid_feedback_url -->
+    <string name="miui_permission_go_settings">Ir para configurações</string>
+    <string name="miui_permission_message">O MIUI exige ativar manualmente a permissão "Serviço de papel de parede vivo" para abrir a pré-visualização.\n\nToque em OK e ative-a no gerenciamento de permissões.</string>
+    <string name="miui_permission_open_failed">Não foi possível abrir as configurações</string>
+    <string name="miui_permission_title">Permissão necessária</string>
+    <string name="no_browser_found">Nenhum navegador encontrado</string>
+    <string name="no_email_found">Nenhum aplicativo de e-mail encontrado</string>
+    <string name="pref_apply_api_title">Solicitar API</string>
+    <string name="pref_fireworks_custom_background_summary">Toque para escolher uma imagem de fundo</string>
+    <string name="pref_fireworks_custom_background_title">Imagem de fundo personalizada</string>
+    <string name="pref_fireworks_grass_night_summary">Céu estrelado e grama ondulando; fogos de artifício atrás da grama</string>
+    <string name="pref_fireworks_grass_night_title">Cena noturna de grama</string>
+    <string name="pref_fireworks_reset_background_summary">Remover o fundo personalizado e usar o padrão</string>
+    <string name="pref_fireworks_reset_background_title">Redefinir para o fundo padrão</string>
+    <string name="pref_frame_rate_follow_screen">Acompanhar a taxa de atualização da tela</string>
+    <string name="pref_frame_rate_power_save">Reduzir no modo de economia de energia</string>
+    <string name="pref_frame_rate_power_save_summary">Reduz automaticamente a taxa de quadros quando o telefone está em modo de economia de energia</string>
+    <string name="pref_global_frame_rate">Taxa de Quadros Global</string>
+    <string name="pref_microbes_color_mode_modern">Novo</string>
+    <string name="pref_microbes_color_mode_original">Original</string>
+    <string name="pref_nexus_custom_background_summary">Escolher uma imagem de fundo</string>
+    <string name="pref_nexus_custom_background_title">Fundo personalizado</string>
+    <string name="pref_nexus_reset_background_summary">Limpar o fundo personalizado e usar o interno</string>
+    <string name="pref_nexus_reset_background_title">Redefinir fundo</string>
+    <string name="pref_open_wallpaper_chooser">Abrir seletor de papel de parede</string>
+    <string name="pref_open_wallpaper_picker">Definir como papel de parede</string>
+    <string name="pref_open_wallpaper_picker_failed">Pré-visualização do papel de parede não suportada</string>
+    <string name="pref_openweather_api_key_title">Chave de API OpenWeather</string>
+    <string name="pref_use_vulkan_summary">Experimental, ainda instável. Reaplicar papel de parede.</string>
+    <string name="pref_use_vulkan_title">Renderizador Vulkan</string>
+    <string name="pref_use_vulkan_unsupported">Este aparelho não é compatível com Vulkan.</string>
+    <string name="pref_weather_api_guide_common">Passo 6: Solução de problemas\n- Verifique se a chave foi copiada completamente sem espaços ou quebras de linha extras.\n- Uma nova chave de API pode levar de 10 a 30 minutos para ser ativada; aguarde e tente novamente.\n- Certifique-se de que a permissão de localização esteja ativada no aplicativo.</string>
+    <string name="pref_weather_api_guide_illustration">Ilustração do tutorial da API</string>
+    <string name="pref_weather_api_guide_intro">Guia de configuração da chave de API OpenWeather.</string>
+    <string name="pref_weather_api_guide_link_text">https://openweathermap.org/</string>
+    <string name="pref_weather_api_guide_open_web_button">Abrir site OpenWeather</string>
+    <string name="pref_weather_api_guide_prepare">Passo 1: Preparação\n- Um endereço de e-mail que possa receber mensagens de verificação\n- Um ambiente de rede que possa acessar o site OpenWeather</string>
+    <string name="pref_weather_api_guide_step_config1">Passo 5: Configure a chave de API no aplicativo de papel de parede\n1. Abra o aplicativo de papel de parede e toque no ícone de nuvem no canto superior direito.</string>
+    <string name="pref_weather_api_guide_step_config2">2. Selecione "Chave de API OpenWeather" no menu pop-up.</string>
+    <string name="pref_weather_api_guide_step_config3">3. Cole a chave de API copiada na caixa de entrada e toque em "Confirmar" para salvar.</string>
+    <string name="pref_weather_api_guide_step_config4">4. Toque em "Atualizar clima agora" para testar. Se o papel de parede carregar as informações climáticas normalmente, a configuração foi bem-sucedida.</string>
+    <string name="pref_weather_api_guide_step_key1">Passo 4: Obtenha sua chave de API\n1. Após a verificação, retorne ao OpenWeather e faça login.\n2. No painel da sua conta, abra "API Keys" no menu de navegação.</string>
+    <string name="pref_weather_api_guide_step_key2">3. Na página de gerenciamento de API, copie a chave gerada por padrão (geralmente chamada "Default", status "Active"), ou digite um nome e toque em "Generate" para criar uma nova chave.</string>
+    <string name="pref_weather_api_guide_step_key3">Importante: chaves gratuitas têm limite de 60 chamadas por minuto e 1000 por dia, o que é suficiente para uso pessoal em papel de parede. Não compartilhe sua chave publicamente para evitar uso indevido e limitação da conta.</string>
+    <string name="pref_weather_api_guide_step_register1">Passo 2: Registrar uma conta OpenWeather\n1. Abra https://openweathermap.org/ e toque no botão laranja "Login" no canto superior direito (veja a imagem 1).</string>
+    <string name="pref_weather_api_guide_step_register2">2. Na página de login, toque em "Create an Account".</string>
+    <string name="pref_weather_api_guide_step_register3">3. Preencha o formulário de registro (veja a imagem 3):\n Nome de usuário: nome personalizado para identificação da conta\n E-mail: seu endereço de e-mail válido para verificação e recuperação da conta\n Senha: defina sua senha\n Repetir senha: digite a mesma senha novamente\nEnvie o formulário para se registrar.</string>
+    <string name="pref_weather_api_guide_step_verify1">Passo 3: Verifique seu e-mail\n1. Após o registro, a página mostra: Enviamos o link de confirmação para xxx@xx.com. Por favor, verifique seu e-mail. 2. Abra seu e-mail, encontre a mensagem da OpenWeather e toque no botão "Verify your email" para concluir a verificação. (veja a imagem 5)\nSe você não receber o e-mail, verifique as pastas de spam ou promoções.</string>
+    <string name="pref_weather_api_guide_step_verify2">2. Abra seu e-mail, encontre a mensagem da OpenWeather e toque no botão "Verify your email" para concluir a verificação.</string>
+    <string name="pref_weather_api_guide_step_verify3">Se você não receber o e-mail, verifique as pastas de spam ou promoções.</string>
+    <string name="pref_weather_debug_override">Substituição climática aplicada: %1$s</string>
+    <string name="pref_weather_debug_restore">Retornou à lógica climática normal</string>
+    <string name="pref_weather_debug_title">Depuração do clima</string>
+    <string name="pref_weather_last_refresh">Última atualização: %1$s</string>
+    <string name="pref_weather_last_refresh_unknown">Última atualização: desconhecida</string>
+    <string name="pref_weather_refresh_now">Atualizar clima agora</string>
+    <string name="pref_weather_refresh_now_failed">Falha na atualização do clima</string>
+    <string name="pref_weather_refresh_now_success">Atualização do clima concluída</string>
+    <string name="pref_weather_source_action_api">Configurar API</string>
+    <string name="pref_weather_source_action_guide">Guia</string>
+    <string name="pref_weather_source_cma">Administração Meteorológica da China</string>
+    <string name="pref_weather_source_cma_note">Sem chave, somente China continental</string>
+    <string name="pref_weather_source_openmeteo">Open-Meteo</string>
+    <string name="pref_weather_source_openmeteo_note">Sem chave, no mundo todo</string>
+    <string name="pref_weather_source_openweather">OpenWeather</string>
+    <string name="pref_weather_source_openweather_note">Requer uma chave de API</string>
+    <string name="pref_weather_source_title">Fonte de dados meteorológicos</string>
+    <string name="pref_weather_update_interval">Intervalo de atualização do clima</string>
+    <string name="preview_fullscreen_landscape">Paisagem</string>
+    <string name="preview_fullscreen_portrait">Retrato</string>
+    <string name="preview_fullscreen_title">Pré-visualização em tela cheia %1$s</string>
+    <string name="reset_action_confirm">Restaurar</string>
+    <string name="reset_all_settings_done">Todas as configurações restauradas para os padrões</string>
+    <string name="reset_all_settings_message">Restaurar todas as configurações de papéis de parede e globais para seus valores padrão?</string>
+    <string name="reset_all_settings_title">Restaurar todos os padrões</string>
+    <string name="reset_current_settings_summary">Restaurar as configurações deste papel de parede para os padrões</string>
+    <string name="reset_current_settings_title">Restaurar configurações padrão</string>
+    <string name="settings_export_done">Configurações exportadas.</string>
+    <string name="settings_export_import_failed">Falha ao importar ou exportar.</string>
+    <string name="settings_import_confirm">A importação substituirá as configurações de mesmo nome. Continuar?</string>
+    <string name="settings_import_done">Configurações importadas. Reaplique o papel de parede.</string>
+    <string name="settings_title">Configurações de Papel de Parede Vivo</string>
+    <string name="up_to_date_message">Você está atualizado (v%1$s)</string>
+    <string name="update_available_title">Nova versão v%1$s</string>
+    <string name="update_button">Baixar</string>
+    <string name="update_check_failed">Falha ao verificar atualizações: %1$s</string>
+    <string name="update_download_direct">Download direto</string>
+    <string name="update_downloading_title">Baixando atualização…</string>
+    <string name="update_later_button">Depois</string>
+    <string name="update_open_failed">Não foi possível abrir o link</string>
+    <string name="update_open_release_page">Abrir página de versões</string>
+    <string name="update_signature_change_message">Esta atualização muda o certificado de assinatura. Exporte primeiro as configurações, desinstale esta versão e instale a nova na página de versões. Você poderá importar as configurações após reinstalar.</string>
+    <!-- 未翻译: wallpaper_pack_batch_confirm_title -->
+    <!-- 未翻译: wallpaper_pack_batch_confirmation -->
+    <!-- 未翻译: wallpaper_pack_batch_empty -->
+    <!-- 未翻译: wallpaper_pack_batch_import -->
+    <!-- 未翻译: wallpaper_pack_batch_result -->
+    <!-- 未翻译: wallpaper_pack_batch_row -->
+    <!-- 未翻译: wallpaper_pack_batch_select_all -->
+    <!-- 未翻译: wallpaper_pack_batch_skipped -->
+    <!-- 未翻译: wallpaper_pack_batch_title -->
+    <!-- 未翻译: wallpaper_pack_choice -->
+    <!-- 未翻译: wallpaper_pack_confirm_install -->
+    <!-- 未翻译: wallpaper_pack_confirmation -->
+    <!-- 未翻译: wallpaper_pack_confirmation_title -->
+    <!-- 未翻译: wallpaper_pack_delete -->
+    <!-- 未翻译: wallpaper_pack_delete_config -->
+    <!-- 未翻译: wallpaper_pack_delete_config_failed -->
+    <!-- 未翻译: wallpaper_pack_delete_confirm -->
+    <!-- 未翻译: wallpaper_pack_delete_done -->
+    <!-- 未翻译: wallpaper_pack_delete_empty -->
+    <!-- 未翻译: wallpaper_pack_delete_failed -->
+    <!-- 未翻译: wallpaper_pack_import -->
+    <!-- 未翻译: wallpaper_pack_import_failed -->
+    <!-- 未翻译: wallpaper_pack_import_success -->
+    <!-- 未翻译: wallpaper_pack_invalid_signature -->
+    <!-- 未翻译: wallpaper_pack_status_invalid -->
+    <!-- 未翻译: wallpaper_pack_status_third_party -->
+    <!-- 未翻译: wallpaper_pack_status_unsigned -->
+    <!-- 未翻译: wallpaper_pack_third_party_signature -->
+    <!-- 未翻译: wallpaper_pack_unsigned -->
+    <string name="wallpapers">REAndroid Papéis de Parede Vivos</string>
+    <string name="weather_toolbar_title">Configurações do clima</string>
+</resources>

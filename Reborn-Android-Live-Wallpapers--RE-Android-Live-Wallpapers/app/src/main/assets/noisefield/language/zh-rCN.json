@@ -1,0 +1,9 @@
+{
+  "title": "泡泡",
+  "pref_noisefield_group_particles": "粒子",
+  "noisefield_dot_count": "粒子数量",
+  "noisefield_speed": "移动速度",
+  "noisefield_touch_force": "触摸排斥力",
+  "noisefield_size": "粒子大小",
+  "desc": "发光气泡在暗色背景中流动漂浮。"
+}

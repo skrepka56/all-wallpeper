@@ -1,0 +1,21 @@
+{
+  "title": "Polar Clock",
+  "pref_polarclock_group_dial": "Dial",
+  "show_seconds": "Show seconds",
+  "variable_line_width": "Vary ring widths",
+  "palette": "Color palette",
+  "palette_label_palette_gray": "Iron",
+  "palette_label_palette_white_c": "Polar Bear (dynamic)",
+  "palette_label_palette_black_c": "Black Hole (dynamic)",
+  "palette_label_palette_matrix": "Green Screen",
+  "palette_label_palette_halloween": "Pumpkin Pie",
+  "palette_label_palette_violet": "Midnight",
+  "palette_label_palette_oceanic": "Blue Laser",
+  "palette_label_palette_zenburn": "Alien Fruit Salad",
+  "ring_thickness": "Ring thickness",
+  "ring_thickness_label_screen": "Follow the screen",
+  "ring_thickness_label_ref480": "Thick",
+  "ring_thickness_label_ref640": "Classic",
+  "ring_thickness_label_ref720": "Thin",
+  "desc": "A polar clock that tells the time with concentric arcs."
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Luminous Dots",
+  "pref_luminousdots_group_appearance": "Appearance",
+  "pref_luminousdots_group_animation": "Animation",
+  "pref_shape": "Shape",
+  "shape_label_0": "Box",
+  "shape_label_1": "Round",
+  "shape_label_2": "Dot",
+  "pref_color": "Color theme",
+  "color_label_0": "Urban",
+  "color_label_1": "Natural",
+  "color_label_2": "Luxury",
+  "pref_scale": "Scale",
+  "pref_amount": "Dot amount",
+  "pref_pattern": "Random pattern",
+  "pattern_label_0": "None",
+  "pattern_label_1": "Stripes",
+  "pattern_label_2": "Blocks",
+  "pref_speed": "Speed",
+  "desc": "Glowing dots drift and pulse across a dark background."
+}

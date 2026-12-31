@@ -1,0 +1,20 @@
+{
+  "title": "Polaruhr",
+  "pref_polarclock_group_dial": "Zifferblatt",
+  "show_seconds": "Sekunden anzeigen",
+  "variable_line_width": "Ringbreiten variieren",
+  "palette": "Farbpalette",
+  "palette_label_palette_gray": "Eisen",
+  "palette_label_palette_white_c": "Eisbär (dynamisch)",
+  "palette_label_palette_black_c": "Schwarzes Loch (dynamisch)",
+  "palette_label_palette_matrix": "Grüne Matrix",
+  "palette_label_palette_halloween": "Kürbiskuchen",
+  "palette_label_palette_violet": "Mitternacht",
+  "palette_label_palette_oceanic": "Blauer Laser",
+  "palette_label_palette_zenburn": "Alien Obstsalat",
+  "ring_thickness": "Ringdicke",
+  "ring_thickness_label_screen": "Wie der Bildschirm",
+  "ring_thickness_label_ref480": "Dick",
+  "ring_thickness_label_ref640": "Klassisch",
+  "ring_thickness_label_ref720": "Dünn"
+}

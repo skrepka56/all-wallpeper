@@ -1,0 +1,20 @@
+{
+  "title": "आकाशगंगा",
+  "pref_galaxy_group_core": "आकाशगंगा",
+  "pref_galaxy_group_precise": "सटीक सर्पिल",
+  "galaxy_radius": "आकाशगंगा का आकार",
+  "galaxy_parallax": "लंबन शक्ति",
+  "galaxy_particle_count": "कण संख्या",
+  "galaxy_particle_alpha": "कण अपारदर्शिता",
+  "galaxy_precise_calc": "सटीक सर्पिल गणना",
+  "pref_galaxy_use_light2": "लाइट2 बनावट का उपयोग करें",
+  "galaxy_arm_count": "भुजाओं की संख्या",
+  "galaxy_arm_offset": "भुजा ऑफसेट (रेड ×1000)",
+  "galaxy_pitch_angle_deg": "पिच कोण (डिग्री ×10)",
+  "galaxy_inner_scatter": "आंतरिक प्रकीर्णन (×100)",
+  "galaxy_outer_scatter": "बाहरी प्रकीर्णन (×100)",
+  "galaxy_turbulence": "अशांति (×100)",
+  "galaxy_forbidden_radius": "कोर निषिद्ध त्रिज्या (केपीसी ×100)",
+  "galaxy_ellipse_ratio": "दीर्घवृत्त अनुपात (×1000)",
+  "galaxy_ellipse_twist": "दीर्घवृत्त मोड़ (×1000)"
+}

@@ -1,0 +1,5 @@
+"NSPhotoLibraryUsageDescription" = "Prism memerlukan akses ke perpustakaan foto agar Anda dapat memilih gambar untuk profil dan penataan layar Anda, serta menyimpan folder sebagai album.";
+"NSPhotoLibraryAddUsageDescription" = "Prism memerlukan izin untuk menyimpan wallpaper ke perpustakaan foto Anda.";
+"NSCameraUsageDescription" = "Prism memerlukan akses kamera agar Anda dapat mengambil foto untuk gambar profil Anda.";
+"NSMotionUsageDescription" = "Prism menggunakan gerakan untuk membuka Laporkan masalah saat Anda menggoyangkan ponsel.";
+"NSUserTrackingUsageDescription" = "Jika Anda izinkan, Prism menampilkan iklan yang sesuai dengan minat Anda dan mengukur iklan Prism mana yang membawa Anda ke sini. Jumlah iklan tetap sama.";

@@ -1,0 +1,12 @@
+{
+  "nixie_time_format": "时间制式",
+  "nixie_time_format_label_12": "12 小时制",
+  "nixie_time_format_label_24": "24 小时制",
+  "title": "辉光管",
+  "nixie_audio_enabled": "音频响应",
+  "nixie_audio_source": "音频来源",
+  "nixie_audio_source_label_0": "系统音频",
+  "nixie_audio_source_label_1": "麦克风",
+  "nixie_threshold_db": "触发阈值 (dBFS)",
+  "desc": "辉光管时钟，带辉光管音量表模式。"
+}

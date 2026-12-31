@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+# Pre-push hook: run the cheap CI gates locally so a red run never reaches
+# the runner. Install: make hooks
+#
+# Dart changes      -> format check of the changed files, env-guard, version-guard, analyze, find-unused-ci
+# functions/ change -> typecheck + lint + node tests (built into a temp dir)
+# web/ change       -> tsc --noEmit
+# firestore.rules   -> rules smoke test on the emulator (needs Java)
+#
+# PRE_PUSH_FULL=1 git push  also runs flutter test.
+# SKIP_PRE_PUSH=1 git push  skips the hook once.
+
+set -euo pipefail
+
+if [ "${SKIP_PRE_PUSH:-}" = "1" ]; then
+  exit 0
+fi
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+cd "$REPO_ROOT"
+# git sets these for a push from a linked worktree. fvm then runs git on this repo instead of on the Flutter SDK and stops.
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_PREFIX
+
+base="$(git merge-base HEAD origin/master 2>/dev/null || true)"
+if [ -z "$base" ]; then
+  exit 0
+fi
+changed="$(git diff --name-only "$base" HEAD)"
+
+if grep -qE '^(lib|test|tool)/.*\.dart$|^pubspec\.(yaml|lock)$|^analysis_options\.yaml$' <<<"$changed"; then
+  echo "pre-push: Dart changed, running the static gates"
+  if [ ! -f lib/firebase_options.dart ]; then
+    echo "pre-push: lib/firebase_options.dart is missing; copy it from the main checkout, or run 'make get' to write the stub."
+    exit 1
+  fi
+  # Only the changed files. CI checks the format of every file.
+  dart_files=()
+  while IFS= read -r file; do
+    if [ -f "$file" ]; then dart_files+=("$file"); fi
+  done < <(grep -E '^(lib|test)/.*\.dart$' <<<"$changed" || true)
+  if [ "${#dart_files[@]}" -gt 0 ]; then
+    printf '%s\0' "${dart_files[@]}" | xargs -0 fvm dart format --line-length 120 --set-exit-if-changed -o none
+  fi
+  make env-guard
+  make version-guard
+  fvm flutter analyze --no-pub --no-fatal-infos
+  make find-unused-ci
+  if [ "${PRE_PUSH_FULL:-}" = "1" ]; then
+    fvm flutter test
+  fi
+fi
+
+if grep -qE '^functions/(src/|package(-lock)?\.json$|tsconfig)' <<<"$changed"; then
+  if [ ! -d functions/node_modules ]; then
+    echo "pre-push: functions/node_modules missing; run 'npm ci' in functions/ first."
+    exit 1
+  fi
+  echo "pre-push: functions changed, running typecheck, lint and tests"
+  out="$(mktemp -d)"
+  trap 'rm -rf "$out"' EXIT
+  (cd functions && npx tsc --outDir "$out/functions/lib" && npm run lint)
+  # Preserve the repo layout for tests that read files beside functions/ (lib/, test/fixtures/, assets/,
+  # firestore.rules, firestore.indexes.json) relative to their own directory.
+  for entry in "$REPO_ROOT"/* "$REPO_ROOT"/.[!.]*; do
+    case "$(basename "$entry")" in functions|.git|'.[!.]*') ;; *) ln -s "$entry" "$out/" ;; esac
+  done
+  # Native dynamic imports do not use NODE_PATH.
+  ln -s "$REPO_ROOT/functions/node_modules" "$out/functions/node_modules"
+  (cd functions && PRISM_REPO_ROOT="$REPO_ROOT" NODE_PATH="$REPO_ROOT/functions/node_modules" node --test "$out"/functions/lib/__tests__/*.test.js)
+fi
+
+if grep -qE '^firestore\.rules$|^tool/firestore_rules_smoke\.mjs$' <<<"$changed"; then
+  echo "pre-push: Firestore rules changed, running the rules smoke test"
+  make rules-test
+fi
+
+if grep -qE '^web/' <<<"$changed"; then
+  if [ ! -d web/node_modules ]; then
+    echo "pre-push: web/node_modules missing; run 'npm ci' in web/ first."
+    exit 1
+  fi
+  echo "pre-push: web changed, running tsc --noEmit"
+  (cd web && npx tsc --noEmit)
+fi

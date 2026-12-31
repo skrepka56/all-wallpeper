@@ -1,0 +1,20 @@
+{
+  "title": "Horloge polaire",
+  "pref_polarclock_group_dial": "Cadran",
+  "show_seconds": "Afficher les secondes",
+  "variable_line_width": "Varier la largeur des anneaux",
+  "palette": "Palette de couleurs",
+  "palette_label_palette_gray": "Fer",
+  "palette_label_palette_white_c": "Ours polaire (dynamique)",
+  "palette_label_palette_black_c": "Trou noir (dynamique)",
+  "palette_label_palette_matrix": "Écran vert",
+  "palette_label_palette_halloween": "Tarte à la citrouille",
+  "palette_label_palette_violet": "Minuit",
+  "palette_label_palette_oceanic": "Laser bleu",
+  "palette_label_palette_zenburn": "Salade de fruits extraterrestre",
+  "ring_thickness": "Épaisseur des anneaux",
+  "ring_thickness_label_screen": "Selon l'écran",
+  "ring_thickness_label_ref480": "Épais",
+  "ring_thickness_label_ref640": "Classique",
+  "ring_thickness_label_ref720": "Fin"
+}

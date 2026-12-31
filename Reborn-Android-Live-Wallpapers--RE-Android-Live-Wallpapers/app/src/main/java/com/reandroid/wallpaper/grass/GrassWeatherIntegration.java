@@ -1,0 +1,154 @@
+package com.reandroid.wallpaper.grass;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+
+import com.reandroid.weather.WeatherCondition;
+import com.reandroid.weather.WeatherManager;
+import com.reandroid.weather.WeatherState;
+
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
+
+final class GrassWeatherIntegration {
+
+    /**
+     * 构造预览用的 {@link WeatherState} 时占位 —— 草地的昼夜一律取自本地太阳高度角
+     * （见 {@code GrassScene#updateSky}），{@code WeatherState.isNight} 全项目无人读取，
+     * 没必要再为它算一遍。
+     */
+    private static final boolean IS_NIGHT_UNUSED = false;
+
+    static final class FrameUpdate {
+        final WeatherState stateToApply;
+        final boolean clearSceneWeather;
+
+        FrameUpdate(WeatherState stateToApply, boolean clearSceneWeather) {
+            this.stateToApply = stateToApply;
+            this.clearSceneWeather = clearSceneWeather;
+        }
+    }
+
+    private WeatherManager weatherManager;
+    private SharedPreferences prefs;
+    private SharedPreferences mPluginPrefs;
+
+    private final AtomicReference<WeatherState> pendingWeatherState = new AtomicReference<>();
+    private final AtomicBoolean clearWeatherStatePending = new AtomicBoolean();
+
+    /** 预览里的天气轮播（纯逻辑，见该类说明）。 */
+    private final PreviewWeatherCycle mPreviewCycle = new PreviewWeatherCycle();
+
+    private boolean weatherEnabled = true;
+    private boolean weatherRunning;
+
+    void setPluginPrefs(SharedPreferences p) {
+        mPluginPrefs = p;
+    }
+
+    void onCreate(Context appContext) {
+        if (appContext != null && weatherManager == null) {
+            // 只认注入的设置。原来在未注入时会退到应用默认 prefs 去读
+            // pref_grass_weather_enabled —— 那是本壁纸自己的键，不该出现在默认 prefs 里。
+            prefs = mPluginPrefs;
+            weatherManager = new WeatherManager(appContext, this::onWeatherUpdated);
+        }
+    }
+
+    void start(boolean isPreview) {
+        weatherEnabled = prefs != null ? prefs.getBoolean("pref_grass_weather_enabled", false) : false;
+        if (!isPreview && weatherManager != null && weatherEnabled) {
+            weatherManager.start();
+            weatherRunning = true;
+            return;
+        }
+
+        weatherRunning = false;
+        clearWeatherStatePending.set(true);
+        mPreviewCycle.stop();
+
+        if (isPreview && weatherEnabled) {
+            initPreviewWeatherCycle();
+        }
+    }
+
+    void stop() {
+        if (weatherManager != null) {
+            weatherManager.stop();
+        }
+        weatherRunning = false;
+        mPreviewCycle.stop();
+    }
+
+    void release() {
+        if (weatherManager != null) {
+            weatherManager.release();
+        }
+        weatherRunning = false;
+        mPreviewCycle.stop();
+    }
+
+    FrameUpdate update(long timeMs, boolean isPreview) {
+        if (isPreview && weatherEnabled) {
+            WeatherCondition next = mPreviewCycle.advance(timeMs);
+            if (next != null) {
+                pendingWeatherState.set(new WeatherState(next, IS_NIGHT_UNUSED,
+                        0.0f, 0.0f, 0L, 0L, 0L));
+            }
+        }
+
+        // Atomically consume the pending weather state (get + clear in one operation)
+        WeatherState weatherState = pendingWeatherState.getAndSet(null);
+        boolean enabledNow = prefs != null ? prefs.getBoolean("pref_grass_weather_enabled", false) : false;
+        if (enabledNow != weatherEnabled) {
+            weatherEnabled = enabledNow;
+            if (weatherManager != null && !isPreview) {
+                if (weatherEnabled && !weatherRunning) {
+                    weatherManager.start();
+                    weatherRunning = true;
+                } else if (!weatherEnabled && weatherRunning) {
+                    weatherManager.stop();
+                    weatherRunning = false;
+                }
+            }
+
+            if (weatherEnabled && weatherRunning && !isPreview) {
+                // 壁纸可见（有帧）时每帧问一次：缓存过期就取。过期判定在管理器里，
+                // 所以这里只是一次整数比较，不产生请求。
+                weatherManager.refreshIfStale();
+            }
+
+            if (!weatherEnabled) {
+                clearWeatherStatePending.set(true);
+                pendingWeatherState.set(null);
+                weatherState = null;
+                mPreviewCycle.stop();
+            } else if (isPreview) {
+                initPreviewWeatherCycle();
+                weatherState = pendingWeatherState.getAndSet(null);
+            }
+        }
+
+        // Atomically consume the clear-weather flag
+        boolean shouldClear = clearWeatherStatePending.getAndSet(false);
+
+        return new FrameUpdate(weatherState, shouldClear);
+    }
+
+    boolean isWeatherEnabled() {
+        return weatherEnabled;
+    }
+
+    private void onWeatherUpdated(WeatherState state) {
+        if (state == null || !weatherEnabled) {
+            return;
+        }
+        pendingWeatherState.set(state);
+    }
+
+    private void initPreviewWeatherCycle() {
+        mPreviewCycle.reset();
+        pendingWeatherState.set(new WeatherState(mPreviewCycle.current(), IS_NIGHT_UNUSED,
+                0.0f, 0.0f, 0L, 0L, 0L));
+    }
+}

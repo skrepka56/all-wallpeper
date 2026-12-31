@@ -1,0 +1,78 @@
+{
+  "prefs": [
+    {
+      "type": "switch",
+      "key": "forest_daynight",
+      "title": "forest_daynight",
+      "default": "false"
+    },
+    {
+      "type": "list",
+      "key": "forest_bg_theme",
+      "title": "forest_bg_theme",
+      "default": "warm",
+      "values": [
+        "warm",
+        "night"
+      ],
+      "labels": [
+        "forest_bg_theme_label_warm",
+        "forest_bg_theme_label_night"
+      ],
+      "disableOn": "forest_daynight"
+    },
+    {
+      "type": "list",
+      "key": "forest_overlay_strength",
+      "title": "forest_overlay_strength",
+      "default": "100",
+      "values": [
+        "0",
+        "60",
+        "100",
+        "140"
+      ],
+      "labels": [
+        "forest_overlay_strength_label_0",
+        "forest_overlay_strength_label_60",
+        "forest_overlay_strength_label_100",
+        "forest_overlay_strength_label_140"
+      ]
+    },
+    {
+      "type": "seekbar",
+      "key": "forest_stem_count",
+      "title": "forest_stem_count",
+      "default": "6",
+      "min": 3,
+      "max": 12
+    },
+    {
+      "type": "switch",
+      "key": "forest_battery_balls",
+      "title": "forest_battery_balls",
+      "default": "true"
+    },
+    {
+      "type": "switch",
+      "key": "forest_touch_particles",
+      "title": "forest_touch_particles",
+      "default": "true"
+    },
+    {
+      "type": "list",
+      "key": "forest_particle_style",
+      "title": "forest_particle_style",
+      "default": "original",
+      "values": [
+        "original",
+        "classic"
+      ],
+      "labels": [
+        "forest_particle_style_label_original",
+        "forest_particle_style_label_classic"
+      ],
+      "dependency": "forest_touch_particles"
+    }
+  ]
+}

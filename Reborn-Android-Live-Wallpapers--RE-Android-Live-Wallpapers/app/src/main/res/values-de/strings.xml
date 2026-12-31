@@ -1,0 +1,191 @@
+<!--
+    Copyright (C) 2026 The Reborn Android Live Wallpapers authors
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+         http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+-->
+
+<resources>
+    <string name="about_app_info">App-Info</string>
+    <string name="about_bilibili">Bilibili</string>
+    <string name="about_bilibili_url">https://space.bilibili.com/470023065</string>
+    <string name="about_check_nightly">Nach Updates suchen (Nightly)</string>
+    <string name="about_developer">Entwickler</string>
+    <string name="about_disclaimer">Haftungsausschluss</string>
+    <string name="about_disclaimer_detail">Veröffentlicht unter der Apache License 2.0. Teile dieses Produkts basieren auf Werken anderer; deren Rechte verbleiben bei den jeweiligen Rechteinhabern.</string>
+    <string name="about_disclaimer_title">Lizenz und Namensnennung</string>
+    <string name="about_email_address">3471348199@qq.com</string>
+    <string name="about_email_address_alt">xujiekai508@gmail.com</string>
+    <string name="about_email_gmail">Gmail</string>
+    <string name="about_email_qq">QQ-Mail</string>
+    <string name="about_feedback">Feedback</string>
+    <string name="about_feedback_contact">Für Feedback verwenden Sie bitte die oben genannten Kontaktinformationen.</string>
+    <string name="about_links">Links und Kontakt</string>
+    <string name="about_official_website">Open Source</string>
+    <string name="about_official_website_url">https://github.com/dynnbw/RE-Android-Live-Wallpapers</string>
+    <string name="about_qq">QQ-Kanal</string>
+    <!-- 沿用默认: about_qq_url -->
+    <string name="about_thanks">Danksagungen</string>
+    <string name="about_thanks_original">Danke an die ursprünglichen Autoren</string>
+    <string name="about_thanks_original_detail">Original: MediaTek, Google, Samsung</string>
+    <string name="about_title">Über</string>
+    <string name="action_clear_debug_log">Protokollpuffer leeren</string>
+    <string name="action_debug_location_override">Debug-Standort überschreiben</string>
+    <string name="action_export_debug_log">Debug-Protokoll exportieren</string>
+    <string name="action_export_settings">Hintergrundeinstellungen exportieren</string>
+    <string name="action_import_settings">Hintergrundeinstellungen importieren</string>
+    <string name="app_name">REAndroid Live Wallpapers</string>
+    <string name="app_version_summary">Version: %1$s</string>
+    <string name="check_for_updates">Nach Updates suchen</string>
+    <string name="clock_settings">Einstellungen der Polaruhr</string>
+    <string name="config_open_browser_failed">Browser kann nicht geöffnet werden</string>
+    <string name="debug_location_clear">Leeren</string>
+    <string name="debug_location_cleared">Debug-Standort geleert</string>
+    <string name="debug_location_format">Format: Breite, Länge</string>
+    <string name="debug_location_hint">Breite, Länge (z. B. 51.5074, -0.1278)</string>
+    <string name="debug_location_invalid">Ungültige Zahlen</string>
+    <string name="debug_location_message">Überschreibt die GPS-Koordinaten für die Sonnen- und Mondberechnung.\nLeer lassen für automatische Ortung.</string>
+    <string name="debug_location_set">Debug-Standort gesetzt: %1$s, %2$s</string>
+    <string name="debug_location_title">Debug-Standort überschreiben</string>
+    <string name="deepsea_custom_background_summary">Hintergrundbild auswählen</string>
+    <string name="deepsea_custom_background_title">Eigener Hintergrund</string>
+    <string name="deepsea_reset_background_summary">Eigenen Hintergrund entfernen und den eingebauten verwenden</string>
+    <string name="deepsea_reset_background_title">Hintergrund zurücksetzen</string>
+    <string name="fireworks_background_reset_toast">Standardhintergrund wiederhergestellt</string>
+    <string name="fireworks_custom_background_set_toast">Benutzerdefinierter Hintergrund festgelegt. Hintergrund erneut anwenden, um zu aktivieren.</string>
+    <string name="grid_feedback_caption">Issue auf GitHub öffnen</string>
+    <!-- 壁纸磁贴占位格（反馈入口）：壁纸数量为奇数时补在最后一格 -->
+    <string name="grid_feedback_title">Feedback &amp; Portierungswünsche</string>
+    <!-- 沿用默认: grid_feedback_url -->
+    <string name="miui_permission_go_settings">Zu den Einstellungen</string>
+    <string name="miui_permission_message">MIUI erfordert die manuelle Aktivierung der Berechtigung „Live-Hintergrunddienst“, um die Vorschau zu öffnen.\n\nTippen Sie auf OK, und aktivieren Sie sie dann in der Berechtigungsverwaltung.</string>
+    <string name="miui_permission_open_failed">Einstellungen können nicht geöffnet werden</string>
+    <string name="miui_permission_title">Berechtigung erforderlich</string>
+    <string name="no_browser_found">Kein Browser gefunden</string>
+    <string name="no_email_found">Keine E-Mail-App gefunden</string>
+    <string name="pref_apply_api_title">API beantragen</string>
+    <string name="pref_fireworks_custom_background_summary">Tippen, um ein eigenes Hintergrundbild zu wählen</string>
+    <string name="pref_fireworks_custom_background_title">Eigenes Hintergrundbild</string>
+    <string name="pref_fireworks_grass_night_summary">Sternenhimmel über wiegendem Gras; Feuerwerk hinter dem Gras</string>
+    <string name="pref_fireworks_grass_night_title">Gras bei Nacht</string>
+    <string name="pref_fireworks_reset_background_summary">Eigenen Hintergrund entfernen und den Standard verwenden</string>
+    <string name="pref_fireworks_reset_background_title">Auf Standardhintergrund zurücksetzen</string>
+    <string name="pref_frame_rate_follow_screen">Bildwiederholrate des Displays folgen</string>
+    <string name="pref_frame_rate_power_save">Im Energiesparmodus reduzieren</string>
+    <string name="pref_frame_rate_power_save_summary">Senkt die Bildrate automatisch, solange das Gerät im Energiesparmodus ist</string>
+    <string name="pref_global_frame_rate">Globale Bildrate</string>
+    <string name="pref_microbes_color_mode_modern">Neu</string>
+    <string name="pref_microbes_color_mode_original">Original</string>
+    <string name="pref_nexus_custom_background_summary">Hintergrundbild auswählen</string>
+    <string name="pref_nexus_custom_background_title">Eigener Hintergrund</string>
+    <string name="pref_nexus_reset_background_summary">Eigenen Hintergrund entfernen und den eingebauten verwenden</string>
+    <string name="pref_nexus_reset_background_title">Hintergrund zurücksetzen</string>
+    <string name="pref_open_wallpaper_chooser">Hintergrundauswahl öffnen</string>
+    <string name="pref_open_wallpaper_picker">Als Hintergrundbild festlegen</string>
+    <string name="pref_open_wallpaper_picker_failed">Hintergrundvorschau nicht unterstützt</string>
+    <string name="pref_openweather_api_key_title">OpenWeather API-Schlüssel</string>
+    <string name="pref_use_vulkan_summary">Experimentell, noch nicht stabil. Tapete neu anwenden.</string>
+    <string name="pref_use_vulkan_title">Vulkan-Renderer</string>
+    <string name="pref_use_vulkan_unsupported">Dieses Gerät unterstützt kein Vulkan.</string>
+    <string name="pref_weather_api_guide_common">Schritt 6: Fehlerbehebung\n- Überprüfen Sie, ob der Schlüssel vollständig ohne zusätzliche Leerzeichen oder Zeilenumbrüche kopiert wurde.\n- Ein neuer API-Schlüssel kann 10–30 Minuten zur Aktivierung benötigen; warten Sie und versuchen Sie es erneut.\n- Stellen Sie sicher, dass die Standortberechtigung in der App aktiviert ist.</string>
+    <string name="pref_weather_api_guide_illustration">API-Tutorialabbildung</string>
+    <string name="pref_weather_api_guide_intro">OpenWeather API-Schlüssel Einrichtungs- und Konfigurationsanleitung.</string>
+    <string name="pref_weather_api_guide_link_text">https://openweathermap.org/</string>
+    <string name="pref_weather_api_guide_open_web_button">OpenWeather-Website öffnen</string>
+    <string name="pref_weather_api_guide_prepare">Schritt 1: Vorbereitung\n- Eine E-Mail-Adresse, die Bestätigungsnachrichten empfangen kann\n- Eine Netzwerkumgebung, die die OpenWeather-Website erreichen kann</string>
+    <string name="pref_weather_api_guide_step_config1">Schritt 5: Konfigurieren Sie den API-Schlüssel in der Hintergrund-App\n1. Öffnen Sie die Hintergrund-App und tippen Sie auf das Wolkensymbol oben rechts.</string>
+    <string name="pref_weather_api_guide_step_config2">2. Wählen Sie im Popup-Menü „OpenWeather API-Schlüssel“ aus.</string>
+    <string name="pref_weather_api_guide_step_config3">3. Fügen Sie den kopierten API-Schlüssel in das Eingabefeld ein und tippen Sie auf „Bestätigen“, um zu speichern.</string>
+    <string name="pref_weather_api_guide_step_config4">4. Tippen Sie auf „Wetter jetzt aktualisieren“, um zu testen. Wenn der Hintergrund Wetterinformationen normal lädt, ist die Konfiguration erfolgreich.</string>
+    <string name="pref_weather_api_guide_step_key1">Schritt 4: Holen Sie sich Ihren API-Schlüssel\n1. Kehren Sie nach der Bestätigung zu OpenWeather zurück und melden Sie sich an.\n2. Öffnen Sie in Ihrem Konto-Dashboard „API Keys“ im Navigationsmenü.</string>
+    <string name="pref_weather_api_guide_step_key2">3. Kopieren Sie auf der API-Verwaltungsseite den generierten Standardschlüssel (normalerweise „Default“ genannt, Status „Active“) oder geben Sie einen Namen ein und tippen Sie auf „Generate“, um einen neuen Schlüssel zu erstellen.</string>
+    <string name="pref_weather_api_guide_step_key3">Wichtig: Kostenlose Schlüssel sind auf 60 Aufrufe pro Minute und 1000 pro Tag begrenzt, was für den persönlichen Hintergrundgebrauch ausreicht. Teilen Sie Ihren Schlüssel nicht öffentlich, um Missbrauch und Kontodrosselung zu vermeiden.</string>
+    <string name="pref_weather_api_guide_step_register1">Schritt 2: Ein OpenWeather-Konto registrieren\n1. Öffnen Sie https://openweathermap.org/ und tippen Sie auf die orangefarbene Schaltfläche „Login“ oben rechts (siehe Bild 1).</string>
+    <string name="pref_weather_api_guide_step_register2">2. Tippen Sie auf der Anmeldeseite auf „Create an Account“.</string>
+    <string name="pref_weather_api_guide_step_register3">3. Füllen Sie das Registrierungsformular aus (siehe Bild 3):\n Benutzername: Eigenen Namen für die Kontoidentifikation\n E-Mail eingeben: Ihre gültige E-Mail-Adresse für Bestätigung und Kontowiederherstellung\n Passwort: Ihr Passwort festlegen\n Passwort wiederholen: Geben Sie dasselbe Passwort erneut ein\nSenden Sie das Formular ab, um sich zu registrieren.</string>
+    <string name="pref_weather_api_guide_step_verify1">Schritt 3: Bestätigen Sie Ihre E-Mail\n1. Nach der Registrierung zeigt die Seite: Wir haben den Bestätigungslink an xxx@xx.com gesendet. Bitte überprüfen Sie Ihre E-Mail. 2. Öffnen Sie Ihre E-Mail, suchen Sie die Nachricht von OpenWeather und tippen Sie auf die Schaltfläche „Verify your email“, um die Bestätigung abzuschließen. (siehe Bild 5)\nWenn Sie die E-Mail nicht erhalten, überprüfen Sie den Spam- oder Werbeordner.</string>
+    <string name="pref_weather_api_guide_step_verify2">2. Öffnen Sie Ihre E-Mail, suchen Sie die Nachricht von OpenWeather und tippen Sie auf die Schaltfläche „Verify your email“, um die Bestätigung abzuschließen.</string>
+    <string name="pref_weather_api_guide_step_verify3">Wenn Sie die E-Mail nicht erhalten, überprüfen Sie den Spam- oder Werbeordner.</string>
+    <string name="pref_weather_debug_override">Wetterüberschreibung angewendet: %1$s</string>
+    <string name="pref_weather_debug_restore">Zurück zur normalen Wetterlogik</string>
+    <string name="pref_weather_debug_title">Wetter-Debug</string>
+    <string name="pref_weather_last_refresh">Letzte Aktualisierung: %1$s</string>
+    <string name="pref_weather_last_refresh_unknown">Letzte Aktualisierung: unbekannt</string>
+    <string name="pref_weather_refresh_now">Wetter jetzt aktualisieren</string>
+    <string name="pref_weather_refresh_now_failed">Wetteraktualisierung fehlgeschlagen</string>
+    <string name="pref_weather_refresh_now_success">Wetteraktualisierung abgeschlossen</string>
+    <string name="pref_weather_source_action_api">API einrichten</string>
+    <string name="pref_weather_source_action_guide">Anleitung</string>
+    <string name="pref_weather_source_cma">Chinesische Wetterbehörde</string>
+    <string name="pref_weather_source_cma_note">Kein Schlüssel nötig, nur Festlandchina</string>
+    <string name="pref_weather_source_openmeteo">Open-Meteo</string>
+    <string name="pref_weather_source_openmeteo_note">Kein Schlüssel nötig, weltweit</string>
+    <string name="pref_weather_source_openweather">OpenWeather</string>
+    <string name="pref_weather_source_openweather_note">API-Schlüssel erforderlich</string>
+    <string name="pref_weather_source_title">Wetterdatenquelle</string>
+    <string name="pref_weather_update_interval">Wetteraktualisierungsintervall</string>
+    <string name="preview_fullscreen_landscape">Querformat</string>
+    <string name="preview_fullscreen_portrait">Hochformat</string>
+    <string name="preview_fullscreen_title">Vollbildvorschau %1$s</string>
+    <string name="reset_action_confirm">Wiederherstellen</string>
+    <string name="reset_all_settings_done">Alle Einstellungen auf Standard zurückgesetzt</string>
+    <string name="reset_all_settings_message">Alle Hintergrund- und globalen Einstellungen auf ihre Standardwerte zurücksetzen?</string>
+    <string name="reset_all_settings_title">Alle Standardeinstellungen wiederherstellen</string>
+    <string name="reset_current_settings_summary">Die Einstellungen dieses Hintergrunds auf Standard zurücksetzen</string>
+    <string name="reset_current_settings_title">Standardeinstellungen wiederherstellen</string>
+    <string name="settings_export_done">Einstellungen exportiert.</string>
+    <string name="settings_export_import_failed">Import/Export der Einstellungen fehlgeschlagen.</string>
+    <string name="settings_import_confirm">Beim Import werden gleichnamige Einstellungen überschrieben. Fortfahren?</string>
+    <string name="settings_import_done">Einstellungen importiert. Wallpaper erneut anwenden.</string>
+    <string name="settings_title">Live-Hintergrundeinstellungen</string>
+    <string name="up_to_date_message">Sie sind auf dem neuesten Stand (v%1$s)</string>
+    <string name="update_available_title">Neue Version v%1$s</string>
+    <string name="update_button">Herunterladen</string>
+    <string name="update_check_failed">Updateprüfung fehlgeschlagen: %1$s</string>
+    <string name="update_download_direct">Direkter Download</string>
+    <string name="update_downloading_title">Update wird heruntergeladen…</string>
+    <string name="update_later_button">Später</string>
+    <string name="update_open_failed">Link konnte nicht geöffnet werden</string>
+    <string name="update_open_release_page">Release-Seite öffnen</string>
+    <string name="update_signature_change_message">Dieses Update ändert das Signaturzertifikat. Exportiere zuerst deine Einstellungen, deinstalliere diese Version und installiere die neue von der Release-Seite. Nach der Neuinstallation kannst du die Einstellungen importieren.</string>
+    <!-- 未翻译: wallpaper_pack_batch_confirm_title -->
+    <!-- 未翻译: wallpaper_pack_batch_confirmation -->
+    <!-- 未翻译: wallpaper_pack_batch_empty -->
+    <!-- 未翻译: wallpaper_pack_batch_import -->
+    <!-- 未翻译: wallpaper_pack_batch_result -->
+    <!-- 未翻译: wallpaper_pack_batch_row -->
+    <!-- 未翻译: wallpaper_pack_batch_select_all -->
+    <!-- 未翻译: wallpaper_pack_batch_skipped -->
+    <!-- 未翻译: wallpaper_pack_batch_title -->
+    <!-- 未翻译: wallpaper_pack_choice -->
+    <!-- 未翻译: wallpaper_pack_confirm_install -->
+    <!-- 未翻译: wallpaper_pack_confirmation -->
+    <!-- 未翻译: wallpaper_pack_confirmation_title -->
+    <!-- 未翻译: wallpaper_pack_delete -->
+    <!-- 未翻译: wallpaper_pack_delete_config -->
+    <!-- 未翻译: wallpaper_pack_delete_config_failed -->
+    <!-- 未翻译: wallpaper_pack_delete_confirm -->
+    <!-- 未翻译: wallpaper_pack_delete_done -->
+    <!-- 未翻译: wallpaper_pack_delete_empty -->
+    <!-- 未翻译: wallpaper_pack_delete_failed -->
+    <!-- 未翻译: wallpaper_pack_import -->
+    <!-- 未翻译: wallpaper_pack_import_failed -->
+    <!-- 未翻译: wallpaper_pack_import_success -->
+    <!-- 未翻译: wallpaper_pack_invalid_signature -->
+    <!-- 未翻译: wallpaper_pack_status_invalid -->
+    <!-- 未翻译: wallpaper_pack_status_third_party -->
+    <!-- 未翻译: wallpaper_pack_status_unsigned -->
+    <!-- 未翻译: wallpaper_pack_third_party_signature -->
+    <!-- 未翻译: wallpaper_pack_unsigned -->
+    <string name="wallpapers">REAndroid Live Wallpapers</string>
+    <string name="weather_toolbar_title">Wettereinstellungen</string>
+</resources>

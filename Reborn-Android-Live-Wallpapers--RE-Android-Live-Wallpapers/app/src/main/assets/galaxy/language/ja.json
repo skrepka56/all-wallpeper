@@ -1,0 +1,20 @@
+{
+  "title": "銀河",
+  "pref_galaxy_group_core": "銀河",
+  "pref_galaxy_group_precise": "精密スパイラル",
+  "galaxy_radius": "銀河のサイズ",
+  "galaxy_parallax": "視差の強さ",
+  "galaxy_particle_count": "パーティクル数",
+  "galaxy_particle_alpha": "パーティクルの透明度",
+  "galaxy_precise_calc": "精密対数螺旋計算",
+  "pref_galaxy_use_light2": "light2グローテクスチャを使用",
+  "galaxy_arm_count": "渦状腕の数",
+  "galaxy_arm_offset": "腕のオフセット（ラジアン×1000）",
+  "galaxy_pitch_angle_deg": "ピッチ角（度×10）",
+  "galaxy_inner_scatter": "内部散乱（×100）",
+  "galaxy_outer_scatter": "外部散乱（×100）",
+  "galaxy_turbulence": "乱流強度（×100）",
+  "galaxy_forbidden_radius": "中心禁止半径（kpc×100）",
+  "galaxy_ellipse_ratio": "楕円比率（×1000）",
+  "galaxy_ellipse_twist": "楕円のねじれ（×1000）"
+}

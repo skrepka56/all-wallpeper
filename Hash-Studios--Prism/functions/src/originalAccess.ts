@@ -1,0 +1,288 @@
+import * as admin from "firebase-admin";
+import {createHash} from "node:crypto";
+import {onCall, HttpsError, type CallableRequest} from "firebase-functions/v2/https";
+import {coinTransactionDoc, db, int, CALLABLE_REGIONS} from "./common";
+import {creatorPriceOf, unlockGrants, unlockRef} from "./creatorWalls";
+import {loadEconomy, nextFreeSave, type EconomyConfig} from "./economy";
+import {parseCollectionList} from "./wallEligibility";
+import {ownedThumbnailUrl, signOriginalDelivery, stored, verifyStoredUploadRegistry} from "./ownedAssetDelivery";
+import {R2Storage, r2Secrets} from "./r2Storage";
+import {readyDesktopCompanion} from "./studio/desktop";
+
+type Action = "download" | "set" | "edit" | "live";
+type Delivery = {url: string; expiresAt: number; objectId: string};
+type Input = {assetId?: unknown; action?: unknown; assets?: unknown; requestId?: unknown; mode?: unknown; maxCoins?: unknown;
+  variant?: unknown};
+
+function priceOriginal(isPremium: boolean, action: Action, data: admin.firestore.DocumentData,
+  privateData: admin.firestore.DocumentData, economy: EconomyConfig, nowMs: number) {
+  const freeSave = !isPremium && (action === "download" || action === "set") ?
+    nextFreeSave(privateData, economy, nowMs) : null;
+  let basis = "coins";
+  let cost = isPremium ? economy.spend.premiumWallpaperDownload : economy.spend.wallpaperDownload;
+  if (data.premium === true) {
+    basis = "pro"; cost = 0;
+  } else if (isPremium && int(privateData.passes?.premiumPassUntil) > nowMs) {
+    basis = "pass"; cost = 0;
+  } else if (freeSave) {
+    return {basis: freeSave.basis as string, cost: 0, patch: freeSave.patch};
+  } else if (cost === 0) basis = "free";
+  return {basis, cost, patch: {}};
+}
+
+export const originalAccessDelivery = {
+  sign: async (assetId: string): Promise<Delivery> => {
+    try {
+      return await signOriginalDelivery(assetId);
+    } catch {
+      throw new HttpsError("unavailable", "Original delivery is unavailable. Retry with the same requestId.");
+    }
+  },
+  /** The 2560x1600 desktop companion. Its objectId is the original's SHA-256, which the manifest pins. */
+  signDesktop: async (assetId: string): Promise<Delivery> => {
+    try {
+      const walls = await db.collection("walls").where("id", "==", assetId).limit(2).get();
+      if (walls.size !== 1) throw new Error("Desktop companion unavailable");
+      const {original} = await readyDesktopCompanion(assetId, walls.docs[0].data());
+      const metadata = await new R2Storage().head("private", original.object);
+      if (!metadata || metadata.sha256 !== original.sha256 || metadata.size !== original.bytes) {
+        throw new Error("Desktop companion storage mismatch");
+      }
+      const expiresAt = Date.now() + 120000;
+      return {url: new R2Storage().presignGet(original.object, new Date(expiresAt)), expiresAt, objectId: original.sha256};
+    } catch {
+      throw new HttpsError("unavailable", "Desktop delivery is unavailable. Retry with the same requestId.");
+    }
+  },
+};
+
+const CLASSIFICATION_CACHE_MS = 60_000;
+let classificationCache: {at: number; value: Promise<string[]>} | undefined;
+
+export function resetClassificationCache(): void {
+  classificationCache = undefined;
+}
+
+/** The premium collection list, cached for a minute per instance like the economy config. Failures are not cached. */
+export function classification(nowMs = Date.now()): Promise<string[]> {
+  if (classificationCache && nowMs - classificationCache.at < CLASSIFICATION_CACHE_MS) return classificationCache.value;
+  const entry = {at: nowMs, value: fetchClassification()};
+  classificationCache = entry;
+  entry.value.catch(() => {
+    if (classificationCache === entry) classificationCache = undefined;
+  });
+  return entry.value;
+}
+
+async function fetchClassification(): Promise<string[]> {
+  try {
+    const template = await admin.remoteConfig().getTemplate();
+    const parameter = template.parameters?.premiumCollections;
+    if (Object.keys(parameter?.conditionalValues ?? {}).length > 0) throw new Error("conditional classification");
+    const value = parameter?.defaultValue as {value?: unknown} | undefined;
+    if (typeof value?.value !== "string" || !value.value.trim()) throw new Error("missing classification");
+    if (value.value.trim().startsWith("[")) {
+      const parsed: unknown = JSON.parse(value.value);
+      if (!Array.isArray(parsed) || parsed.some((entry: unknown) => typeof entry !== "string")) {
+        throw new Error("invalid classification");
+      }
+    }
+    return parseCollectionList(value.value);
+  } catch {
+    throw new HttpsError("unavailable", "Original access classification is unavailable.");
+  }
+}
+
+export const resolveOriginalAccess = onCall({region: CALLABLE_REGIONS, cors: true, secrets: r2Secrets},
+  async (request: CallableRequest<Input>) => {
+    const uid = request.auth?.uid;
+    if (!uid) {
+      throw new HttpsError("unauthenticated", "Sign in to access originals.");
+    }
+    const {assetId, action, assets, requestId, mode = "acquire", maxCoins, variant} = request.data ?? {};
+    const batch = assets !== undefined;
+    const items = (batch ? assets : [{assetId, action}]) as {assetId: string; action: Action}[];
+    if (!Array.isArray(items) || items.length < 1 || items.length > 2 ||
+        (batch && (assetId !== undefined || action !== undefined)) ||
+        items.some((item) => !item || typeof item !== "object" ||
+          typeof item.assetId !== "string" || !/^[A-Za-z0-9_-]{1,200}$/.test(item.assetId) ||
+          typeof item.action !== "string" || !(batch ? ["set"] : ["download", "set", "edit", "live"]).includes(item.action) ||
+          (batch && Object.keys(item).some((key) => key !== "assetId" && key !== "action"))) ||
+        new Set(items.map((item) => item.assetId)).size !== items.length ||
+        typeof requestId !== "string" || !/^[A-Za-z0-9_-]{8,64}$/.test(requestId) ||
+        (mode !== "quote" && mode !== "acquire") ||
+        (maxCoins !== undefined && (typeof maxCoins !== "number" || !Number.isSafeInteger(maxCoins) || maxCoins < 0)) ||
+        (variant !== undefined && (variant !== "desktop" || batch || (action !== "set" && action !== "download")))) {
+      throw new HttpsError("invalid-argument", "Invalid original access request.");
+    }
+    const desktop = variant === "desktop";
+    // Sign before any debit: signing failures leave the balance and free saves untouched.
+    // Signing does not need the classification, so both run together. A classification error still wins.
+    const [config, signed] = await Promise.allSettled([
+      Promise.all([classification(), loadEconomy()]),
+      Promise.all(mode === "acquire" ? items.map((item) => desktop ?
+        originalAccessDelivery.signDesktop(item.assetId) : originalAccessDelivery.sign(item.assetId)) : []),
+    ]);
+    if (config.status === "rejected") throw config.reason;
+    if (signed.status === "rejected") throw signed.reason;
+    const [premium, economy] = config.value;
+    const deliveries = signed.value;
+    if (deliveries.some((delivery) => !delivery.url.startsWith("https://") || !/^[a-f0-9]{64}$/.test(delivery.objectId) ||
+        !Number.isFinite(delivery.expiresAt) || delivery.expiresAt <= Date.now() ||
+        delivery.expiresAt > Date.now() + 5 * 60_000)) {
+      throw new HttpsError("unavailable", "Invalid original delivery.");
+    }
+    const transactionId = `ctx_original_${createHash("sha256").update(`${uid}:${requestId}`).digest("hex")}`;
+    const receiptRef = db.collection("coinTransactions").doc(transactionId);
+    const userRef = db.collection("usersv2").doc(uid);
+    const privateRef = userRef.collection("private").doc("economy");
+    return db.runTransaction(async (tx) => {
+      const nowMs = Date.now();
+      const [user, privateSnap, receiptSnap] = await tx.getAll(userRef, privateRef, receiptRef);
+      const data = user.data() ?? {};
+      const privateData = privateSnap.data() ?? {};
+      const currentBalance = Math.max(0, int(data.coins));
+      let freeSavePatch: {graceDownloadsUsed?: number; dailyFreeSaveDay?: string} = {};
+      const checked: {assetId: string; originalAction: Action; objectId: string; variant?: "desktop";
+        isPremium: boolean; basis: string; cost: number}[] = [];
+      for (let index = 0; index < items.length; index++) {
+        const {assetId, action: originalAction} = items[index];
+        const delivery = deliveries[index];
+        const [walls, manifest] = await Promise.all([tx.get(db.collection("walls").where("id", "==", assetId).limit(2)),
+          tx.get(db.collection("ownedAssets").doc(assetId))]);
+        if (delivery && delivery.expiresAt <= Date.now() + 1_000) {
+          throw new HttpsError("unavailable", "Original delivery expired. Retry with the same requestId.");
+        }
+        const wallSnap = walls.docs[0];
+        const wall = wallSnap?.data();
+        const owned = manifest.data();
+        const original = owned?.original;
+        const objectId = original?.objectId;
+        // A hold sets review to false. An admin approval sets it back to true and leaves heldForReview on the wall.
+        if (walls.size !== 1 || wall?.review !== true || wall.originalProtected !== true ||
+            typeof objectId !== "string" || !/^[a-f0-9]{64}$/.test(objectId) || wall.originalObjectId !== objectId ||
+            owned?.status !== "ready" || (delivery && !desktop && objectId !== delivery.objectId) ||
+            !wallSnap.createTime || owned.canonicalPath !== wallSnap.ref.path ||
+            owned.incarnation !== wallSnap.createTime.toMillis() ||
+            owned.incarnationNanos !== wallSnap.createTime.nanoseconds || wall.wallpaper_url !== "" ||
+            !stored(original) || !stored(owned.thumb) ||
+            original.previewObjectId !== undefined || !owned.thumb.previewObjectId ||
+            original.objectId === owned.thumb.objectId || original.object === owned.thumb.object ||
+            wall.wallpaper_thumb !== ownedThumbnailUrl(owned.thumb) ||
+            wall.wallpaper_path !== "" || wall.wallpaper_sha !== "" ||
+            wall.thumb_path !== "" || wall.thumb_sha !== "") {
+          throw new HttpsError("failed-precondition", "Protected original is unavailable or has changed.");
+        }
+        let marker: admin.firestore.DocumentData | undefined;
+        try {
+          const [markerSnap] = await Promise.all([
+            tx.get(unlockRef(uid, wallSnap.id)),
+            Promise.all([verifyStoredUploadRegistry(original, tx), verifyStoredUploadRegistry(owned.thumb, tx)]),
+          ]);
+          marker = markerSnap.data();
+        } catch {
+          throw new HttpsError("failed-precondition", "Protected original storage identity is unavailable or has changed.");
+        }
+        let grantedObjectId = objectId;
+        if (desktop) {
+          try {
+            grantedObjectId = (await readyDesktopCompanion(assetId, wall, tx)).original.sha256;
+          } catch {
+            throw new HttpsError("failed-precondition", "Desktop companion is unavailable or has changed.");
+          }
+          if (delivery && grantedObjectId !== delivery.objectId) {
+            throw new HttpsError("failed-precondition", "Desktop companion has changed. Retry with a new requestId.");
+          }
+        }
+        if (wall.is_streak_exclusive === true || wall.dropReserved === true || wall.dropWeek) {
+          throw new HttpsError("permission-denied", "This original requires a separate entitlement.");
+        }
+        if (!user.exists) throw new HttpsError("not-found", "User profile was not found.");
+        if (!Array.isArray(wall.collections) || wall.collections.some((entry: unknown) => typeof entry !== "string")) {
+          throw new HttpsError("failed-precondition", "Original collection classification is invalid.");
+        }
+        const isPremium = wall.collections.some((entry: string) => premium.includes(entry.trim()));
+        // A priced creator wall is the creator's or its buyers' only. Pro, the pass and grace never open it.
+        const creatorPrice = creatorPriceOf(wall);
+        const creatorUnlocked = !!wallSnap.createTime && unlockGrants(marker, wall, wallSnap.id,
+          {millis: wallSnap.createTime.toMillis(), nanos: wallSnap.createTime.nanoseconds});
+        let creatorBasis: "owner" | "creator" | null = null;
+        if (creatorPrice > 0) {
+          if (wall.creatorUid === uid) {
+            creatorBasis = "owner";
+          } else if (creatorUnlocked) {
+            creatorBasis = "creator";
+          } else {
+            return {status: "creator_locked" as const, assetId, wallId: wallSnap.id, requiredCoins: creatorPrice,
+              currentBalance};
+          }
+        } else if (creatorUnlocked) {
+          creatorBasis = "creator";
+        }
+        const {basis, cost, patch} = creatorBasis ? {basis: creatorBasis, cost: 0, patch: {}} :
+          priceOriginal(isPremium, originalAction, data, {...privateData, ...freeSavePatch}, economy, nowMs);
+        freeSavePatch = {...freeSavePatch, ...patch};
+        checked.push({assetId, originalAction, objectId: grantedObjectId, ...(desktop ? {variant: "desktop" as const} : {}),
+          isPremium, basis, cost});
+      }
+      const cost = checked.reduce((total, item) => total + item.cost, 0);
+      const basis = checked.every((item) => item.basis === checked[0].basis) ? checked[0].basis : "mixed";
+      const first = checked[0];
+      const delivery = deliveries[0];
+      const grants = items.map((item, index) => ({...item, ...deliveries[index]}));
+      const identity = checked.map(({assetId, originalAction, objectId, variant, isPremium}) =>
+        ({assetId, originalAction, objectId, ...(variant ? {variant} : {}), isPremium}));
+      const receipt = receiptSnap.data();
+      if (receipt) {
+        if (receipt.userId !== uid || receipt.batch !== batch ||
+            !Array.isArray(receipt.identities) || receipt.identities.length !== identity.length ||
+            identity.some((item, index) => {
+              const saved = receipt.identities[index];
+              return !saved || saved.assetId !== item.assetId || saved.originalAction !== item.originalAction ||
+                saved.variant !== item.variant ||
+                saved.objectId !== item.objectId || saved.isPremium !== item.isPremium;
+            }) || receipt.requestId !== requestId ||
+            receipt.status !== "completed" || receipt.originalAccess !== true || receipt.revoked === true ||
+            !Array.isArray(receipt.bases) || receipt.bases.length !== items.length ||
+            receipt.bases.some((saved: unknown, index: number) =>
+              (saved === "creator" || saved === "owner") && saved !== checked[index]?.basis) ||
+            (receipt.bases.includes("pro") && data.premium !== true) ||
+            (receipt.bases.includes("pass") && int(privateData.passes?.premiumPassUntil) <= Date.now()) ||
+            typeof receipt.retryUntil !== "number" || receipt.retryUntil <= Date.now()) {
+          throw new HttpsError("failed-precondition", "Original access receipt is invalid or revoked.");
+        }
+        if (mode === "quote") {
+          return {status: "quoted" as const, ...(batch ? {} : {assetId: first.assetId,
+            action: first.originalAction, objectId: first.objectId}),
+          requiredCoins: 0, currentBalance, basis: receipt.basis};
+        }
+        return {status: "granted" as const, ...(batch ? {grants} : {...items[0], ...delivery}), transactionId,
+          currentBalance, chargedCoins: receipt.chargedCoins, basis: receipt.basis};
+      }
+      if (mode === "quote") {
+        return {status: "quoted" as const, ...(batch ? {} : {assetId: first.assetId,
+          action: first.originalAction, objectId: first.objectId}),
+        requiredCoins: cost, currentBalance, basis};
+      }
+      if (!delivery) throw new HttpsError("unavailable", "Original delivery is unavailable.");
+      if (maxCoins !== undefined && cost > maxCoins) {
+        return {status: "price_changed" as const, requiredCoins: cost, currentBalance};
+      }
+      if (currentBalance < cost) return {status: "insufficient_balance" as const, requiredCoins: cost, currentBalance};
+      if (Object.keys(freeSavePatch).length > 0) {
+        // The app ignores a read with an older rev, so a slow refresh cannot bring back a used free save.
+        tx.set(privateRef, {...freeSavePatch, rev: int(privateData.rev) + 1}, {merge: true});
+      }
+      if (cost > 0) tx.update(userRef, {coins: currentBalance - cost});
+      // A signed bearer URL cannot be recalled. Generic refunds must refuse all original receipts.
+      tx.create(receiptRef, {...coinTransactionDoc({id: transactionId, userId: uid,
+        at: admin.firestore.Timestamp.now(), delta: -cost, balanceBefore: currentBalance,
+        action: "originalAccess", description: "Protected original access", sourceTag: "original.resolve",
+        reason: "original_access_issued"}), originalAccess: true, batch, identities: identity,
+      bases: checked.map((item) => item.basis), assetId: first.assetId, originalAction: first.originalAction,
+      objectId: delivery.objectId, requestId, chargedCoins: cost, basis, isPremium: first.isPremium, issuedAt: Date.now(),
+      retryUntil: Date.now() + 5 * 60_000});
+      return {status: "granted" as const, ...(batch ? {grants} : {...items[0], ...delivery}), transactionId,
+        currentBalance: currentBalance - cost, chargedCoins: cost, basis};
+    });
+  });

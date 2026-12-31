@@ -1,0 +1,20 @@
+{
+  "title": "은하수",
+  "pref_galaxy_group_core": "은하",
+  "pref_galaxy_group_precise": "정밀 나선",
+  "galaxy_radius": "은하 크기",
+  "galaxy_parallax": "시차 강도",
+  "galaxy_particle_count": "입자 수",
+  "galaxy_particle_alpha": "입자 투명도",
+  "galaxy_precise_calc": "정밀 나선 계산",
+  "pref_galaxy_use_light2": "light2 후광 텍스처 사용",
+  "galaxy_arm_count": "나선팔 수",
+  "galaxy_arm_offset": "나선팔 오프셋 (라디안 × 1000)",
+  "galaxy_pitch_angle_deg": "피치 각도 (도 × 10)",
+  "galaxy_inner_scatter": "내부 산란 (×100)",
+  "galaxy_outer_scatter": "외부 산란 (×100)",
+  "galaxy_turbulence": "난류 강도 (×100)",
+  "galaxy_forbidden_radius": "중심 금지 반경 (kpc × 100)",
+  "galaxy_ellipse_ratio": "타원 비율 (×1000)",
+  "galaxy_ellipse_twist": "타원 왜곡 (×1000)"
+}

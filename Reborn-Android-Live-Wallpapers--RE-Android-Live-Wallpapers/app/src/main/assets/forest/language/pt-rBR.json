@@ -1,0 +1,18 @@
+{
+  "title": "Floresta",
+  "forest_bg_theme": "Fundo",
+  "forest_bg_theme_label_warm": "Sol quente",
+  "forest_bg_theme_label_night": "Noite",
+  "forest_overlay_strength": "Intensidade do brilho",
+  "forest_overlay_strength_label_0": "Desligado",
+  "forest_overlay_strength_label_60": "Suave",
+  "forest_overlay_strength_label_100": "Padrão",
+  "forest_overlay_strength_label_140": "Brilhante",
+  "forest_stem_count": "Número de trepadeiras",
+  "forest_touch_particles": "Partículas ao tocar",
+  "forest_daynight": "Ciclo dia-noite",
+  "forest_battery_balls": "Orbes luminosos da bateria",
+  "forest_particle_style": "Estilo das partículas ao toque",
+  "forest_particle_style_label_original": "Original",
+  "forest_particle_style_label_classic": "Clássico"
+}

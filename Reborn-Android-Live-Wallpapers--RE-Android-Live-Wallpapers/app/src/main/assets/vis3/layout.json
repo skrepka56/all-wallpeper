@@ -1,0 +1,222 @@
+{
+  "prefs": [
+    {
+      "type": "list",
+      "key": "vis3_symmetry",
+      "title": "vis3_symmetry",
+      "default": "none",
+      "values": ["none", "kaleidoscope", "cross", "x"],
+      "labels": [
+        "vis3_symmetry_label_none",
+        "vis3_symmetry_label_kaleidoscope",
+        "vis3_symmetry_label_cross",
+        "vis3_symmetry_label_x"
+      ],
+      "legacySwitch": {
+        "key": "vis3_kaleidoscope",
+        "enabledValue": "kaleidoscope"
+      }
+    },
+    {
+      "type": "group",
+      "key": "vis3_audio",
+      "title": "pref_vis3_group_audio",
+      "prefs": [
+        {
+          "type": "switch",
+          "key": "musicvis_follow_volume",
+          "title": "musicvis_follow_volume",
+          "summary": "musicvis_follow_volume_summary",
+          "default": "false"
+        },
+        {
+          "type": "seekbar",
+          "key": "musicvis_spectrum_bar_height",
+          "title": "musicvis_spectrum_bar_height",
+          "summary": "musicvis_spectrum_bar_height_summary",
+          "min": 25,
+          "max": 200,
+          "default": 100
+        },
+        {
+          "type": "list",
+          "key": "musicvis_fft_size",
+          "title": "musicvis_fft_size",
+          "default": "512",
+          "values": [
+            "256",
+            "512",
+            "768",
+            "1024"
+          ],
+          "labels": [
+            "256",
+            "512",
+            "768",
+            "1024"
+          ]
+        },
+        {
+          "type": "switch",
+          "key": "musicvis_slow_fall",
+          "title": "musicvis_slow_fall",
+          "summary": "musicvis_slow_fall_summary",
+          "default": "false"
+        },
+        {
+          "type": "list",
+          "key": "musicvis_idle_mode",
+          "title": "musicvis_idle_mode",
+          "default": "wave",
+          "values": [
+            "wave",
+            "simulate",
+            "flat"
+          ],
+          "labels": [
+            "musicvis_idle_mode_label_wave",
+            "musicvis_idle_mode_label_simulate",
+            "musicvis_idle_mode_label_flat"
+          ]
+        },
+        {
+          "type": "switch",
+          "key": "musicvis_use_triangle_strip",
+          "title": "musicvis_use_triangle_strip",
+          "default": "true"
+        },
+        {
+          "type": "switch",
+          "key": "musicvis_fit_screen",
+          "title": "musicvis_fit_screen",
+          "summary": "musicvis_fit_screen_summary",
+          "default": "false"
+        },
+        {
+          "type": "list",
+          "key": "musicvis_page_rotation_mode",
+          "title": "musicvis_page_rotation_mode",
+          "default": "legacy",
+          "values": [
+            "legacy",
+            "per_page",
+            "beat"
+          ],
+          "labels": [
+            "musicvis_page_rotation_mode_label_legacy",
+            "musicvis_page_rotation_mode_label_per_page",
+            "musicvis_page_rotation_mode_label_beat"
+          ]
+        },
+        {
+          "type": "list",
+          "key": "musicvis_beat_sensitivity",
+          "title": "musicvis_beat_sensitivity",
+          "summary": "musicvis_beat_sensitivity_summary",
+          "default": "100",
+          "values": [
+            "50",
+            "100",
+            "150",
+            "200"
+          ],
+          "labels": [
+            "musicvis_beat_sensitivity_label_50",
+            "musicvis_beat_sensitivity_label_100",
+            "musicvis_beat_sensitivity_label_150",
+            "musicvis_beat_sensitivity_label_200"
+          ],
+          "dependency": "musicvis_page_rotation_mode=beat"
+        },
+        {
+          "type": "seekbar",
+          "key": "musicvis_beat_tween_ms",
+          "title": "musicvis_beat_tween_ms",
+          "summary": "musicvis_beat_tween_ms_summary",
+          "default": "200",
+          "min": 0,
+          "max": 1000,
+          "dependency": "musicvis_page_rotation_mode=beat"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "key": "vis3_recolor",
+      "title": "pref_vis3_group_recolor",
+      "prefs": [
+        {
+          "type": "switch",
+          "key": "musicvis_recolor",
+          "title": "musicvis_recolor",
+          "default": "false"
+        },
+        {
+          "type": "color",
+          "key": "musicvis_recolor_color",
+          "title": "musicvis_recolor_color",
+          "default": "#FF0000",
+          "labels": [
+            "musicvis_hue",
+            "musicvis_saturation",
+            "musicvis_brightness"
+          ],
+          "dependency": "musicvis_recolor"
+        },
+        {
+          "type": "list",
+          "key": "musicvis_recolor_mode",
+          "title": "musicvis_recolor_mode",
+          "default": "static",
+          "values": [
+            "static",
+            "dynamic"
+          ],
+          "labels": [
+            "musicvis_recolor_mode_label_static",
+            "musicvis_recolor_mode_label_dynamic"
+          ],
+          "dependency": "musicvis_recolor"
+        },
+        {
+          "type": "switch",
+          "key": "vis3_retro",
+          "title": "vis3_retro",
+          "summary": "vis3_retro_summary",
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "key": "vis3_background",
+      "title": "pref_vis3_group_background",
+      "prefs": [
+        {
+          "type": "list",
+          "key": "musicvis_bg_color",
+          "title": "musicvis_bg_color",
+          "default": "#000000",
+          "values": [
+            "#000000",
+            "#300303",
+            "#50330",
+            "#2F4F4F",
+            "#FFE4DE",
+            "#F0FFFF",
+            "#EDDEFF"
+          ],
+          "labels": [
+            "musicvis_bg_color_label_#000000",
+            "musicvis_bg_color_label_#300303",
+            "musicvis_bg_color_label_#50330",
+            "musicvis_bg_color_label_#2F4F4F",
+            "musicvis_bg_color_label_#FFE4DE",
+            "musicvis_bg_color_label_#F0FFFF",
+            "musicvis_bg_color_label_#EDDEFF"
+          ]
+        }
+      ]
+    }
+  ]
+}

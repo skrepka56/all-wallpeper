@@ -1,0 +1,21 @@
+{
+  "title": "星系",
+  "pref_galaxy_group_core": "星系",
+  "pref_galaxy_group_precise": "精確螺旋",
+  "galaxy_radius": "星系大小",
+  "galaxy_parallax": "視差強度",
+  "galaxy_particle_count": "粒子數量",
+  "galaxy_particle_alpha": "粒子透明度",
+  "galaxy_precise_calc": "精確螺旋計算",
+  "pref_galaxy_use_light2": "使用 light2 光暈貼圖",
+  "galaxy_arm_count": "旋臂數量",
+  "galaxy_arm_offset": "旋臂偏移（弧度×1000）",
+  "galaxy_pitch_angle_deg": "旋臂倾角（度×10）",
+  "galaxy_inner_scatter": "內部散射（×100）",
+  "galaxy_outer_scatter": "外部散射（×100）",
+  "galaxy_turbulence": "湍流強度（×100）",
+  "galaxy_forbidden_radius": "中心禁區半徑（kpc×100）",
+  "galaxy_ellipse_ratio": "橢圓比率（×1000）",
+  "galaxy_ellipse_twist": "橢圓扭曲（×1000）",
+  "desc": "由緩慢旋轉的星星組成的銀河。"
+}

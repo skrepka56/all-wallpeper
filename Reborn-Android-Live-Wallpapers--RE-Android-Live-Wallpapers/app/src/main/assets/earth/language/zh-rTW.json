@@ -1,0 +1,14 @@
+{
+  "title": "地球",
+  "pref_earth_group_rotation": "自轉",
+  "pref_earth_group_appearance": "外觀",
+  "earth_spin_speed": "空閒自轉速度",
+  "earth_spin_speed_summary": "地球自行旋轉的快慢；0 為靜止",
+  "earth_sky": "星空背景",
+  "earth_sky_summary": "地球背後的銀河星野",
+  "earth_clouds": "雲層",
+  "earth_clouds_summary": "在地表上飄移的雲層",
+  "earth_halo": "大氣光暈",
+  "earth_halo_summary": "地球邊緣的藍色輝光",
+  "desc": "緩慢旋轉的地球，帶雲層與城市燈光。"
+}

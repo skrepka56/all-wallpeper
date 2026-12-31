@@ -1,0 +1,92 @@
+group 'io.flutter.plugins.firebase.cloudfunctions'
+version '1.0-SNAPSHOT'
+
+apply plugin: 'com.android.library'
+apply from: file("local-config.gradle")
+
+// AGP 9+ has built-in Kotlin support; older versions need the plugin explicitly.
+def agpMajor = com.android.Version.ANDROID_GRADLE_PLUGIN_VERSION.tokenize('.')[0] as int
+def builtInKotlin = agpMajor >= 9 && providers.gradleProperty('android.builtInKotlin').orNull != 'false'
+if (!builtInKotlin) {
+  apply plugin: 'kotlin-android'
+}
+
+buildscript {
+  ext.kotlin_version = "2.4.20"
+  repositories {
+    google()
+    mavenCentral()
+  }
+
+  dependencies {
+      classpath 'com.android.tools.build:gradle:9.3.1'
+      classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version")
+  }
+}
+
+rootProject.allprojects {
+  repositories {
+    google()
+    mavenCentral()
+  }
+}
+
+def firebaseCoreProject = findProject(':firebase_core')
+if (firebaseCoreProject == null) {
+  throw new GradleException('Could not find the firebase_core FlutterFire plugin, have you added it as a dependency in your pubspec?')
+} else if (!firebaseCoreProject.properties['FirebaseSDKVersion']) {
+  throw new GradleException('A newer version of the firebase_core FlutterFire plugin is required, please update your firebase_core pubspec dependency.')
+}
+
+def getRootProjectExtOrCoreProperty(name, firebaseCoreProject) {
+  if (!rootProject.ext.has('FlutterFire')) return firebaseCoreProject.properties[name]
+  if (!rootProject.ext.get('FlutterFire')[name]) return firebaseCoreProject.properties[name]
+  return rootProject.ext.get('FlutterFire').get(name)
+}
+
+android {
+  namespace 'io.flutter.plugins.firebase.functions'
+
+  compileSdkVersion project.ext.compileSdk
+
+  defaultConfig {
+      minSdkVersion project.ext.minSdk
+  }
+
+  compileOptions {
+      sourceCompatibility project.ext.javaVersion
+      targetCompatibility project.ext.javaVersion
+  }
+
+  if (!builtInKotlin) {
+    kotlinOptions {
+      jvmTarget = project.ext.javaVersion
+    }
+  }
+
+  sourceSets {
+    main.java.srcDirs += "src/main/kotlin"
+    test.java.srcDirs += "src/test/kotlin"
+  }
+
+  buildFeatures {
+    buildConfig = true
+  }
+
+  lintOptions {
+    disable 'InvalidPackage'
+  }
+
+  dependencies {
+    api firebaseCoreProject
+    implementation platform("com.google.firebase:firebase-bom:${getRootProjectExtOrCoreProperty("FirebaseSDKVersion", firebaseCoreProject)}")
+    implementation 'com.google.firebase:firebase-functions'
+    implementation 'androidx.annotation:annotation:1.11.0'
+    implementation 'org.reactivestreams:reactive-streams:1.0.4'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.mockito:mockito-core:5.24.0'
+  }
+
+}
+
+apply from: file("./user-agent.gradle")

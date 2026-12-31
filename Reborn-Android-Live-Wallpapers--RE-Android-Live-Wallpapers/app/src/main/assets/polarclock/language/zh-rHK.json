@@ -1,0 +1,21 @@
+{
+  "title": "極地時鐘",
+  "pref_polarclock_group_dial": "錶盤",
+  "show_seconds": "顯示秒",
+  "variable_line_width": "讓環的寬度各不相同",
+  "palette": "調色板",
+  "palette_label_palette_gray": "鐵灰",
+  "palette_label_palette_white_c": "北極熊 (動態)",
+  "palette_label_palette_black_c": "黑洞 (動態)",
+  "palette_label_palette_matrix": "綠屏",
+  "palette_label_palette_halloween": "南瓜派",
+  "palette_label_palette_violet": "午夜",
+  "palette_label_palette_oceanic": "藍色激光",
+  "palette_label_palette_zenburn": "外星水果沙拉",
+  "ring_thickness": "圓環粗細",
+  "ring_thickness_label_screen": "跟隨螢幕",
+  "ring_thickness_label_ref480": "粗",
+  "ring_thickness_label_ref640": "經典",
+  "ring_thickness_label_ref720": "細",
+  "desc": "以順時針方向弧形顯示日期及時間：月、日、時、分以及秒。"
+}

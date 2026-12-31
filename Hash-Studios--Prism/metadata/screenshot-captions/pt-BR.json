@@ -1,0 +1,37 @@
+{
+  "hero": {
+    "headline": "De cair o queixo",
+    "subline": "Papéis de parede 4K e AMOLED, com novidade todo dia"
+  },
+  "ai": {
+    "headline": "Crie papéis de parede com IA",
+    "subline": "Escreva uma ideia, escolha um estilo e pronto"
+  },
+  "feed": {
+    "headline": "Um feed que conhece você",
+    "subline": "Aesthetic, anime, minimalista e mais. Ele aprende seu gosto"
+  },
+  "preview": {
+    "headline": "Veja antes de salvar",
+    "subline": "Veja qualquer imagem na tela inicial e de bloqueio"
+  },
+  "color": {
+    "headline": "Busque por cor",
+    "subline": "Combine a paleta de uma foto ou escolha uma cor"
+  },
+  "collections": {
+    "headline": "Coleções selecionadas",
+    "subline": "AMOLED, espaço, paisagens e mais, por estilo"
+  },
+  "daily": {
+    "headline": "Novo todo dia de manhã",
+    "subline": "O Papel de parede do dia e as escolhas anteriores"
+  },
+  "creators": {
+    "headline": "Feito por criadores de verdade",
+    "subline": "Siga seus artistas e veja os novos papéis primeiro"
+  },
+  "feature": {
+    "headline": "Papéis de parede incríveis"
+  }
+}

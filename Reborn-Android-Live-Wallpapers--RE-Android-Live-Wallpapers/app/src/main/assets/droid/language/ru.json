@@ -1,0 +1,16 @@
+{
+  "title": "Встряхни их всех",
+  "pref_droid_group_robot": "Роботы",
+  "pref_droid_group_interaction": "Взаимодействие",
+  "pref_droid_group_background": "Фон",
+  "droid_count": "Количество дроидов",
+  "droid_size": "Размер дроидов",
+  "droid_gravity": "Реакция на гравитацию",
+  "droid_shake": "Реакция на ускорение",
+  "droid_touch": "Реакция на касание",
+  "droid_light": "Реакция на свет",
+  "color_hue": "Оттенок",
+  "color_saturation": "Насыщенность",
+  "color_brightness": "Яркость",
+  "droid_bg_color": "Цвет фона"
+}

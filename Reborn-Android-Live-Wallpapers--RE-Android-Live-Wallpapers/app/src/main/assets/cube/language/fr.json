@@ -1,0 +1,14 @@
+{
+  "title": "Cube",
+  "cube_shape": "Forme",
+  "cube_shape_label_cube": "Cube",
+  "cube_shape_label_dodecahedron": "Dodécaèdre",
+  "cube_shape_label_tetrahedron": "Tétraèdre",
+  "cube_shape_label_octahedron": "Octaèdre",
+  "cube_shape_label_icosahedron": "Icosaèdre",
+  "cube_shape_label_stardodecahedron": "Dodécaèdre étoilé",
+  "cube_shape_label_cuboctahedron": "Cuboctaèdre",
+  "cube_shape_label_truncatedcube": "Cube tronqué",
+  "cube_touch_rotate": "Rotation au toucher",
+  "cube_touch_rotate_summary": "Faites glisser pour changer l'angle de vue ; la rotation automatique reprend ensuite"
+}

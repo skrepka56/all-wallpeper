@@ -1,0 +1,8 @@
+{
+  "title": "泡",
+  "pref_noisefield_group_particles": "粒子",
+  "noisefield_dot_count": "パーティクル数",
+  "noisefield_speed": "移動速度",
+  "noisefield_touch_force": "タッチ反発力",
+  "noisefield_size": "パーティクルサイズ"
+}

@@ -1,0 +1,12 @@
+{
+  "title": "ब्लैक होल",
+  "pref_galaxy4_group_galaxy": "आकाशगंगा",
+  "pref_galaxy4_group_background": "पृष्ठभूमि",
+  "galaxy4_radius": "गैलेक्सी का आकार",
+  "galaxy4_rotation_speed": "घूर्णन गति",
+  "galaxy4_thickness": "Z मोटाई",
+  "galaxy4_bg_star_count": "पृष्ठभूमि तारा संख्या",
+  "galaxy4_space_cloud_count": "अंतरिक्ष बादल संख्या",
+  "galaxy4_particle_size": "कण का आकार",
+  "galaxy4_particle_opacity": "कण की अपारदर्शिता"
+}

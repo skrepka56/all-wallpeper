@@ -1,0 +1,5 @@
+{
+  "plugin": "com.reandroid.wallpaper.wildworld.WildWorldPlugin",
+  "previewClass": "com.reandroid.wallpaper.wildworld.WildWorldGL",
+  "pluginVk": "com.reandroid.wallpaper.wildworld.WildWorldVKPlugin"
+}

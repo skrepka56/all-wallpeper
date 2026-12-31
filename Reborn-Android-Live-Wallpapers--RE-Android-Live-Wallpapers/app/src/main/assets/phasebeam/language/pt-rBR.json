@@ -1,0 +1,14 @@
+{
+  "title": "Feixe de Fase",
+  "pref_phasebeam_group_beam": "Feixe",
+  "phasebeam_dot_count": "Quantidade de partículas",
+  "phasebeam_recolor_enabled": "Ajustar cores do feixe",
+  "phasebeam_brightness": "Brilho",
+  "theme": "Tema de cor",
+  "theme_label_phasebeam": "Feixe de fase (azul)",
+  "theme_label_sunbeam": "Raio de sol (quente)",
+  "theme_label_waterbeam": "Feixe de água (azul)",
+  "phasebeam_recolor_color": "Cor",
+  "phasebeam_saturation": "Saturação",
+  "phasebeam_hue": "Cor"
+}

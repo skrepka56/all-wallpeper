@@ -1,0 +1,191 @@
+<!--
+    Copyright (C) 2026 The Reborn Android Live Wallpapers authors
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+         http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+-->
+
+<resources>
+    <string name="about_app_info">應用程式資訊</string>
+    <string name="about_bilibili">Bilibili 主頁</string>
+    <string name="about_bilibili_url">https://space.bilibili.com/470023065</string>
+    <string name="about_check_nightly">檢查更新（自動建置）</string>
+    <string name="about_developer">開發者</string>
+    <string name="about_disclaimer">免責聲明</string>
+    <string name="about_disclaimer_detail">本專案依 Apache License 2.0 發布。部分內容基於他人作品，其權利歸各自所有者所有。</string>
+    <string name="about_disclaimer_title">授權與歸屬</string>
+    <string name="about_email_address">3471348199@qq.com</string>
+    <string name="about_email_address_alt">xujiekai508@gmail.com</string>
+    <string name="about_email_gmail">Gmail 郵箱</string>
+    <string name="about_email_qq">QQ 郵箱</string>
+    <string name="about_feedback">回饋</string>
+    <string name="about_feedback_contact">回饋請透過上述聯絡方式</string>
+    <string name="about_links">連結與聯絡方式</string>
+    <string name="about_official_website">開源項目</string>
+    <string name="about_official_website_url">https://github.com/dynnbw/RE-Android-Live-Wallpapers</string>
+    <string name="about_qq">QQ頻道</string>
+    <!-- 沿用默认: about_qq_url -->
+    <string name="about_thanks">致謝</string>
+    <string name="about_thanks_original">感謝原作者</string>
+    <string name="about_thanks_original_detail">原作者：MediaTek、Google、Samsung</string>
+    <string name="about_title">關於</string>
+    <string name="action_clear_debug_log">清空日誌緩衝</string>
+    <string name="action_debug_location_override">偵錯位置覆寫</string>
+    <string name="action_export_debug_log">匯出偵錯日誌</string>
+    <string name="action_export_settings">匯出桌布設定</string>
+    <string name="action_import_settings">匯入桌布設定</string>
+    <string name="app_name">REAndroid 動態桌布</string>
+    <string name="app_version_summary">版本：%1$s</string>
+    <string name="check_for_updates">檢查更新</string>
+    <string name="clock_settings">極地時鐘設定</string>
+    <string name="config_open_browser_failed">無法開啟瀏覽器</string>
+    <string name="debug_location_clear">清除</string>
+    <string name="debug_location_cleared">已清除偵錯位置</string>
+    <string name="debug_location_format">格式：緯度, 經度</string>
+    <string name="debug_location_hint">緯度, 經度（例如 51.5074, -0.1278）</string>
+    <string name="debug_location_invalid">數字無效</string>
+    <string name="debug_location_message">覆寫用於日月計算的 GPS 經緯度。\n留空則恢復自動定位。</string>
+    <string name="debug_location_set">已設定偵錯位置：%1$s, %2$s</string>
+    <string name="debug_location_title">偵錯位置覆寫</string>
+    <string name="deepsea_custom_background_summary">選擇背景圖片</string>
+    <string name="deepsea_custom_background_title">自訂背景</string>
+    <string name="deepsea_reset_background_summary">清除自訂背景並使用內建背景</string>
+    <string name="deepsea_reset_background_title">恢復預設背景</string>
+    <string name="fireworks_background_reset_toast">已恢復預設背景</string>
+    <string name="fireworks_custom_background_set_toast">自訂背景已設定，請重新設定桌布以套用變更</string>
+    <string name="grid_feedback_caption">在 GitHub 提 Issue</string>
+    <!-- 壁纸磁贴占位格（反馈入口）：壁纸数量为奇数时补在最后一格 -->
+    <string name="grid_feedback_title">回饋與移植請求</string>
+    <!-- 沿用默认: grid_feedback_url -->
+    <string name="miui_permission_go_settings">前往設定</string>
+    <string name="miui_permission_message">小米系統需要手動授予「動態桌布服務」權限，否則無法正常開啟桌布預覽。\n\n點選確定後，請在權限管理頁面找到「動態桌布服務」並開啟。</string>
+    <string name="miui_permission_open_failed">無法開啟設定頁面</string>
+    <string name="miui_permission_title">需要授予權限</string>
+    <string name="no_browser_found">未找到瀏覽器</string>
+    <string name="no_email_found">未找到郵件應用程式</string>
+    <string name="pref_apply_api_title">申請 API</string>
+    <string name="pref_fireworks_custom_background_summary">點擊選擇自訂背景圖片</string>
+    <string name="pref_fireworks_custom_background_title">自訂背景圖片</string>
+    <string name="pref_fireworks_grass_night_summary">星空與草地，煙花在草叢後綻放</string>
+    <string name="pref_fireworks_grass_night_title">草地夜景</string>
+    <string name="pref_fireworks_reset_background_summary">清除自訂背景，使用預設背景</string>
+    <string name="pref_fireworks_reset_background_title">恢復預設背景</string>
+    <string name="pref_frame_rate_follow_screen">跟隨螢幕刷新率</string>
+    <string name="pref_frame_rate_power_save">省電模式下降低幀數</string>
+    <string name="pref_frame_rate_power_save_summary">手機進入省電模式時自動降低幀數</string>
+    <string name="pref_global_frame_rate">全域幀數</string>
+    <string name="pref_microbes_color_mode_modern">新版</string>
+    <string name="pref_microbes_color_mode_original">經典版</string>
+    <string name="pref_nexus_custom_background_summary">選擇背景圖片</string>
+    <string name="pref_nexus_custom_background_title">自訂背景</string>
+    <string name="pref_nexus_reset_background_summary">清除自訂背景並使用內建背景</string>
+    <string name="pref_nexus_reset_background_title">恢復預設背景</string>
+    <string name="pref_open_wallpaper_chooser">開啟桌布選擇器</string>
+    <string name="pref_open_wallpaper_picker">設定桌布</string>
+    <string name="pref_open_wallpaper_picker_failed">不支援桌布預覽</string>
+    <string name="pref_openweather_api_key_title">OpenWeather API 金鑰</string>
+    <string name="pref_use_vulkan_summary">實驗功能，暫不穩定。重新套用桌布後生效。</string>
+    <string name="pref_use_vulkan_title">Vulkan 渲染器</string>
+    <string name="pref_use_vulkan_unsupported">此裝置不支援 Vulkan</string>
+    <string name="pref_weather_api_guide_common">六、常見問題\n設定後無法取得天氣：\n- 檢查 Key 是否複製完整，不要帶有多餘空格或換行符號。\n- 新產生的 API Key 可能需要 10～30 分鐘才能生效，耐心等待後再測試。\n- 確認應用程式已開啟定位權限。</string>
+    <string name="pref_weather_api_guide_illustration">API 教學插圖</string>
+    <string name="pref_weather_api_guide_intro">OpenWeather API 金鑰取得與設定完整教學。</string>
+    <string name="pref_weather_api_guide_link_text">https://openweathermap.org/</string>
+    <string name="pref_weather_api_guide_open_web_button">開啟 OpenWeather 官網</string>
+    <string name="pref_weather_api_guide_prepare">一、事前準備\n- 一個可正常接收郵件的電子郵件地址\n- 能正常存取 OpenWeather 官網的網路環境</string>
+    <string name="pref_weather_api_guide_step_config1">五、在桌布應用程式中設定 API Key\n1. 開啟桌布應用程式，點選右上角的雲朵圖示（天氣設定入口）</string>
+    <string name="pref_weather_api_guide_step_config2">2. 在彈出的選單中選擇 OpenWeather API 金鑰選項</string>
+    <string name="pref_weather_api_guide_step_config3">3. 在彈出的輸入框中貼上你剛才複製的 API Key，點選確定儲存。</string>
+    <string name="pref_weather_api_guide_step_config4">4. 設定完成後，點選「立即重新整理天氣」測試，如果桌布能正常載入天氣資訊，表示設定成功。</string>
+    <string name="pref_weather_api_guide_step_key1">四、取得你的專屬 API Key\n1. 驗證電子郵件後，返回 OpenWeather 官網並登入你的帳號。\n2. 登入成功後，在個人中心頁面點選導航列的 API keys 選項</string>
+    <string name="pref_weather_api_guide_step_key2">3. 在 API 管理頁面，你會看到系統預設產生的 API Key（通常命名為 Default，狀態為 Active），直接複製即可；也可以輸入名稱點選 Generate 產生新的 Key。</string>
+    <string name="pref_weather_api_guide_step_key3">重要說明：免費版 API Key 有呼叫限制，每分鐘最多 60 次、每天最多 1000 次，個人桌布使用完全足夠。請勿將你的 API Key 公開分享，避免被他人濫用導致限流。</string>
+    <string name="pref_weather_api_guide_step_register1">二、註冊 OpenWeather 帳號\n1. 開啟 OpenWeather 官網（https://openweathermap.org/），點選右上角橙色 Login 按鈕</string>
+    <string name="pref_weather_api_guide_step_register2">2. 在登入頁面點選 Create an Account</string>
+    <string name="pref_weather_api_guide_step_register3">3. 在註冊表單中填寫資訊：\n Username：自訂使用者名稱（僅用於帳號標示）\n Enter email：填寫你的有效電子郵件地址（後續驗證和找回帳號用）\n Password：設定帳號密碼\n Repeat password：再次輸入相同密碼\n填寫完成後提交註冊。</string>
+    <string name="pref_weather_api_guide_step_verify1">三、驗證你的電子郵件\n1. 提交註冊後，頁面會提示：We have sent the confirmation link to xxx@xx.com. Please check your email.</string>
+    <string name="pref_weather_api_guide_step_verify2">2. 登入你填寫的電子郵件，找到來自 OpenWeather 的驗證郵件，點選郵件中的 Verify your email 按鈕完成驗證。</string>
+    <string name="pref_weather_api_guide_step_verify3">如果未收到郵件，請檢查垃圾郵件或廣告郵件資料夾。</string>
+    <string name="pref_weather_debug_override">已套用天氣覆寫：%1$s</string>
+    <string name="pref_weather_debug_restore">已恢復正常天氣邏輯</string>
+    <string name="pref_weather_debug_title">天氣偵錯</string>
+    <string name="pref_weather_last_refresh">最後重新整理時間: %1$s</string>
+    <string name="pref_weather_last_refresh_unknown">最後重新整理時間: 未知</string>
+    <string name="pref_weather_refresh_now">立即重新整理天氣</string>
+    <string name="pref_weather_refresh_now_failed">天氣重新整理失敗</string>
+    <string name="pref_weather_refresh_now_success">天氣重新整理完成</string>
+    <string name="pref_weather_source_action_api">設定API</string>
+    <string name="pref_weather_source_action_guide">教學</string>
+    <string name="pref_weather_source_cma">中國氣象局</string>
+    <string name="pref_weather_source_cma_note">無需金鑰僅中國大陸</string>
+    <string name="pref_weather_source_openmeteo">Open-Meteo</string>
+    <string name="pref_weather_source_openmeteo_note">無需金鑰全球可用</string>
+    <string name="pref_weather_source_openweather">OpenWeather</string>
+    <string name="pref_weather_source_openweather_note">需要 API 金鑰</string>
+    <string name="pref_weather_source_title">天氣資料來源</string>
+    <string name="pref_weather_update_interval">天氣更新間隔</string>
+    <string name="preview_fullscreen_landscape">橫屏</string>
+    <string name="preview_fullscreen_portrait">豎屏</string>
+    <string name="preview_fullscreen_title">全螢幕預覽 %1$s</string>
+    <string name="reset_action_confirm">恢復</string>
+    <string name="reset_all_settings_done">已恢復全部預設設定</string>
+    <string name="reset_all_settings_message">確定要將所有桌布和全域設定恢復為預設值嗎？</string>
+    <string name="reset_all_settings_title">恢復全部預設設定</string>
+    <string name="reset_current_settings_summary">恢復目前桌布的預設設定</string>
+    <string name="reset_current_settings_title">恢復預設設定</string>
+    <string name="settings_export_done">設定已匯出。</string>
+    <string name="settings_export_import_failed">設定匯入或匯出失敗。</string>
+    <string name="settings_import_confirm">匯入會覆寫備份中的同名設定，繼續？</string>
+    <string name="settings_import_done">設定已匯入，請重新套用桌布以完成。</string>
+    <string name="settings_title">桌布設定</string>
+    <string name="up_to_date_message">已是最新版本 (v%1$s)</string>
+    <string name="update_available_title">發現新版本 v%1$s</string>
+    <string name="update_button">下載</string>
+    <string name="update_check_failed">檢查更新失敗：%1$s</string>
+    <string name="update_download_direct">直接下載</string>
+    <string name="update_downloading_title">正在下載更新…</string>
+    <string name="update_later_button">稍後</string>
+    <string name="update_open_failed">打不開這個連結</string>
+    <string name="update_open_release_page">開啟發佈頁</string>
+    <string name="update_signature_change_message">此更新更換了簽名憑證。請先匯出設定，然後解除安裝目前版本，再從發佈頁安裝新版本。重新安裝後可以匯入設定。</string>
+    <!-- 未翻译: wallpaper_pack_batch_confirm_title -->
+    <!-- 未翻译: wallpaper_pack_batch_confirmation -->
+    <!-- 未翻译: wallpaper_pack_batch_empty -->
+    <!-- 未翻译: wallpaper_pack_batch_import -->
+    <!-- 未翻译: wallpaper_pack_batch_result -->
+    <!-- 未翻译: wallpaper_pack_batch_row -->
+    <!-- 未翻译: wallpaper_pack_batch_select_all -->
+    <!-- 未翻译: wallpaper_pack_batch_skipped -->
+    <!-- 未翻译: wallpaper_pack_batch_title -->
+    <!-- 未翻译: wallpaper_pack_choice -->
+    <!-- 未翻译: wallpaper_pack_confirm_install -->
+    <!-- 未翻译: wallpaper_pack_confirmation -->
+    <!-- 未翻译: wallpaper_pack_confirmation_title -->
+    <!-- 未翻译: wallpaper_pack_delete -->
+    <!-- 未翻译: wallpaper_pack_delete_config -->
+    <!-- 未翻译: wallpaper_pack_delete_config_failed -->
+    <!-- 未翻译: wallpaper_pack_delete_confirm -->
+    <!-- 未翻译: wallpaper_pack_delete_done -->
+    <!-- 未翻译: wallpaper_pack_delete_empty -->
+    <!-- 未翻译: wallpaper_pack_delete_failed -->
+    <!-- 未翻译: wallpaper_pack_import -->
+    <!-- 未翻译: wallpaper_pack_import_failed -->
+    <!-- 未翻译: wallpaper_pack_import_success -->
+    <!-- 未翻译: wallpaper_pack_invalid_signature -->
+    <!-- 未翻译: wallpaper_pack_status_invalid -->
+    <!-- 未翻译: wallpaper_pack_status_third_party -->
+    <!-- 未翻译: wallpaper_pack_status_unsigned -->
+    <!-- 未翻译: wallpaper_pack_third_party_signature -->
+    <!-- 未翻译: wallpaper_pack_unsigned -->
+    <string name="wallpapers">REAndroid 動態桌布</string>
+    <string name="weather_toolbar_title">天氣設定</string>
+</resources>

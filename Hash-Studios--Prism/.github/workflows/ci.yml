@@ -1,0 +1,530 @@
+name: CI
+
+# Pull requests run only the jobs their changed paths can affect, and a newer
+# push cancels the older run. Draft PRs do not run. The `ci` job at the end is
+# the required check: it is green when every job that ran passed.
+#
+# Push jobs warm dependency caches only when their keys change. PRs can read
+# master-scoped caches; PR writes would be visible only to that PR.
+# Optional app-size comparisons live in app_size.yml and do not affect `ci`.
+
+on:
+  pull_request:
+    # Drafts are skipped, so the suite has to start when a draft becomes ready.
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches:
+      - master
+    # Inputs to the native cache warmers below, not every app-code merge.
+    paths:
+      - 'android/**'
+      - 'packages/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - '.fvmrc'
+      - 'tool/write_firebase_options_stub.sh'
+      - 'Makefile'
+      # ios_cache_base key.
+      - 'ios/Podfile.lock'
+      - '.github/workflows/ci.yml'
+      - '.github/actions/**'
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g -Dkotlin.daemon.jvm.options=-Xmx2g -Dorg.gradle.vfs.watch=false -Dorg.gradle.caching=true
+
+jobs:
+  changes:
+    name: Detect changes
+    if: github.event_name == 'pull_request' && github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    outputs:
+      flutter: ${{ steps.filter.outputs.flutter }}
+      functions: ${{ steps.filter.outputs.functions }}
+      web: ${{ steps.filter.outputs.web }}
+      rules: ${{ steps.filter.outputs.rules }}
+      android: ${{ steps.filter.outputs.android }}
+      ios: ${{ steps.filter.outputs.ios }}
+      workflow: ${{ steps.filter.outputs.workflow }}
+      notification_contract: ${{ steps.filter.outputs.notification_contract }}
+    steps:
+      # Reads the PR file list from the API, so no checkout is needed.
+      - uses: dorny/paths-filter@v4
+        id: filter
+        with:
+          # A `!` pattern excludes paths only with this quantifier. Under the
+          # default `some`, a negated pattern matches every other path.
+          predicate-quantifier: some-with-excludes
+          filters: |
+            flutter:
+              # Native files stay in. The backend notification-channel input
+              # is handled by the small notification_contract job below.
+              - '**'
+              - '!functions/**'
+              - '!web/**'
+              - '!demo/**'
+              - '!examples/**'
+              - '!docs/**'
+              - '!.github/**'
+              - '!.claude/**'
+              - '!.agents/**'
+              - '!**/*.md'
+              - '!metadata/**'
+              - '!firestore.rules'
+              - '!firestore.indexes.json'
+            functions:
+              - 'functions/**'
+            notification_contract:
+              - 'functions/src/*.ts'
+              - 'lib/core/startup/notification_channels.dart'
+              - 'test/core/startup/notification_channels_test.dart'
+              - 'tool/notification_contract_fixture_test.py'
+              - 'lib/l10n/**'
+              - 'pubspec.yaml'
+              - 'pubspec.lock'
+              - '.fvmrc'
+            web:
+              - 'web/**'
+              - 'infra/cloudflare/worker/**'
+              # The changelog pages and share cards build from these.
+              - 'CHANGELOG.md'
+              - 'assets/fonts/Proxima*'
+              - '.github/workflows/deploy_web.yml'
+            rules:
+              - 'firestore.rules'
+              - 'firebase.json'
+              - 'tool/firestore_rules_smoke.mjs'
+            android:
+              - 'android/**'
+              - 'test/fixtures/streak_rule_cases.csv'
+              - '!**/*.md'
+              - 'packages/**/android/**'
+              - 'packages/**/pubspec.yaml'
+              - 'packages/**/pubspec.lock'
+              - 'pigeons/**'
+              - 'pubspec.yaml'
+              - 'pubspec.lock'
+              - '.fvmrc'
+              - 'Makefile'
+              - 'tool/write_firebase_options_stub.sh'
+            ios:
+              - 'ios/**'
+              - '!**/*.md'
+              - 'packages/**/ios/**'
+              - 'packages/**/darwin/**'
+              - 'packages/**/native_tests/**'
+              - 'packages/**/pubspec.yaml'
+              - 'packages/**/pubspec.lock'
+              - 'pigeons/**'
+              - 'pubspec.yaml'
+              - 'pubspec.lock'
+              - '.fvmrc'
+              - 'Makefile'
+              - 'tool/write_firebase_options_stub.sh'
+            workflow:
+              - '.github/workflows/ci.yml'
+              - '.github/workflows/app_size.yml'
+              - '.github/actions/**'
+
+  flutter:
+    name: Flutter static verify
+    needs: changes
+    if: needs.changes.outputs.flutter == 'true' || needs.changes.outputs.workflow == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - uses: ./.github/actions/setup-flutter
+
+      - name: Generate Firebase options stub for CI
+        run: tool/write_firebase_options_stub.sh
+
+      # tool/cloudflare-worker-check.sh needs Node 22.6+.
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Run static CI gate
+        run: >-
+          make ci-static-parallel CI=true
+          STATIC_EXTRA=${{ (needs.changes.outputs.notification_contract == 'true' || needs.changes.outputs.workflow == 'true') && 'notification-contract-fixture-test' || '' }}
+
+  flutter_tests:
+    name: Flutter tests (${{ matrix.shard }})
+    needs: changes
+    if: needs.changes.outputs.flutter == 'true' || needs.changes.outputs.workflow == 'true'
+    # Free for public repositories, like the x64 runner, but its 4 cores are real ones. The tests keep them all busy.
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-flutter
+        with:
+          save-cache: 'false'
+      - run: tool/write_firebase_options_stub.sh
+      - name: Run test shard
+        # A half-hour zone, not UTC, so a test that assumes UTC fails here as it does on a developer machine.
+        env:
+          TZ: Asia/Kolkata
+        run: make test-shard CI=true TEST_TOTAL_SHARDS=6 TEST_SHARD_INDEX=${{ matrix.shard }}
+
+  notification_contract:
+    name: Notification-channel contract
+    needs: changes
+    if: needs.changes.outputs.notification_contract == 'true' && needs.changes.outputs.flutter != 'true' && needs.changes.outputs.workflow != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-flutter
+      # The test compiles lib/main.dart, which imports the gitignored firebase_options.dart.
+      - run: tool/write_firebase_options_stub.sh
+      - name: Check notification-channel contract
+        run: flutter test test/core/startup/notification_channels_test.dart
+      - name: Exercise missing-channel regression fixture
+        run: FLUTTER=flutter python3 tool/notification_contract_fixture_test.py
+
+  android:
+    name: Android native verify
+    needs: changes
+    if: needs.changes.outputs.android == 'true' || needs.changes.outputs.workflow == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: ./.github/actions/setup-flutter
+      - name: Restore Gradle
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/caches/build-cache-1
+            ~/.gradle/wrapper
+          key: gradle-native-v3-${{ runner.os }}-${{ hashFiles('android/**/*.gradle*', 'android/gradle/wrapper/gradle-wrapper.properties', 'packages/**/android/**/*.gradle*', 'pubspec.lock', '.fvmrc') }}
+          restore-keys: |
+            gradle-native-v3-${{ runner.os }}-
+      - run: tool/write_firebase_options_stub.sh
+      # The build downloads Android engine tools again. Drop them before the SDK cache is saved.
+      - run: |
+          make native-android-check CI=true
+          rm -rf "${FLUTTER_ROOT:?}"/bin/cache/artifacts/engine/android-* "${FLUTTER_ROOT:?}"/bin/cache/flutter_web_sdk "${FLUTTER_ROOT:?}"/bin/cache/downloads
+
+  ios:
+    name: iOS native verify
+    needs: changes
+    if: needs.changes.outputs.ios == 'true' || needs.changes.outputs.workflow == 'true'
+    runs-on: macos-26
+    # Warm (cache from ios_cache_base): about 8 minutes. A PR that changes ios/Podfile.lock,
+    # pubspec.lock or .fvmrc builds cold: 15 to more than 20 minutes on busy macOS runners.
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode 26.6
+        run: sudo xcode-select --switch /Applications/Xcode_26.6.app/Contents/Developer
+      - name: Read Flutter version
+        id: fvm
+        run: echo "version=$(jq -r '.flutter' .fvmrc)" >> "$GITHUB_OUTPUT"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ steps.fvm.outputs.version }}
+          channel: stable
+          # No cache: this SDK copy is 2 GB of the repository's 10 GB, and iOS jobs are rare.
+          cache: false
+      # Pods and Xcode's compilation cache (content-keyed, so new file times do not force a
+      # rebuild). Only ios_cache_base saves it.
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ios/Pods
+            ~/Library/Caches/CocoaPods
+            build/ios/native-tests
+          key: ios-build-v2-${{ runner.os }}-${{ hashFiles('ios/Podfile.lock', 'pubspec.lock', '.fvmrc') }}
+      - run: tool/write_firebase_options_stub.sh
+      - run: make native-ios-check CI=true
+
+  functions:
+    name: Functions verify (${{ matrix.part }})
+    needs: changes
+    if: needs.changes.outputs.functions == 'true' || needs.changes.outputs.workflow == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # The unit tests keep every core busy, so they are split over two runners.
+        part: [tests 1/2, tests 2/2, lint and emulator]
+    defaults:
+      run:
+        working-directory: functions
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: functions/package-lock.json
+      - name: Install and build
+        run: |
+          npm ci
+          npm run build
+      - name: Test
+        if: startsWith(matrix.part, 'tests ')
+        env:
+          PART: ${{ matrix.part }}
+        run: node --test --test-shard="${PART#tests }" lib/__tests__/*.test.js
+      - name: Lint
+        if: matrix.part == 'lint and emulator'
+        run: npm run lint
+      - name: Setup Java for Firestore emulator
+        if: matrix.part == 'lint and emulator'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify real Firestore transactions
+        if: matrix.part == 'lint and emulator'
+        working-directory: .
+        timeout-minutes: 5
+        run: >-
+          timeout 240s npx --yes firebase-tools@15.15.0 emulators:exec
+          --only firestore --project demo-prism-functions
+          "node --test --test-timeout=120000
+          functions/lib/__tests__/favouriteTransactionsEmulator.test.js
+          functions/lib/__tests__/onUserCreated.test.js
+          functions/lib/__tests__/claimUsername.test.js
+          functions/lib/__tests__/deleteAccount.test.js
+          functions/lib/__tests__/promoCodesEmulator.test.js
+          functions/lib/__tests__/wrappedEmulator.test.js"
+
+  web:
+    name: Web verify
+    needs: changes
+    if: needs.changes.outputs.web == 'true' || needs.changes.outputs.workflow == 'true'
+    # This image includes Google Chrome. Playwright uses its supported Chrome
+    # channel, avoiding a browser + OS-font download on every fresh runner.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PLAYWRIGHT_CHROMIUM_CHANNEL: chrome
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Check installed browser
+        run: google-chrome --version
+      - name: Run unit tests
+        run: |
+          node --test test/analytics.test.cjs
+          node --test test/changelog.test.mjs
+      - name: Run browser tests
+        run: npm run test:e2e
+      # Next.js filters diagnostics from test/spec files; Playwright does not typecheck.
+      - name: Typecheck all TypeScript
+        run: npx tsc --noEmit
+      - name: Build
+        run: npm run build
+
+  rules:
+    name: Firestore rules verify
+    needs: changes
+    if: needs.changes.outputs.rules == 'true' || needs.changes.outputs.workflow == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Cache Firebase emulators
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/firebase/emulators
+          key: firebase-emulators-${{ runner.os }}-15.15.0
+      - name: Firestore rules smoke test
+        run: npx --yes firebase-tools@15.15.0 emulators:exec --only firestore --project demo-prism "node tool/firestore_rules_smoke.mjs"
+
+  repo_assets:
+    name: Repository assets guard
+    needs: changes
+    if: github.event_name == 'pull_request' && github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Check repository assets
+        run: make repo-assets-check
+      - name: Check store listing limits
+        run: make store-listings-check
+
+  ios_cache_base:
+    name: iOS build cache (master)
+    if: github.event_name == 'push'
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read Flutter version
+        id: fvm
+        run: echo "version=$(jq -r '.flutter' .fvmrc)" >> "$GITHUB_OUTPUT"
+      - name: Check for a cached build
+        id: cached
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ios/Pods
+            ~/Library/Caches/CocoaPods
+            build/ios/native-tests
+          key: ios-build-v2-${{ runner.os }}-${{ hashFiles('ios/Podfile.lock', 'pubspec.lock', '.fvmrc') }}
+          lookup-only: true
+      - name: Select Xcode 26.6
+        if: steps.cached.outputs.cache-hit != 'true'
+        run: sudo xcode-select --switch /Applications/Xcode_26.6.app/Contents/Developer
+      - if: steps.cached.outputs.cache-hit != 'true'
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ steps.fvm.outputs.version }}
+          channel: stable
+          # No cache: this SDK copy is 2 GB of the repository's 10 GB, and iOS jobs are rare.
+          cache: false
+      - if: steps.cached.outputs.cache-hit != 'true'
+        run: tool/write_firebase_options_stub.sh
+      - if: steps.cached.outputs.cache-hit != 'true'
+        run: make native-ios-check CI=true
+      - if: steps.cached.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ios/Pods
+            ~/Library/Caches/CocoaPods
+            build/ios/native-tests
+          key: ${{ steps.cached.outputs.cache-primary-key }}
+
+  flutter_cache_base:
+    name: Flutter SDK cache (master, ${{ matrix.runner }})
+    if: github.event_name == 'push'
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-latest, ubuntu-24.04-arm]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-flutter
+      # Fills the pub cache that setup-flutter saves on a miss.
+      - run: make get CI=true
+
+  android_cache_base:
+    name: Android dependency cache (master)
+    needs: flutter_cache_base
+    # Waits for the SDK cache, but still runs if that job fails.
+    if: ${{ !cancelled() && github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for cached Gradle dependencies
+        id: cached
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/caches/build-cache-1
+            ~/.gradle/wrapper
+          key: gradle-native-v3-${{ runner.os }}-${{ hashFiles('android/**/*.gradle*', 'android/gradle/wrapper/gradle-wrapper.properties', 'packages/**/android/**/*.gradle*', 'pubspec.lock', '.fvmrc') }}
+          lookup-only: true
+      - name: Restore previous Gradle dependencies
+        if: steps.cached.outputs.cache-hit != 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/caches/build-cache-1
+            ~/.gradle/wrapper
+          key: ${{ steps.cached.outputs.cache-primary-key }}
+          restore-keys: |
+            gradle-native-v3-${{ runner.os }}-
+      - uses: actions/setup-java@v4
+        if: steps.cached.outputs.cache-hit != 'true'
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: ./.github/actions/setup-flutter
+        if: steps.cached.outputs.cache-hit != 'true'
+      - name: Warm native dependencies
+        if: steps.cached.outputs.cache-hit != 'true'
+        run: |
+          make native-android-check CI=true
+          ./android/gradlew --stop
+          rm -rf "${FLUTTER_ROOT:?}"/bin/cache/artifacts/engine/android-* "${FLUTTER_ROOT:?}"/bin/cache/flutter_web_sdk "${FLUTTER_ROOT:?}"/bin/cache/downloads
+      - name: Save Gradle
+        if: steps.cached.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/caches/build-cache-1
+            ~/.gradle/wrapper
+          key: ${{ steps.cached.outputs.cache-primary-key }}
+
+  ci:
+    name: ci
+    needs: [changes, flutter, flutter_tests, notification_contract, android, ios, functions, web, rules, repo_assets]
+    # `always()` so a cancelled or failed job reports red. A skipped required
+    # check counts as passed, so `ci` must never skip on a non-draft PR.
+    if: ${{ always() && github.event_name == 'pull_request' && github.event.pull_request.draft == false }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Aggregate results
+        env:
+          RESULTS: ${{ needs.changes.result }} ${{ needs.flutter.result }} ${{ needs.flutter_tests.result }} ${{ needs.notification_contract.result }} ${{ needs.android.result }} ${{ needs.ios.result }} ${{ needs.functions.result }} ${{ needs.web.result }} ${{ needs.rules.result }} ${{ needs.repo_assets.result }}
+        run: |
+          echo "changes flutter flutter_tests notification_contract android ios functions web rules repo_assets: $RESULTS"
+          [ "${{ needs.changes.result }}" = success ] || { echo 'Detect changes failed.'; exit 1; }
+          for r in $RESULTS; do
+            case "$r" in
+              success|skipped) ;;
+              *) echo 'A required job failed.'; exit 1 ;;
+            esac
+          done

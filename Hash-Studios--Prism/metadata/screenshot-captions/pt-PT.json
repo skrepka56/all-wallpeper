@@ -1,0 +1,37 @@
+{
+  "hero": {
+    "headline": "Fundos que dão nas vistas",
+    "subline": "Fundos de ecrã 4K e AMOLED, novos todos os dias"
+  },
+  "ai": {
+    "headline": "Cria fundos com IA",
+    "subline": "Escreve uma ideia, escolhe um estilo e já está"
+  },
+  "feed": {
+    "headline": "Um feed que te conhece",
+    "subline": "Estético, anime, minimalista e mais. Aprende o que gostas"
+  },
+  "preview": {
+    "headline": "Vê antes de guardar",
+    "subline": "Vê qualquer fundo no ecrã principal e de bloqueio"
+  },
+  "color": {
+    "headline": "Pesquisa por cor",
+    "subline": "Combina a paleta de uma foto ou escolhe uma cor"
+  },
+  "collections": {
+    "headline": "Coleções escolhidas",
+    "subline": "AMOLED, espaço, paisagens e mais, por estilo"
+  },
+  "daily": {
+    "headline": "Um fundo novo todas as manhãs",
+    "subline": "O Papel de parede do dia e as escolhas anteriores"
+  },
+  "creators": {
+    "headline": "Feito por criadores a sério",
+    "subline": "Segue artistas e vê os fundos novos primeiro"
+  },
+  "feature": {
+    "headline": "Fundos de ecrã incríveis"
+  }
+}

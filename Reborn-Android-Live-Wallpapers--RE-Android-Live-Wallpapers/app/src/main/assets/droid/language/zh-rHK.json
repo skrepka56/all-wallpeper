@@ -1,0 +1,17 @@
+{
+  "title": "墜落的安卓機械人",
+  "pref_droid_group_robot": "機械人",
+  "pref_droid_group_interaction": "互動",
+  "pref_droid_group_background": "背景",
+  "droid_count": "機械人數量",
+  "droid_size": "機械人大小",
+  "droid_gravity": "重力感應",
+  "droid_shake": "搖晃靈敏度",
+  "droid_touch": "觸摸力度",
+  "droid_light": "光照→擺臂",
+  "color_hue": "色相",
+  "color_saturation": "飽和度",
+  "color_brightness": "亮度",
+  "droid_bg_color": "背景顏色",
+  "desc": "搖晃裝置，讓機器人角色在螢幕中散開。"
+}

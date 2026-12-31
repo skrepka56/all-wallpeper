@@ -1,0 +1,21 @@
+{
+  "title": "Galaxy",
+  "pref_galaxy_group_core": "Galaxy",
+  "pref_galaxy_group_precise": "Precise spiral",
+  "galaxy_radius": "Galaxy Size",
+  "galaxy_parallax": "Parallax Strength",
+  "galaxy_particle_count": "Particle count",
+  "galaxy_particle_alpha": "Particle opacity",
+  "galaxy_precise_calc": "Precise spiral calculation",
+  "pref_galaxy_use_light2": "Use light2 texture",
+  "galaxy_arm_count": "Arm count",
+  "galaxy_arm_offset": "Arm offset (rad ×1000)",
+  "galaxy_pitch_angle_deg": "Pitch angle (deg ×10)",
+  "galaxy_inner_scatter": "Inner scatter (×100)",
+  "galaxy_outer_scatter": "Outer scatter (×100)",
+  "galaxy_turbulence": "Turbulence (×100)",
+  "galaxy_forbidden_radius": "Core forbidden radius (kpc ×100)",
+  "galaxy_ellipse_ratio": "Ellipse ratio (×1000)",
+  "galaxy_ellipse_twist": "Ellipse twist (×1000)",
+  "desc": "A classic star field with twinkling stars and a soft nebula glow."
+}

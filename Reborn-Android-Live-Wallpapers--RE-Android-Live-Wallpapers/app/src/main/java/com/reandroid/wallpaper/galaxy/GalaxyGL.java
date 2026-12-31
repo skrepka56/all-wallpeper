@@ -1,0 +1,437 @@
+/*
+ * Copyright (C) 2009 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package com.reandroid.wallpaper.galaxy;
+
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.opengl.GLES30;
+import android.opengl.GLUtils;
+import android.os.Process;
+import android.util.Log;
+
+import com.reandroid.gles.GLESScene;
+import com.reandroid.utils.AssetLoader;
+
+import java.nio.FloatBuffer;
+
+/**
+ * 星系动态壁纸 - 从RenderScript完全移植到OpenGL ES 2.0
+ * 100%还原视觉效果，包含12000个在椭圆轨道运行的粒子
+ */
+public class GalaxyGL extends GLESScene {
+    private static final String TAG = "GalaxyGL";
+
+    private final Context mContext;
+    private boolean mGLInitialized = false;
+    private int mBgProgram;
+    private int mParticleProgram;
+    private int mLightProgram;
+    private int mTexSpace;
+    private int mTexFlares;
+    private int mTexLight1;
+    private boolean mUseLight2;
+    private FloatBuffer mParticlePositionBuffer;
+    private FloatBuffer mParticleColorBuffer;
+    private FloatBuffer mBgVertexBuffer;
+    /** 全屏背景四边形：整块都是常量，原先每帧重新构造一次数组。 */
+    private static final float[] BG_VERTICES = {
+        -1, -1, 0, 1, 1, -1, 1, 1,
+        -1, 1, 0, 0, 1, 1, 1, 0
+    };
+
+    private FloatBuffer mLightQuadBuffer;
+    private final float[] mLightQuadVerts = new float[20];
+    private final GalaxyScene mScene;
+    private android.content.SharedPreferences mPluginPrefs;
+
+    /**
+     * 构造函数
+     * @param width  屏幕宽度
+     * @param height 屏幕高度
+     * @param context 上下文对象
+     */
+    public GalaxyGL(int width, int height, Context context) {
+        super(width, height);
+        mContext = context;
+        mScene = new GalaxyScene(width, height, context);
+    }
+
+    /** Called by BasePluginEngine via reflection to inject plugin-isolated prefs. */
+    public void setPluginPrefs(android.content.SharedPreferences prefs) {
+        mPluginPrefs = prefs;
+        mScene.setPluginPrefs(prefs);
+    }
+
+    private boolean readLight2FromPrefs() {
+        if (mPluginPrefs != null) return mPluginPrefs.getBoolean("pref_galaxy_use_light2", false);
+        Log.w(TAG, "mPluginPrefs is null, defaulting light2 to false");
+        return false;
+    }
+
+    /**
+     * 生命周期回调 - 创建时触发
+     * GL初始化会在GL线程中执行
+     */
+    @Override
+    protected void onCreate() {
+        Log.d(TAG, "onCreate - 将在GL线程初始化");
+    }
+
+    @Override
+    public void release() {
+        int[] tex = new int[] {mTexSpace, mTexFlares, mTexLight1};
+        GLES30.glDeleteTextures(tex.length, tex, 0);
+        mTexSpace = 0;
+        mTexFlares = 0;
+        mTexLight1 = 0;
+
+        if (mBgProgram != 0) {
+            GLES30.glDeleteProgram(mBgProgram);
+            mBgProgram = 0;
+        }
+        if (mParticleProgram != 0) {
+            GLES30.glDeleteProgram(mParticleProgram);
+            mParticleProgram = 0;
+        }
+        if (mLightProgram != 0) {
+            GLES30.glDeleteProgram(mLightProgram);
+            mLightProgram = 0;
+        }
+
+        mParticlePositionBuffer = null;
+        mParticleColorBuffer = null;
+        mGLInitialized = false;
+    }
+
+    public void setParticleCount(int count) {
+        mScene.setParticleCount(count);
+    }
+
+    public void setPreciseCalculation(boolean enabled) {
+        mScene.setPreciseCalculation(enabled);
+    }
+
+    public void setParticleAlphaPercent(int alphaPercent) {
+        mScene.setParticleAlphaPercent(alphaPercent);
+    }
+
+    public void setArmCount(int armCount) {
+        mScene.setArmCount(armCount);
+    }
+
+    public void setArmOffset(float armOffset) {
+        mScene.setArmOffset(armOffset);
+    }
+
+    public void setPitchAngleDeg(float pitchAngleDeg) {
+        mScene.setPitchAngleDeg(pitchAngleDeg);
+    }
+
+    public void setInnerScatter(float innerScatter) {
+        mScene.setInnerScatter(innerScatter);
+    }
+
+    public void setOuterScatter(float outerScatter) {
+        mScene.setOuterScatter(outerScatter);
+    }
+
+    public void setTurbulence(float turbulence) {
+        mScene.setTurbulence(turbulence);
+    }
+
+    public void setForbiddenRadius(float forbiddenRadius) {
+        mScene.setForbiddenRadius(forbiddenRadius);
+    }
+
+    public void setEllipseRatio(float ellipseRatio) {
+        mScene.setEllipseRatio(ellipseRatio);
+    }
+
+    public void setEllipseTwist(float ellipseTwist) {
+        mScene.setEllipseTwist(ellipseTwist);
+    }
+
+    private void initGL() {
+        if (mGLInitialized || mResources == null) {
+            return;
+        }
+        try {
+            Process.setThreadPriority(Process.THREAD_PRIORITY_BACKGROUND);
+        } catch (Throwable ignored) {
+        }
+
+        Log.d(TAG, "initGL 开始执行");
+        mGLInitialized = true;
+        GLES30.glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+        GLES30.glDisable(GLES30.GL_DEPTH_TEST);
+        GLES30.glEnable(GLES30.GL_BLEND);
+        GLES30.glBlendFunc(GLES30.GL_SRC_ALPHA, GLES30.GL_ONE);
+
+        createPrograms();
+        loadTextures();
+
+        Log.d(TAG, "initGL 执行完成");
+    }
+
+    private void createPrograms() {
+        mBgProgram = createProgram(
+                AssetLoader.readText(mContext, "galaxy/shaders/GLES/galaxy_bg_vs.glsl"),
+                AssetLoader.readText(mContext, "galaxy/shaders/GLES/galaxy_bg_fs.glsl"));
+
+        mParticleProgram = createProgram(
+                AssetLoader.readText(mContext, "galaxy/shaders/GLES/galaxy_particle_vs.glsl"),
+                AssetLoader.readText(mContext, "galaxy/shaders/GLES/galaxy_particle_fs.glsl"));
+
+        mLightProgram = createProgram(
+                AssetLoader.readText(mContext, "galaxy/shaders/GLES/galaxy_light_vs.glsl"),
+                AssetLoader.readText(mContext, "galaxy/shaders/GLES/galaxy_light_fs.glsl"));
+
+        Log.d(TAG, "着色器程序创建完成");
+    }
+
+    private void loadTextures() {
+        mTexSpace =
+                loadTexture(AssetLoader.decodeBitmap(mContext, "galaxy/drawable/galaxy_space.jpg"));
+        mTexFlares = loadTexture(
+                AssetLoader.decodeBitmap(mContext, "galaxy/drawable/galaxy_flares.png"));
+        mUseLight2 = readLight2FromPrefs();
+        mTexLight1 = loadTexture(AssetLoader.decodeBitmap(
+                mContext,
+                mUseLight2 ? "galaxy/drawable/light2.png" : "galaxy/drawable/light1.jpg"));
+
+        Log.d(TAG, "纹理加载完成");
+    }
+
+    private void syncLightTexturePreference() {
+        boolean desiredUseLight2 = readLight2FromPrefs();
+        if (desiredUseLight2 == mUseLight2 || mContext == null) {
+            return;
+        }
+
+        if (mTexLight1 != 0) {
+            int[] tex = new int[] {mTexLight1};
+            GLES30.glDeleteTextures(1, tex, 0);
+            mTexLight1 = 0;
+        }
+
+        mTexLight1 = loadTexture(AssetLoader.decodeBitmap(
+                mContext,
+                desiredUseLight2 ? "galaxy/drawable/light2.png" : "galaxy/drawable/light1.jpg"));
+        mUseLight2 = desiredUseLight2;
+    }
+
+    private int loadTexture(Bitmap bitmap) {
+        int[] textureHandle = new int[1];
+        GLES30.glGenTextures(1, textureHandle, 0);
+
+        GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, textureHandle[0]);
+        GLES30.glTexParameteri(
+                GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_MIN_FILTER, GLES30.GL_LINEAR);
+        GLES30.glTexParameteri(
+                GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_MAG_FILTER, GLES30.GL_LINEAR);
+        GLES30.glTexParameteri(
+                GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_WRAP_S, GLES30.GL_CLAMP_TO_EDGE);
+        GLES30.glTexParameteri(
+                GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_WRAP_T, GLES30.GL_CLAMP_TO_EDGE);
+
+        GLUtils.texImage2D(GLES30.GL_TEXTURE_2D, 0, bitmap, 0);
+        bitmap.recycle();
+
+        return textureHandle[0];
+    }
+
+    @Override
+    public void setOffset(float xOffset, float yOffset, int xPixels, int yPixels) {
+        mScene.setOffset(xOffset);
+    }
+
+    @Override
+    public void resize(int width, int height) {
+        super.resize(width, height);
+        mScene.resize(width, height);
+    }
+
+    @Override
+    public void drawFrame(long timeMs) {
+
+        mScene.update(timeMs);
+        GalaxyScene.SceneData sceneData = mScene.getSceneData();
+
+        if (!mGLInitialized) {
+            initGL();
+        }
+
+        syncLightTexturePreference();
+
+        syncParticleBuffers(sceneData);
+        GLES30.glClear(GLES30.GL_COLOR_BUFFER_BIT);
+        drawBackground();
+        drawParticles(sceneData);
+        drawLights(sceneData);
+    }
+
+    private void syncParticleBuffers(GalaxyScene.SceneData sceneData) {
+        boolean rebuildBuffers = mScene.consumeParticleBufferRebuildRequested()
+                || mParticlePositionBuffer == null
+                || mParticleColorBuffer == null
+                || mParticlePositionBuffer.capacity() != sceneData.getParticlePositions().length
+                || mParticleColorBuffer.capacity() != sceneData.getParticleColors().length;
+
+        if (rebuildBuffers) {
+            mParticlePositionBuffer = createFloatBuffer(sceneData.getParticlePositions());
+            mParticleColorBuffer = createFloatBuffer(sceneData.getParticleColors());
+            return;
+        }
+
+        if (mScene.consumeParticlePositionsDirty()) {
+            mParticlePositionBuffer.position(0);
+            mParticlePositionBuffer.put(sceneData.getParticlePositions());
+            mParticlePositionBuffer.position(0);
+        }
+    }
+
+    private void drawBackground() {
+        GLES30.glUseProgram(mBgProgram);
+
+        float[] vertices = BG_VERTICES;
+
+        if (mBgVertexBuffer == null || mBgVertexBuffer.capacity() != vertices.length) {
+            mBgVertexBuffer = createFloatBuffer(vertices);
+        } else {
+            mBgVertexBuffer.position(0);
+            mBgVertexBuffer.put(vertices);
+            mBgVertexBuffer.position(0);
+        }
+
+        int posHandle = GLES30.glGetAttribLocation(mBgProgram, "aPosition");
+        int texHandle = GLES30.glGetAttribLocation(mBgProgram, "aTexCoord");
+        int samplerHandle = GLES30.glGetUniformLocation(mBgProgram, "uTexture");
+
+        GLES30.glEnableVertexAttribArray(posHandle);
+        GLES30.glEnableVertexAttribArray(texHandle);
+
+        mBgVertexBuffer.position(0);
+        GLES30.glVertexAttribPointer(posHandle, 2, GLES30.GL_FLOAT, false, 16, mBgVertexBuffer);
+        mBgVertexBuffer.position(2);
+        GLES30.glVertexAttribPointer(texHandle, 2, GLES30.GL_FLOAT, false, 16, mBgVertexBuffer);
+
+        GLES30.glActiveTexture(GLES30.GL_TEXTURE0);
+        GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, mTexSpace);
+        GLES30.glUniform1i(samplerHandle, 0);
+
+        GLES30.glDrawArrays(GLES30.GL_TRIANGLE_STRIP, 0, 4);
+
+        GLES30.glDisableVertexAttribArray(posHandle);
+        GLES30.glDisableVertexAttribArray(texHandle);
+    }
+
+    private void drawParticles(GalaxyScene.SceneData sceneData) {
+        GLES30.glUseProgram(mParticleProgram);
+
+        int posHandle = GLES30.glGetAttribLocation(mParticleProgram, "aPosition");
+        int colorHandle = GLES30.glGetAttribLocation(mParticleProgram, "aColor");
+        int mvpHandle = GLES30.glGetUniformLocation(mParticleProgram, "uMVPMatrix");
+        int samplerHandle = GLES30.glGetUniformLocation(mParticleProgram, "uTexture");
+        int alphaHandle = GLES30.glGetUniformLocation(mParticleProgram, "uAlphaMultiplier");
+        int twistHandle = GLES30.glGetUniformLocation(mParticleProgram, "uTwist");
+
+        GLES30.glUniformMatrix4fv(mvpHandle, 1, false, sceneData.getMvpMatrix(), 0);
+        GLES30.glUniform1f(alphaHandle, sceneData.getParticleAlphaMultiplier());
+        GLES30.glUniform1f(twistHandle, sceneData.getTwist());
+
+        GLES30.glEnableVertexAttribArray(posHandle);
+        GLES30.glEnableVertexAttribArray(colorHandle);
+
+        mParticlePositionBuffer.position(0);
+        GLES30.glVertexAttribPointer(
+                posHandle, 3, GLES30.GL_FLOAT, false, 0, mParticlePositionBuffer);
+
+        mParticleColorBuffer.position(0);
+        GLES30.glVertexAttribPointer(
+                colorHandle, 4, GLES30.GL_FLOAT, false, 0, mParticleColorBuffer);
+
+        GLES30.glActiveTexture(GLES30.GL_TEXTURE0);
+        GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, mTexFlares);
+        GLES30.glUniform1i(samplerHandle, 0);
+
+        GLES30.glDrawArrays(GLES30.GL_POINTS, 0, sceneData.getParticleCount());
+
+        GLES30.glDisableVertexAttribArray(posHandle);
+        GLES30.glDisableVertexAttribArray(colorHandle);
+    }
+
+    private void drawLights(GalaxyScene.SceneData sceneData) {
+        GLES30.glUseProgram(mLightProgram);
+
+        int posHandle = GLES30.glGetAttribLocation(mLightProgram, "aPosition");
+        int texHandle = GLES30.glGetAttribLocation(mLightProgram, "aTexCoord");
+        int mvpHandle = GLES30.glGetUniformLocation(mLightProgram, "uMVPMatrix");
+        int samplerHandle = GLES30.glGetUniformLocation(mLightProgram, "uTexture");
+
+        float baseSize = mScene.getGalaxyRadius() * 512.0f / 300.0f;
+        float sx = (baseSize / mWidth) * 1.1f;
+        float sy = (baseSize / mWidth) * 1.2f;
+
+        mLightQuadVerts[0] = -sx;
+        mLightQuadVerts[1] = -sy;
+        mLightQuadVerts[2] = 0;
+        mLightQuadVerts[3] = 0;
+        mLightQuadVerts[4] = 0;
+        mLightQuadVerts[5] = sx;
+        mLightQuadVerts[6] = -sy;
+        mLightQuadVerts[7] = 0;
+        mLightQuadVerts[8] = 1;
+        mLightQuadVerts[9] = 0;
+        mLightQuadVerts[10] = -sx;
+        mLightQuadVerts[11] = sy;
+        mLightQuadVerts[12] = 0;
+        mLightQuadVerts[13] = 0;
+        mLightQuadVerts[14] = 1;
+        mLightQuadVerts[15] = sx;
+        mLightQuadVerts[16] = sy;
+        mLightQuadVerts[17] = 0;
+        mLightQuadVerts[18] = 1;
+        mLightQuadVerts[19] = 1;
+
+        if (mLightQuadBuffer == null) {
+            mLightQuadBuffer = createFloatBuffer(mLightQuadVerts);
+        } else {
+            mLightQuadBuffer.position(0);
+            mLightQuadBuffer.put(mLightQuadVerts);
+            mLightQuadBuffer.position(0);
+        }
+
+        GLES30.glEnableVertexAttribArray(posHandle);
+        GLES30.glEnableVertexAttribArray(texHandle);
+
+        GLES30.glUniformMatrix4fv(mvpHandle, 1, false, sceneData.getMvpMatrix(), 0);
+
+        mLightQuadBuffer.position(0);
+        GLES30.glVertexAttribPointer(posHandle, 3, GLES30.GL_FLOAT, false, 20, mLightQuadBuffer);
+        mLightQuadBuffer.position(3);
+        GLES30.glVertexAttribPointer(texHandle, 2, GLES30.GL_FLOAT, false, 20, mLightQuadBuffer);
+
+        GLES30.glActiveTexture(GLES30.GL_TEXTURE0);
+        GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, mTexLight1);
+        GLES30.glUniform1i(samplerHandle, 0);
+
+        GLES30.glDrawArrays(GLES30.GL_TRIANGLE_STRIP, 0, 4);
+
+        GLES30.glDisableVertexAttribArray(posHandle);
+        GLES30.glDisableVertexAttribArray(texHandle);
+    }
+}

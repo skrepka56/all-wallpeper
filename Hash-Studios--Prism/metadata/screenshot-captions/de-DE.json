@@ -1,0 +1,37 @@
+{
+  "hero": {
+    "headline": "Wallpaper mit Wow-Effekt",
+    "subline": "4K- und AMOLED-Hintergründe, täglich neu gewählt"
+  },
+  "ai": {
+    "headline": "Wallpaper mit KI erstellen",
+    "subline": "Idee tippen, Stil wählen, Hintergrund bekommen"
+  },
+  "feed": {
+    "headline": "Ein Feed, der dich kennt",
+    "subline": "Ästhetisch, Anime, minimal. Er lernt, was dir gefällt"
+  },
+  "preview": {
+    "headline": "Erst ansehen, dann speichern",
+    "subline": "Vorschau auf Home- und Sperrbildschirm"
+  },
+  "color": {
+    "headline": "Suche nach Farbe",
+    "subline": "Farbpalette aus deinem Foto, oder wähle eine Farbe"
+  },
+  "collections": {
+    "headline": "Kuratierte Sammlungen",
+    "subline": "AMOLED, Weltall, Landschaften und mehr nach Stil"
+  },
+  "daily": {
+    "headline": "Jeden Morgen was Neues",
+    "subline": "Das Hintergrundbild des Tages und alle bisherigen Picks"
+  },
+  "creators": {
+    "headline": "Von echten Kreativen",
+    "subline": "Folge Künstlern und sieh neue Bilder zuerst"
+  },
+  "feature": {
+    "headline": "Hintergründe mit Wow-Effekt"
+  }
+}

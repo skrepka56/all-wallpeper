@@ -1,0 +1,21 @@
+{
+  "title": "星系",
+  "pref_galaxy_group_core": "星系",
+  "pref_galaxy_group_precise": "精确螺旋",
+  "galaxy_radius": "星系大小",
+  "galaxy_parallax": "视差强度",
+  "galaxy_particle_count": "粒子数量",
+  "galaxy_particle_alpha": "粒子透明度",
+  "galaxy_precise_calc": "精确螺旋计算",
+  "pref_galaxy_use_light2": "使用 light2 光晕贴图",
+  "galaxy_arm_count": "旋臂数量",
+  "galaxy_arm_offset": "旋臂偏移（弧度×1000）",
+  "galaxy_pitch_angle_deg": "旋臂倾角（度×10）",
+  "galaxy_inner_scatter": "内部散射（×100）",
+  "galaxy_outer_scatter": "外部散射（×100）",
+  "galaxy_turbulence": "湍流强度（×100）",
+  "galaxy_forbidden_radius": "中心禁区半径（kpc×100）",
+  "galaxy_ellipse_ratio": "椭圆比率（×1000）",
+  "galaxy_ellipse_twist": "椭圆扭曲（×1000）",
+  "desc": "由缓慢旋转的星体组成的星系。"
+}

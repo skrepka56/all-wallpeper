@@ -1,0 +1,18 @@
+{
+  "title": "वन",
+  "forest_bg_theme": "पृष्ठभूमि",
+  "forest_bg_theme_label_warm": "गर्म सूर्य",
+  "forest_bg_theme_label_night": "रात",
+  "forest_overlay_strength": "चमक की तीव्रता",
+  "forest_overlay_strength_label_0": "बंद",
+  "forest_overlay_strength_label_60": "कोमल",
+  "forest_overlay_strength_label_100": "मानक",
+  "forest_overlay_strength_label_140": "उज्ज्वल",
+  "forest_stem_count": "लताओं की संख्या",
+  "forest_touch_particles": "स्पर्श कण",
+  "forest_daynight": "दिन-रात चक्र",
+  "forest_battery_balls": "बैटरी चमकते गोले",
+  "forest_particle_style": "स्पर्श कण शैली",
+  "forest_particle_style_label_original": "मूल",
+  "forest_particle_style_label_classic": "क्लासिक"
+}

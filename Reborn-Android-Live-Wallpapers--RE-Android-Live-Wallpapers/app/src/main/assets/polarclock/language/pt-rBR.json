@@ -1,0 +1,20 @@
+{
+  "title": "Relógio Polar",
+  "pref_polarclock_group_dial": "Mostrador",
+  "show_seconds": "Mostrar segundos",
+  "variable_line_width": "Variar larguras dos anéis",
+  "palette": "Paleta de Cores",
+  "palette_label_palette_gray": "Ferro",
+  "palette_label_palette_white_c": "Urso polar (dinâmico)",
+  "palette_label_palette_black_c": "Buraco negro (dinâmico)",
+  "palette_label_palette_matrix": "Tela verde",
+  "palette_label_palette_halloween": "Torta de abóbora",
+  "palette_label_palette_violet": "Meia-noite",
+  "palette_label_palette_oceanic": "Laser azul",
+  "palette_label_palette_zenburn": "Salada de frutas alienígena",
+  "ring_thickness": "Espessura dos anéis",
+  "ring_thickness_label_screen": "Conforme a tela",
+  "ring_thickness_label_ref480": "Grosso",
+  "ring_thickness_label_ref640": "Clássico",
+  "ring_thickness_label_ref720": "Fino"
+}

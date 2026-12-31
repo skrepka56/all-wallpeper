@@ -1,0 +1,37 @@
+{
+  "hero": {
+    "headline": "Walls worth a second look",
+    "subline": "4K and AMOLED wallpapers, with a new pick every day"
+  },
+  "ai": {
+    "headline": "Make walls with AI",
+    "subline": "Type an idea, pick a style, get your wallpaper"
+  },
+  "feed": {
+    "headline": "A feed that gets you",
+    "subline": "Aesthetic, anime, minimal and more. It learns your taste"
+  },
+  "preview": {
+    "headline": "Preview before you save",
+    "subline": "Preview any wall on your Lock Screen and Home Screen"
+  },
+  "color": {
+    "headline": "Search by color",
+    "subline": "Match a photo's palette, or pick a color"
+  },
+  "collections": {
+    "headline": "Curated collections",
+    "subline": "AMOLED, space, landscapes and more, sorted by style"
+  },
+  "daily": {
+    "headline": "A new wall every morning",
+    "subline": "A fresh Wall of the Day, plus past picks to explore"
+  },
+  "creators": {
+    "headline": "Made by real creators",
+    "subline": "Follow artists you love and see their new walls first"
+  },
+  "feature": {
+    "headline": "Wallpapers worth a second look"
+  }
+}

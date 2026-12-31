@@ -1,0 +1,422 @@
+/*
+ * Copyright 2014 Google Inc.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package com.google.android.apps.muzei
+
+import android.app.Application
+import android.app.PendingIntent
+import android.content.Intent
+import android.os.Build
+import android.os.Bundle
+import android.util.SparseArray
+import android.util.TypedValue
+import android.view.Gravity
+import android.view.LayoutInflater
+import android.view.MenuItem
+import android.view.View
+import android.view.ViewGroup
+import android.view.ViewPropertyAnimator
+import android.widget.TextView
+import androidx.appcompat.widget.TooltipCompat
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.app.RemoteActionCompat
+import androidx.core.content.res.ResourcesCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import androidx.core.view.isGone
+import androidx.core.view.isVisible
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.viewModelScope
+import androidx.navigation.fragment.findNavController
+import com.google.android.apps.muzei.notifications.NewWallpaperNotificationReceiver
+import com.google.android.apps.muzei.render.ArtworkRenderer
+import com.google.android.apps.muzei.room.MuzeiDatabase
+import com.google.android.apps.muzei.room.getCommands
+import com.google.android.apps.muzei.room.openArtworkInfo
+import com.google.android.apps.muzei.settings.AboutActivity
+import com.google.android.apps.muzei.sync.ProviderManager
+import com.google.android.apps.muzei.theme.AppTheme
+import com.google.android.apps.muzei.util.autoCleared
+import com.google.android.apps.muzei.util.collectIn
+import com.google.android.apps.muzei.util.makeCubicGradientScrimDrawable
+import com.google.android.apps.muzei.util.sendFromBackground
+import com.google.android.apps.muzei.widget.showWidgetPreview
+import com.google.firebase.Firebase
+import com.google.firebase.analytics.FirebaseAnalytics
+import com.google.firebase.analytics.analytics
+import com.google.firebase.analytics.logEvent
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import net.nurik.roman.muzei.R
+import net.nurik.roman.muzei.databinding.ArtDetailFragmentBinding
+import kotlin.time.Duration.Companion.milliseconds
+
+val ArtDetailOpen = MutableStateFlow(false)
+
+private fun TextView.setTextOrGone(text: String?) {
+    if (text?.isNotEmpty() == true) {
+        this.text = text
+        isVisible = true
+    } else {
+        isGone = true
+    }
+}
+
+class ArtDetailViewModel(application: Application) : AndroidViewModel(application) {
+
+    private val database = MuzeiDatabase.getInstance(application)
+
+    val currentProvider = database.providerDao().getCurrentProviderFlow()
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000L), null)
+
+    val currentArtwork = database.artworkDao().getCurrentArtworkFlow()
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000L), null)
+}
+
+class ArtDetailFragment : Fragment(R.layout.art_detail_fragment) {
+
+    companion object {
+        private val SOURCE_ACTION_IDS = intArrayOf(
+                R.id.source_action_1,
+                R.id.source_action_2,
+                R.id.source_action_3,
+                R.id.source_action_4,
+                R.id.source_action_5,
+                R.id.source_action_6,
+                R.id.source_action_7,
+                R.id.source_action_8,
+                R.id.source_action_9,
+                R.id.source_action_10)
+    }
+
+    private val metadataSlideDistance by lazy {
+        TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 8f, resources.displayMetrics)
+    }
+
+    private var binding: ArtDetailFragmentBinding by autoCleared()
+    private val overflowSourceActionMap = SparseArray<RemoteActionCompat>()
+    private var loadingSpinnerShown = false
+    private var showFakeLoading = false
+    private var showChrome = true
+
+    private val viewModel: ArtDetailViewModel by viewModels()
+
+    private var unsetNextFakeLoading: Job? = null
+    private var showLoadingSpinner: Job? = null
+    private var loadCommandsJob: Job? = null
+
+    init {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                NewWallpaperNotificationReceiver.markNotificationRead(requireContext())
+            }
+        }
+    }
+
+    override fun onCreateView(
+            inflater: LayoutInflater,
+            container: ViewGroup?,
+            savedInstanceState: Bundle?
+    ): View? {
+        showHideChrome(true)
+        return super.onCreateView(inflater, container, savedInstanceState)
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        binding = ArtDetailFragmentBinding.bind(view)
+        binding.scrim.background = makeCubicGradientScrimDrawable(Gravity.TOP, 0x44)
+
+        val scrimColor = resources.getInteger(R.integer.scrim_channel_color)
+        binding.chromeContainer.background = makeCubicGradientScrimDrawable(Gravity.BOTTOM, 0xAA,
+                scrimColor, scrimColor, scrimColor)
+
+        ViewCompat.setOnApplyWindowInsetsListener(view) { _, insets ->
+            showChrome = insets.isVisible(WindowInsetsCompat.Type.statusBars())
+            animateChromeVisibility(showChrome)
+            insets
+        }
+
+        binding.title.typeface = ResourcesCompat.getFont(requireContext(), R.font.alegreya_sans_black)
+        binding.byline.typeface = ResourcesCompat.getFont(requireContext(), R.font.alegreya_sans_medium)
+
+        binding.overflowMenu.setOnMenuItemClickListener { menuItem ->
+            val context = context ?: return@setOnMenuItemClickListener false
+            val action = overflowSourceActionMap.get(menuItem.itemId)
+            if (action != null) {
+                viewModel.currentArtwork.value?.run {
+                    Firebase.analytics.logEvent(FirebaseAnalytics.Event.SELECT_ITEM) {
+                        param(FirebaseAnalytics.Param.ITEM_LIST_ID, providerAuthority)
+                        param(FirebaseAnalytics.Param.ITEM_NAME, menuItem.title.toString())
+                        param(FirebaseAnalytics.Param.ITEM_LIST_NAME, "actions")
+                        param(FirebaseAnalytics.Param.CONTENT_TYPE, "art_detail")
+                    }
+                    try {
+                        action.actionIntent.sendFromBackground()
+                    } catch (_: PendingIntent.CanceledException) {
+                        // Why do you give us a canceled PendingIntent?
+                        // We can't do anything with that.
+                    }
+                }
+                return@setOnMenuItemClickListener true
+            }
+
+            return@setOnMenuItemClickListener when (menuItem.itemId) {
+                R.id.action_gestures -> {
+                    val navController = findNavController()
+                    if (navController.currentDestination?.id == R.id.main_art_details) {
+                        Firebase.analytics.logEvent("gestures_open", null)
+                        navController.navigate(ArtDetailFragmentDirections.gestures())
+                    }
+                    true
+                }
+                R.id.action_always_dark -> {
+                    val alwaysDark = !menuItem.isChecked
+                    menuItem.isChecked = alwaysDark
+                    Firebase.analytics.logEvent("always_dark") {
+                        param(FirebaseAnalytics.Param.VALUE, alwaysDark.toString())
+                    }
+                    MuzeiApplication.setAlwaysDark(context, alwaysDark)
+                    true
+                }
+                R.id.action_about -> {
+                    Firebase.analytics.logEvent("about_open", null)
+                    startActivity(Intent(context, AboutActivity::class.java))
+                    true
+                }
+                else -> false
+            }
+        }
+
+        binding.nextArtwork.setOnClickListener {
+            Firebase.analytics.logEvent("next_artwork") {
+                param(FirebaseAnalytics.Param.CONTENT_TYPE, "art_detail")
+            }
+            ProviderManager.getInstance(requireContext()).nextArtwork()
+            showFakeLoading()
+        }
+        TooltipCompat.setTooltipText(binding.nextArtwork, binding.nextArtwork.contentDescription)
+
+        binding.backgroundImage.setContent {
+            AppTheme(
+                dynamicColor = false
+            ) {
+                val currentArtwork by viewModel.currentArtwork.collectAsState()
+                val scope = rememberCoroutineScope()
+                val context = LocalContext.current
+                ArtworkRenderer(
+                    currentArtwork = currentArtwork,
+                    modifier = Modifier.fillMaxSize(),
+                    onClick = {
+                        showChrome = !showChrome
+                        showHideChrome(showChrome)
+                        animateChromeVisibility(showChrome)
+                    },
+                    onLongClick = {
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                            scope.launch {
+                                showWidgetPreview(context.applicationContext)
+                            }
+                        }
+                    },
+                )
+            }
+        }
+
+        viewModel.currentProvider.collectIn(viewLifecycleOwner) { provider ->
+            val supportsNextArtwork = provider?.supportsNextArtwork == true
+            binding.nextArtwork.isVisible = supportsNextArtwork
+        }
+
+        viewModel.currentArtwork.collectIn(viewLifecycleOwner) { currentArtwork ->
+            binding.title.setTextOrGone(currentArtwork?.title)
+            binding.byline.setTextOrGone(currentArtwork?.byline)
+            binding.attribution.setTextOrGone(currentArtwork?.attribution)
+
+            binding.metadata.setOnClickListener {
+                val context = requireContext()
+                lifecycleScope.launch {
+                    Firebase.analytics.logEvent("artwork_info_open") {
+                        param(FirebaseAnalytics.Param.CONTENT_TYPE, "art_detail")
+                    }
+                    viewModel.currentArtwork.value?.openArtworkInfo(context)
+                }
+            }
+
+            loadCommandsJob?.cancelAndJoin()
+            loadCommandsJob = viewLifecycleOwner.lifecycleScope.launch {
+                val commands = context?.run {
+                    currentArtwork?.getCommands(this)
+                } ?: listOf()
+                ensureActive()
+                val activity = activity ?: return@launch
+                overflowSourceActionMap.clear()
+                binding.overflowMenu.menu.clear()
+                activity.menuInflater.inflate(R.menu.muzei_overflow,
+                        binding.overflowMenu.menu)
+                binding.overflowMenu.menu.findItem(R.id.action_always_dark)?.isChecked =
+                        MuzeiApplication.getAlwaysDark(activity)
+                commands.filterNot { action ->
+                    action.title.isBlank()
+                }.take(SOURCE_ACTION_IDS.size).forEachIndexed { i, action ->
+                    overflowSourceActionMap.put(SOURCE_ACTION_IDS[i], action)
+                    binding.overflowMenu.menu.add(0, SOURCE_ACTION_IDS[i],
+                            0, action.title).apply {
+                        isEnabled = action.isEnabled
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                            contentDescription = action.contentDescription
+                        }
+                        if (action.shouldShowIcon()) {
+                            icon = action.icon.loadDrawable(activity)
+                            setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM)
+                        }
+                    }
+                }
+            }
+            showFakeLoading = false
+            updateLoadingSpinnerVisibility()
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        ArtDetailOpen.value = true
+    }
+
+    private fun showHideChrome(show: Boolean) {
+        val window = activity?.window ?: return
+        WindowInsetsControllerCompat(window, window.decorView).apply {
+            if (show) {
+                show(WindowInsetsCompat.Type.systemBars())
+            } else {
+                hide(WindowInsetsCompat.Type.systemBars())
+            }
+        }
+    }
+
+    private fun animateChromeVisibility(visible: Boolean) {
+        with(binding.scrim) {
+            visibility = View.VISIBLE
+            animate()
+                .alpha(if (visible) 1f else 0f)
+                .setDuration(200)
+                .withEndAction {
+                    if (!visible) {
+                        visibility = View.GONE
+                    }
+                }
+        }
+
+        with(binding.chromeContainer) {
+            isVisible = true
+            animate()
+                .alpha(if (visible) 1f else 0f)
+                .translationY(if (visible) 0f else metadataSlideDistance)
+                .setDuration(200)
+                .withEndAction {
+                    if (!visible) {
+                        isGone = true
+                    }
+                }
+        }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        binding.overflowMenu.hideOverflowMenu()
+        ArtDetailOpen.value = false
+    }
+
+    private fun showFakeLoading() {
+        showFakeLoading = true
+        // Show a loading spinner for up to 10 seconds. When new artwork is loaded,
+        // the loading spinner will go away.
+        updateLoadingSpinnerVisibility()
+        unsetNextFakeLoading?.cancel()
+        unsetNextFakeLoading = viewLifecycleOwner.lifecycleScope.launch {
+            delay(10000.milliseconds)
+            showFakeLoading = false
+            updateLoadingSpinnerVisibility()
+        }
+        updateLoadingSpinnerVisibility()
+    }
+
+    private fun updateLoadingSpinnerVisibility() {
+        if (showFakeLoading != loadingSpinnerShown) {
+            loadingSpinnerShown = showFakeLoading
+            showLoadingSpinner?.cancel()?.also {
+                showLoadingSpinner = null
+            }
+            if (showFakeLoading) {
+                showLoadingSpinner = viewLifecycleOwner.lifecycleScope.launch {
+                    delay(700.milliseconds)
+                    binding.imageLoadingIndicator.start()
+                    binding.imageLoadingContainer.isVisible = true
+                    var animator: ViewPropertyAnimator? = null
+                    try {
+                        animator = binding.imageLoadingContainer.animate()
+                            .alpha(1f)
+                            .setDuration(300)
+                            .withEndAction {
+                                showLoadingSpinner = null
+                                animator = null
+                                cancel()
+                            }
+                        awaitCancellation()
+                    } finally {
+                        animator?.cancel()
+                    }
+                }
+            } else {
+                viewLifecycleOwner.lifecycleScope.launch {
+                    var animator: ViewPropertyAnimator? = null
+                    try {
+                        animator = binding.imageLoadingContainer.animate()
+                            .alpha(0f)
+                            .setDuration(10000)
+                            .withEndAction {
+                                binding.imageLoadingContainer.isGone = true
+                                binding.imageLoadingIndicator.stop()
+                                animator = null
+                                cancel()
+                            }
+                        awaitCancellation()
+                    } finally {
+                        animator?.cancel()
+                    }
+                }
+            }
+        }
+    }
+}

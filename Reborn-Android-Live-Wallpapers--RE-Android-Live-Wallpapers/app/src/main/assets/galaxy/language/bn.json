@@ -1,0 +1,20 @@
+{
+  "title": "গ্যালাক্সি",
+  "pref_galaxy_group_core": "গ্যালাক্সি",
+  "pref_galaxy_group_precise": "নির্ভুল সর্পিল",
+  "galaxy_radius": "গ্যালাক্সির আকার",
+  "galaxy_parallax": "প্যারালাক্স শক্তি",
+  "galaxy_particle_count": "কণার সংখ্যা",
+  "galaxy_particle_alpha": "কণার অস্বচ্ছতা",
+  "galaxy_precise_calc": "সুনির্দিষ্ট সর্পিল গণনা",
+  "pref_galaxy_use_light2": "লাইট২ টেক্সচার ব্যবহার করুন",
+  "galaxy_arm_count": "বাহুর সংখ্যা",
+  "galaxy_arm_offset": "বাহু অফসেট (রেড ×১০০০)",
+  "galaxy_pitch_angle_deg": "পিচ কোণ (ডিগ্রি ×১০)",
+  "galaxy_inner_scatter": "অভ্যন্তরীণ বিক্ষেপণ (×১০০)",
+  "galaxy_outer_scatter": "বাহ্যিক বিক্ষেপণ (×১০০)",
+  "galaxy_turbulence": "অশান্তি (×১০০)",
+  "galaxy_forbidden_radius": "কোর নিষিদ্ধ ব্যাসার্ধ (কেপিসি ×১০০)",
+  "galaxy_ellipse_ratio": "উপবৃত্ত অনুপাত (×১০০০)",
+  "galaxy_ellipse_twist": "উপবৃত্ত মোচড় (×১০০০)"
+}

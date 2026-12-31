@@ -1,0 +1,16 @@
+{
+  "title": "सबको हिलाओ",
+  "pref_droid_group_robot": "रोबोट",
+  "pref_droid_group_interaction": "इंटरैक्शन",
+  "pref_droid_group_background": "पृष्ठभूमि",
+  "droid_count": "ड्रॉइड की संख्या",
+  "droid_size": "ड्रॉइड का आकार",
+  "droid_gravity": "गुरुत्वाकर्षण प्रतिक्रिया",
+  "droid_shake": "त्वरण प्रतिक्रिया",
+  "droid_touch": "स्पर्श प्रतिक्रिया",
+  "droid_light": "प्रकाश प्रतिक्रिया",
+  "color_hue": "वर्ण",
+  "color_saturation": "संतृप्ति",
+  "color_brightness": "चमक",
+  "droid_bg_color": "पृष्ठभूमि का रंग"
+}

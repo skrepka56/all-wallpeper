@@ -1,0 +1,808 @@
+name = "prismwalls-links"
+main = "src/index.ts"
+compatibility_date = "2026-02-18"
+
+[[routes]]
+pattern = "prismwalls.com/api/*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/mcp*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/ask*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/openapi.json*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/agent/*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/l*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/og/*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/.well-known/*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/apple-app-site-association*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/share*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/user*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/fprofile*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/follower-profile*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/profile*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/setup*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/share-setup*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/refer*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/referral*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/collection*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/category*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/wallpaper*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/onboarding/v2*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/dashboard*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/dashboard/home*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/dashboard/search*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/dashboard/search/users*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/dashboard/rewards*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/dashboard/streak*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/dashboard/collection*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/ai*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/wallpaper-detail*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/wotd-archive*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/download-wallpaper*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/wallpaper-filter*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/choose-wallpaper*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/premium*"
+zone_name = "prismwalls.com"
+[[routes]]
+pattern = "prismwalls.com/paywall*"
+zone_name = "prismwalls.com"
+
+
+[[routes]]
+pattern = "prismwalls.com/edit-profile*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/share-prism*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/settings*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/blocked-accounts*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/about*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/fav-walls*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/downloads*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/library*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/upload-wall*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/edit-wall*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/review*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/coin-transactions*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/theme*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/notifications*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/collection-view*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/gallery*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/requests*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/creators*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/folders*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/editors-choice*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/wrapped*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/place*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/followers*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/following*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/admin-review*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/admin-review/swipe*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/admin-firestore-telemetry*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/admin-promo-codes*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/redeem*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/debug-panel*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/quick-tile-settings*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/auto-rotate*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/ios-shortcuts*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/wallpaper-history*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/wallpaper-position*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/live-wallpaper*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/rewards*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/coin-history*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/shop*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/drops*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/folder/*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/mood/*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/challenges/*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/leaderboard*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/draw*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/daily-moment*"
+zone_name = "prismwalls.com"
+[[routes]]
+pattern = "prismwalls.com/daily-chest*"
+zone_name = "prismwalls.com"
+[[routes]]
+pattern = "prismwalls.com/spin-wheel*"
+zone_name = "prismwalls.com"
+[[routes]]
+pattern = "prismwalls.com/photo-preview*"
+zone_name = "prismwalls.com"
+[[routes]]
+pattern = "prismwalls.com/clock-preview*"
+zone_name = "prismwalls.com"
+[[routes]]
+pattern = "prismwalls.com/admin-review/image*"
+zone_name = "prismwalls.com"
+
+
+[[routes]]
+pattern = "prismwalls.com/streak*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/creator-stats*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/not-found*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/creator/*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/sitemap.xml"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/sitemaps/*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/desktop-wallpapers*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "prismwalls.com/matching-sets*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/api/*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/mcp*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/ask*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/openapi.json*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/agent/*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/l*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/og/*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/.well-known/*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/apple-app-site-association*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/share*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/user*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/fprofile*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/follower-profile*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/profile*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/setup*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/share-setup*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/refer*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/referral*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/collection*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/category*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/wallpaper*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/onboarding/v2*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/dashboard*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/dashboard/home*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/dashboard/search*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/dashboard/search/users*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/dashboard/rewards*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/dashboard/streak*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/dashboard/collection*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/ai*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/wallpaper-detail*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/wotd-archive*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/download-wallpaper*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/wallpaper-filter*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/choose-wallpaper*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/premium*"
+zone_name = "prismwalls.com"
+[[routes]]
+pattern = "www.prismwalls.com/paywall*"
+zone_name = "prismwalls.com"
+
+
+[[routes]]
+pattern = "www.prismwalls.com/edit-profile*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/share-prism*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/settings*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/blocked-accounts*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/about*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/fav-walls*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/downloads*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/library*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/upload-wall*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/edit-wall*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/review*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/coin-transactions*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/theme*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/notifications*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/collection-view*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/gallery*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/requests*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/creators*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/folders*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/editors-choice*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/wrapped*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/place*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/followers*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/following*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/admin-review*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/admin-review/swipe*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/admin-firestore-telemetry*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/admin-promo-codes*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/redeem*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/debug-panel*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/quick-tile-settings*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/auto-rotate*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/ios-shortcuts*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/wallpaper-history*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/wallpaper-position*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/live-wallpaper*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/rewards*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/coin-history*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/shop*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/drops*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/folder/*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/mood/*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/challenges/*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/leaderboard*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/draw*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/daily-moment*"
+zone_name = "prismwalls.com"
+[[routes]]
+pattern = "www.prismwalls.com/daily-chest*"
+zone_name = "prismwalls.com"
+[[routes]]
+pattern = "www.prismwalls.com/spin-wheel*"
+zone_name = "prismwalls.com"
+[[routes]]
+pattern = "www.prismwalls.com/photo-preview*"
+zone_name = "prismwalls.com"
+[[routes]]
+pattern = "www.prismwalls.com/clock-preview*"
+zone_name = "prismwalls.com"
+[[routes]]
+pattern = "www.prismwalls.com/admin-review/image*"
+zone_name = "prismwalls.com"
+
+
+[[routes]]
+pattern = "www.prismwalls.com/streak*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/creator-stats*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/not-found*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/creator/*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/sitemap.xml"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/sitemaps/*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/desktop-wallpapers*"
+zone_name = "prismwalls.com"
+
+[[routes]]
+pattern = "www.prismwalls.com/matching-sets*"
+zone_name = "prismwalls.com"
+
+[vars]
+R2_PREVIEW_BASE_URL = "https://img.prismwalls.com"
+GH_USERNAME = "codenameakshay2"
+GH_REPO_WALLS = "prism-walls"
+PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.hash.prism"
+APP_STORE_URL = "https://apps.apple.com/app/id6670200846"
+OG_FALLBACK_IMAGE = "https://raw.githubusercontent.com/Hash-Studios/Prism/master/web/public/assets/og/home.jpg"
+BROWSER_RENDERING_ACCOUNT_ID = "bc455bbb5c1264123e8565e360dd6da9"
+FIREBASE_PROJECT_ID = "prism-wallpapers"
+FIREBASE_AUTH_DEBUG = "false"
+AI_REQUIRE_CHARGE = "true"
+STUDIO_DAILY_BUDGET_USD = "2"
+STUDIO_MONTHLY_BUDGET_USD = "60"
+
+[[kv_namespaces]]
+binding = "LINKS_KV"
+id = "c05f625aeba84fa7a6299894c3004775"
+preview_id = "7937369ebc9d450f863783300c08a0ab"
+
+[[kv_namespaces]]
+binding = "AI_STATE_KV"
+id = "8157a18000dc4db28e629f9bcdd9f560"
+preview_id = "c551131a369e4c6a8210161bf6ad01ae"
+
+[[durable_objects.bindings]]
+name = "AI_QUOTA_DO"
+class_name = "AiQuotaCoordinator"
+
+[[migrations]]
+tag = "v1_ai_quota_coordinator"
+new_sqlite_classes = ["AiQuotaCoordinator"]
+
+[[r2_buckets]]
+binding = "OG_IMAGES"
+bucket_name = "prismwalls-og-images"
+
+[[r2_buckets]]
+binding = "AI_IMAGES"
+bucket_name = "prismwalls-ai-images"
+
+[observability]
+[observability.logs]
+enabled = true
+invocation_logs = true

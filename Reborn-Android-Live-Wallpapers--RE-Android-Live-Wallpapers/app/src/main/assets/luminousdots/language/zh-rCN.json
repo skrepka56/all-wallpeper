@@ -1,0 +1,21 @@
+{
+  "title": "发光点",
+  "pref_luminousdots_group_appearance": "外观",
+  "pref_luminousdots_group_animation": "动画",
+  "pref_shape": "形状",
+  "shape_label_0": "方框",
+  "shape_label_1": "圆形",
+  "shape_label_2": "圆点",
+  "pref_color": "色彩主题",
+  "color_label_0": "都市",
+  "color_label_1": "自然",
+  "color_label_2": "奢华",
+  "pref_scale": "缩放",
+  "pref_amount": "点阵密度",
+  "pref_pattern": "随机图案",
+  "pattern_label_0": "无",
+  "pattern_label_1": "条纹",
+  "pattern_label_2": "方块",
+  "pref_speed": "速度",
+  "desc": "发光点在暗色背景上漂浮、明灭。"
+}

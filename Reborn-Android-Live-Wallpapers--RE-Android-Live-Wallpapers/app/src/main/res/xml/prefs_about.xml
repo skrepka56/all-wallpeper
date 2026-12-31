@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- 应用信息卡片 -->
+    <PreferenceCategory android:title="@string/about_app_info" />
+    <Preference
+        android:icon="@drawable/ic_launcher_wallpaper"
+        android:title="@string/app_name"
+        android:summary="@string/app_version_summary"
+        android:selectable="false"
+        android:key="about_version" />
+
+    <Preference
+        android:icon="@drawable/ic_update"
+        android:title="@string/check_for_updates"
+        android:summary="@string/app_version_summary"
+        android:key="about_check_update" />
+
+    <!--
+        夜间通道（自动构建）的入口。只在 nightly 变体里留着 —— 正式版里由
+        AboutFragment 把这一行移除：那是另一个包，正式版既更新不成它、也不该把人引过去。
+    -->
+    <Preference
+        android:icon="@drawable/ic_update"
+        android:title="@string/about_check_nightly"
+        android:key="about_check_nightly" />
+
+    <!--
+        跳转链接与联系方式：**不显示地址明文**（页面更整洁）。地址本身仍留在语言包里 ——
+        点按动作要读它们（见 AboutFragment），只是不再铺在页面上。
+    -->
+    <PreferenceCategory android:title="@string/about_links" />
+    <Preference
+        android:icon="@drawable/ic_github"
+        android:title="@string/about_official_website"
+        android:key="about_official_website" />
+    <!-- 两行邮箱靠服务商分：页面不显示地址明文了，两个都叫「邮箱」会像写了两遍 -->
+    <Preference
+        android:icon="@drawable/ic_email"
+        android:title="@string/about_email_qq"
+        android:key="about_email" />
+    <Preference
+        android:icon="@drawable/ic_email"
+        android:title="@string/about_email_gmail"
+        android:key="about_email2" />
+    <Preference
+        android:icon="@drawable/ic_bilibili"
+        android:title="@string/about_bilibili"
+        android:key="about_bilibili" />
+    <Preference
+        android:icon="@drawable/ic_qq"
+        android:title="@string/about_qq"
+        android:key="about_qq" />
+    <Preference
+        android:icon="@drawable/ic_feedback"
+        android:title="@string/about_feedback"
+        android:summary="@string/about_feedback_contact"
+        android:key="about_feedback" />
+
+    <!-- 鸣谢与开源说明 -->
+    <PreferenceCategory android:title="@string/about_thanks" />
+    <Preference
+        android:title="@string/about_thanks_original"
+        android:summary="@string/about_thanks_original_detail"
+        android:selectable="false" />
+
+
+    <!--
+        开发者：名单**全部**在运行时从 GitHub 追加进来（见 AboutFragment），这里只有标题。
+        拉不到名单时整个分类会被移除 —— 不留一个空的「开发者」标题。
+    -->
+    <PreferenceCategory
+        android:key="about_developer_category"
+        android:title="@string/about_developer" />
+
+    <!-- 免责声明 -->
+    <PreferenceCategory android:title="@string/about_disclaimer" />
+    <Preference
+        android:title="@string/about_disclaimer_title"
+        android:summary="@string/about_disclaimer_detail"
+        android:selectable="false" />
+
+</PreferenceScreen>

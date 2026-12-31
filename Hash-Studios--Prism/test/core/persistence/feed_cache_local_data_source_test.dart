@@ -1,0 +1,259 @@
+// ignore_for_file: depend_on_referenced_packages
+
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:Prism/core/offline/durable_json_store.dart';
+import 'package:Prism/core/persistence/data_sources/feed_cache_local_data_source.dart';
+import 'package:Prism/core/persistence/persistence_keys.dart';
+import 'package:Prism/data/feed_cache/paged_feed_cache.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
+import 'package:plugin_platform_interface/plugin_platform_interface.dart';
+
+class _FakePathProvider extends Fake with MockPlatformInterfaceMixin implements PathProviderPlatform {
+  _FakePathProvider(this.path);
+
+  final String path;
+
+  @override
+  Future<String?> getApplicationSupportPath() async => path;
+}
+
+Map<String, Object?> _entry(DateTime cachedAt, {int ttlHours = 6}) => <String, Object?>{
+  'cachedAtUtc': cachedAt.toUtc().toIso8601String(),
+  'ttlHours': ttlHours,
+  'payload': <String, Object?>{'walls': <Object?>[]},
+};
+
+void main() {
+  late Directory dir;
+
+  setUp(() {
+    dir = Directory.systemTemp.createTempSync('feed_cache_local_test');
+    PathProviderPlatform.instance = _FakePathProvider(dir.path);
+  });
+
+  tearDown(() => dir.deleteSync(recursive: true));
+
+  test('a fresh snapshot is not stale', () async {
+    final source = FeedCacheLocalDataSource();
+    await source.write(source: 'prism', scope: 'all', payload: <String, Object?>{}, ttlHours: 6);
+
+    final FeedSnapshot? snapshot = await source.read(source: 'prism', scope: 'all');
+
+    expect(snapshot, isNotNull);
+    expect(snapshot!.isStale, isFalse);
+  });
+
+  test('a snapshot past its TTL is still returned and is marked stale', () async {
+    final String key = PersistenceKeys.cacheFeed('prism', 'all');
+    File(
+      '${dir.path}/feed_cache.json',
+    ).writeAsStringSync(jsonEncode(<String, Object?>{key: _entry(DateTime.now().subtract(const Duration(hours: 7)))}));
+
+    final FeedSnapshot? snapshot = await FeedCacheLocalDataSource().read(source: 'prism', scope: 'all');
+
+    expect(snapshot, isNotNull);
+    expect(snapshot!.isStale, isTrue);
+    expect(snapshot.payload, isNotNull);
+  });
+
+  test('useful scopes older than 30 days are retained as stale fallback', () async {
+    final String oldKey = PersistenceKeys.cacheFeed('prism', 'old');
+    final String newKey = PersistenceKeys.cacheFeed('prism', 'recent');
+    File('${dir.path}/feed_cache.json').writeAsStringSync(
+      jsonEncode(<String, Object?>{
+        oldKey: _entry(DateTime.now().subtract(const Duration(days: 31))),
+        newKey: _entry(DateTime.now().subtract(const Duration(days: 29))),
+      }),
+    );
+    final source = FeedCacheLocalDataSource();
+
+    final FeedSnapshot? stale = await source.read(source: 'prism', scope: 'old');
+    expect(stale, isNotNull);
+    expect(stale!.isStale, isTrue);
+    expect(await source.read(source: 'prism', scope: 'recent'), isNotNull);
+  });
+
+  test('oversized legacy snapshots are ignored and are not migrated', () async {
+    final String key = PersistenceKeys.cacheFeed('prism', 'large-legacy');
+    final Map<String, Object?> oversized = <String, Object?>{
+      ..._entry(DateTime.now().subtract(const Duration(hours: 7))),
+      'payload': <String, Object?>{
+        'content': List<String>.filled(FeedCacheLocalDataSource.maxSnapshotBytes + 1, 'x').join(),
+      },
+    };
+    File('${dir.path}/feed_cache.json').writeAsStringSync(jsonEncode(<String, Object?>{key: oversized}));
+    final DurableJsonStore store = DurableJsonStore('feed_cache', directory: Directory('${dir.path}/durable'));
+
+    final FeedSnapshot? snapshot = await FeedCacheLocalDataSource(
+      store: store,
+    ).read(source: 'prism', scope: 'large-legacy');
+
+    expect(snapshot, isNull);
+    expect(await store.read(key), isNull);
+  });
+
+  test('oversized durable snapshots are ignored without deleting the record', () async {
+    final String key = PersistenceKeys.cacheFeed('prism', 'large-durable');
+    final Map<String, Object?> oversized = <String, Object?>{
+      ..._entry(DateTime.now()),
+      'payload': <String, Object?>{
+        'content': List<String>.filled(FeedCacheLocalDataSource.maxSnapshotBytes + 1, 'x').join(),
+      },
+    };
+    final DurableJsonStore store = DurableJsonStore('feed_cache', directory: Directory('${dir.path}/durable'));
+    await store.write(key, oversized);
+
+    final FeedSnapshot? snapshot = await FeedCacheLocalDataSource(
+      store: store,
+    ).read(source: 'prism', scope: 'large-durable');
+
+    expect(snapshot, isNull);
+    expect(await store.read(key), oversized);
+  });
+
+  test('valid stale legacy snapshots are still returned and migrated', () async {
+    final String key = PersistenceKeys.cacheFeed('prism', 'stale-legacy');
+    final Map<String, Object?> stale = _entry(DateTime.now().subtract(const Duration(hours: 7)));
+    File('${dir.path}/feed_cache.json').writeAsStringSync(jsonEncode(<String, Object?>{key: stale}));
+    final DurableJsonStore store = DurableJsonStore('feed_cache', directory: Directory('${dir.path}/durable'));
+
+    final FeedSnapshot? snapshot = await FeedCacheLocalDataSource(
+      store: store,
+    ).read(source: 'prism', scope: 'stale-legacy');
+
+    expect(snapshot, isNotNull);
+    expect(snapshot!.isStale, isTrue);
+    expect(await store.read(key), stale);
+  });
+
+  test('paged cache JSON restores pages and cursor after datasource restart', () async {
+    final PagedFeedCache first = PagedFeedCache(FeedCacheLocalDataSource(), source: 'test');
+    await first.write(
+      'nature',
+      scope: 'nature',
+      payload: <String, dynamic>{
+        'items': <String>['first'],
+      },
+      nextPage: 2,
+      hasMore: true,
+    );
+    await first.write(
+      'nature',
+      scope: 'nature',
+      payload: <String, dynamic>{
+        'items': <String>['second'],
+      },
+      nextPage: 3,
+      hasMore: false,
+      append: true,
+    );
+
+    final PagedFeedCache restarted = PagedFeedCache(FeedCacheLocalDataSource(), source: 'test');
+    final List<String>? items = await restarted.read<String>(
+      'nature',
+      scope: 'nature',
+      decode: (payload) => ((payload['items'] as List?) ?? const <Object?>[]).cast<String>(),
+    );
+
+    expect(items, <String>['first', 'second']);
+    expect((restarted.pageFor('nature'), restarted.hasMore('nature')), (3, false));
+  });
+
+  test('cold-start read opens only the single target file and subsequent reads hit the LRU cache', () async {
+    final Directory durableDir = Directory('${dir.path}/single_read_test');
+    final DurableJsonStore seedStore = DurableJsonStore('feed_cache', directory: durableDir);
+    final FeedCacheLocalDataSource seeder = FeedCacheLocalDataSource(store: seedStore);
+    for (var i = 0; i < 30; i++) {
+      await seeder.write(
+        source: 'prism',
+        scope: 'scope_$i',
+        payload: <String, Object?>{
+          'scope': i,
+          'items': <String>['w_$i'],
+        },
+        ttlHours: 6,
+      );
+    }
+
+    var diskReads = 0;
+    final DurableJsonStore readerStore = DurableJsonStore(
+      'feed_cache',
+      directory: durableDir,
+      beforeReadContents: (_) async {
+        diskReads++;
+      },
+    );
+    final FeedCacheLocalDataSource coldReader = FeedCacheLocalDataSource(store: readerStore);
+
+    final FeedSnapshot? first = await coldReader.read(source: 'prism', scope: 'scope_15');
+    expect(first, isNotNull);
+    expect((first!.payload! as Map<String, Object?>)['scope'], 15);
+    expect(diskReads, 1);
+
+    // Mutating returned payload must not corrupt the in-memory LRU cache.
+    (first.payload! as Map<String, Object?>)['scope'] = -1;
+
+    final FeedSnapshot? second = await coldReader.read(source: 'prism', scope: 'scope_15');
+    expect(second, isNotNull);
+    expect((second!.payload! as Map<String, Object?>)['scope'], 15);
+    expect(diskReads, 1);
+  });
+
+  test('LRU cache evicts least-recently-used entry past capacity and invalidates on write and clear', () async {
+    final Directory durableDir = Directory('${dir.path}/lru_test');
+    var diskReads = 0;
+    final DurableJsonStore store = DurableJsonStore(
+      'feed_cache',
+      directory: durableDir,
+      beforeReadContents: (_) async {
+        diskReads++;
+      },
+    );
+    final FeedCacheLocalDataSource cache = FeedCacheLocalDataSource(store: store);
+    for (var i = 0; i < 9; i++) {
+      await cache.write(source: 'prism', scope: 's$i', payload: <String, Object?>{'i': i}, ttlHours: 6);
+    }
+    expect(diskReads, 0);
+
+    // s1..s8 are in the 8-entry LRU cache -> 0 disk reads.
+    expect(((await cache.read(source: 'prism', scope: 's8'))!.payload! as Map<String, Object?>)['i'], 8);
+    expect(diskReads, 0);
+
+    // s0 was evicted from the 8-entry LRU cache -> triggers 1 disk read.
+    expect(((await cache.read(source: 'prism', scope: 's0'))!.payload! as Map<String, Object?>)['i'], 0);
+    expect(diskReads, 1);
+
+    // Overwriting s0 updates the LRU entry immediately.
+    await cache.write(source: 'prism', scope: 's0', payload: <String, Object?>{'i': 999}, ttlHours: 6);
+    expect(((await cache.read(source: 'prism', scope: 's0'))!.payload! as Map<String, Object?>)['i'], 999);
+    expect(diskReads, 1);
+
+    // clearAllFeedCaches invalidates both memory cache and disk.
+    await cache.clearAllFeedCaches();
+    expect(await cache.read(source: 'prism', scope: 's0'), isNull);
+  });
+
+  test('eviction removes oldest snapshots from both disk and memory cache when total bytes exceed budget', () async {
+    final Directory durableDir = Directory('${dir.path}/budget_test');
+    final DurableJsonStore store = DurableJsonStore('feed_cache', directory: durableDir);
+    final FeedCacheLocalDataSource cache = FeedCacheLocalDataSource(store: store);
+
+    // 10 snapshots of ~450 KB each -> ~4.5 MB > maxTotalBytes (4 MB).
+    final String bigChunk = 'a' * (450 * 1024);
+    for (var i = 0; i < 10; i++) {
+      await cache.write(
+        source: 'prism',
+        scope: 'big_$i',
+        payload: <String, Object?>{'i': i, 'data': bigChunk},
+        ttlHours: 6,
+      );
+    }
+
+    // Oldest snapshot(s) must be evicted from memory cache and disk.
+    expect(await cache.read(source: 'prism', scope: 'big_0'), isNull);
+    expect(await cache.read(source: 'prism', scope: 'big_9'), isNotNull);
+  });
+}

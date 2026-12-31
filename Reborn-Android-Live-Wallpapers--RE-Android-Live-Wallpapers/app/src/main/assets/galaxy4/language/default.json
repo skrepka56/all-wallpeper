@@ -1,0 +1,13 @@
+{
+  "title": "Black Hole",
+  "pref_galaxy4_group_galaxy": "Galaxy",
+  "pref_galaxy4_group_background": "Background",
+  "galaxy4_radius": "Galaxy Size",
+  "galaxy4_rotation_speed": "Rotation Speed",
+  "galaxy4_thickness": "Z Thickness",
+  "galaxy4_bg_star_count": "Background star count",
+  "galaxy4_space_cloud_count": "Space cloud count",
+  "galaxy4_particle_size": "Particle size",
+  "galaxy4_particle_opacity": "Particle opacity",
+  "desc": "A glowing accretion disk orbits a dark black hole."
+}

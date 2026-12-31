@@ -1,0 +1,37 @@
+{
+  "prefs": [
+    {
+      "type": "list",
+      "key": "cube_shape",
+      "title": "cube_shape",
+      "default": "cube",
+      "values": [
+        "cube",
+        "dodecahedron",
+        "tetrahedron",
+        "octahedron",
+        "icosahedron",
+        "stardodecahedron",
+        "cuboctahedron",
+        "truncatedcube"
+      ],
+      "labels": [
+        "Cube",
+        "Dodecahedron",
+        "Tetrahedron",
+        "Octahedron",
+        "Icosahedron",
+        "Star Dodecahedron",
+        "Cuboctahedron",
+        "Truncated Cube"
+      ]
+    },
+    {
+      "type": "switch",
+      "key": "cube_touch_rotate",
+      "title": "cube_touch_rotate",
+      "summary": "cube_touch_rotate_summary",
+      "default": false
+    }
+  ]
+}

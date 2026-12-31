@@ -1,0 +1,5 @@
+{
+  "plugin": "com.reandroid.wallpaper.polarclock.PolarClockPlugin",
+  "pluginVk": "com.reandroid.wallpaper.polarclock.PolarClockVKPlugin",
+  "previewClass": "com.reandroid.wallpaper.polarclock.PolarClockGL"
+}

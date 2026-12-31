@@ -1,0 +1,16 @@
+{
+  "title": "Sacuda todos",
+  "pref_droid_group_robot": "Robôs",
+  "pref_droid_group_interaction": "Interação",
+  "pref_droid_group_background": "Plano de fundo",
+  "droid_count": "Número de droids",
+  "droid_size": "Tamanho dos droids",
+  "droid_gravity": "Reação à gravidade",
+  "droid_shake": "Reação à aceleração",
+  "droid_touch": "Reação ao toque",
+  "droid_light": "Reação à luz",
+  "color_hue": "Matiz",
+  "color_saturation": "Saturação",
+  "color_brightness": "Brilho",
+  "droid_bg_color": "Cor de fundo"
+}
