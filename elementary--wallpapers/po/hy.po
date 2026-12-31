@@ -1,0 +1,91 @@
+# Armenian translations for extra package.
+# Copyright (C) 2019 THE extra'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the extra package.
+# Automatically generated, 2019.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: extra\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-07-13 13:43+0900\n"
+"PO-Revision-Date: 2026-11-17 22:04+0000\n"
+"Last-Translator: Davit Yedigaryan <davit.yedigaryan.1993@gmail.com>\n"
+"Language-Team: Armenian <https://l10n.elementaryos.org/projects/desktop/"
+"wallpapers-extra/hy/>\n"
+"Language: hy\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 2026.5\n"
+
+#: data/wallpapers.metainfo.xml.in:10
+msgid "elementary Wallpapers"
+msgstr "elementary-ի ետնանկարներ"
+
+#: data/wallpapers.metainfo.xml.in:11
+msgid "Curated wallpapers for elementary OS"
+msgstr "Ընտրված ետնանկարներ elementary OS-ի համար"
+
+#: data/wallpapers.metainfo.xml.in:21
+msgid "elementary, Inc."
+msgstr "elementary, Inc."
+
+#: data/wallpapers.metainfo.xml.in:30
+msgid ""
+"Add “A Large Body of Water Surrounded By Mountains” by Peter Thomas and make "
+"it the new default"
+msgstr ""
+"Ավելացվել է Peter Thomas-ի «Լեռներով շրջապատված մեծ ջրային տարածք»-ը և "
+"դարձվել նոր լռելյայն"
+
+#: data/wallpapers.metainfo.xml.in:31
+msgid "Add “A Trail of Footprints In The Sand” by David Emrich"
+msgstr "Ավելացվել է David Emrich-ի «Հետքերի շարան ավազի վրա»-ն"
+
+#: data/wallpapers.metainfo.xml.in:32
+msgid "Remove “Orange Tulip” by Leigh Kendell"
+msgstr "Հեռացվել է Leigh Kendell-ի «Նարնջագույն կակաչ»-ը"
+
+#: data/wallpapers.metainfo.xml.in:33
+msgid "Remove “Bird Flying by The Mountain” by Julia Craice"
+msgstr "Հեռացվել է Julia Craice-ի «Լեռան մոտ թռչող թռչուն»-ը"
+
+#: data/wallpapers.metainfo.xml.in:34
+msgid "Build a special wallpaper for Early Access"
+msgstr "Ստեղծվել է հատուկ ետնանկար Early Access-ի համար"
+
+#: data/wallpapers.metainfo.xml.in:42
+msgid "Add \"Photo of Valley\" by Aniket Deole"
+msgstr "Ավելացվել է Aniket Deole-ի «Հովտի լուսանկար»-ը"
+
+#: data/wallpapers.metainfo.xml.in:43
+msgid "Remove Jonas Nilsson Lee"
+msgstr "Հեռացվել է Jonas Nilsson Lee-ն"
+
+#: data/wallpapers.metainfo.xml.in:51
+msgid "Make Odin Dark the default"
+msgstr "Odin Dark-ը դարձվել է լռելյայն"
+
+#: data/wallpapers.metainfo.xml.in:59
+msgid "Add day and night custom Odin wallpapers by Freehive"
+msgstr "Ավելացվել են Freehive-ի օրվա և գիշերվա հատուկ Odin ետնանկարները"
+
+#: data/wallpapers.metainfo.xml.in:60
+msgid ""
+"Add Snow-capped Mountain, Martin Adams, Tj Holowaychuk, and Vikor Forgacs"
+msgstr ""
+"Ավելացվել են Snow-capped Mountain, Martin Adams, Tj Holowaychuk և Vikor "
+"Forgacs"
+
+#: data/wallpapers.metainfo.xml.in:61
+msgid ""
+"Remove Carmine de Fazio, Luca Bravo, Pablo Garcia Saldana, Rob Bye, and Ryan "
+"Schroeder"
+msgstr ""
+"Հեռացվել են Carmine de Fazio, Luca Bravo, Pablo Garcia Saldana, Rob Bye և "
+"Ryan Schroeder"
+
+#: data/wallpapers.metainfo.xml.in:69
+msgid "Change default to Sunset by the Pier"
+msgstr "Լռելյայն դարձվել է «Մայրամուտ նավահանգստի մոտ»-ը"

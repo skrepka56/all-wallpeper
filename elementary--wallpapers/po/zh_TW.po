@@ -1,0 +1,89 @@
+# Chinese translations for extra package.
+# Copyright (C) 2019 THE extra'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the extra package.
+# Automatically generated, 2019.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: extra\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-07-13 13:43+0900\n"
+"PO-Revision-Date: 2024-09-20 09:43+0000\n"
+"Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
+"Language-Team: Chinese (Traditional) <https://l10n.elementary.io/projects/"
+"desktop/wallpapers-extra/zh_Hant/>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 5.6.2\n"
+
+#: data/wallpapers.metainfo.xml.in:10
+msgid "elementary Wallpapers"
+msgstr "elementary 桌布"
+
+#: data/wallpapers.metainfo.xml.in:11
+msgid "Curated wallpapers for elementary OS"
+msgstr "為 elementary OS 精選的桌布"
+
+#: data/wallpapers.metainfo.xml.in:21
+msgid "elementary, Inc."
+msgstr "elementary, Inc."
+
+#: data/wallpapers.metainfo.xml.in:30
+msgid ""
+"Add “A Large Body of Water Surrounded By Mountains” by Peter Thomas and make "
+"it the new default"
+msgstr ""
+"新增由 Peter Thomas 所作的 A Large Body of Water Surrounded By Mountains "
+"並將其設為預設"
+
+#: data/wallpapers.metainfo.xml.in:31
+msgid "Add “A Trail of Footprints In The Sand” by David Emrich"
+msgstr "新增由 David Emrich 所作的 A Trail of Footprints In The Sand"
+
+#: data/wallpapers.metainfo.xml.in:32
+msgid "Remove “Orange Tulip” by Leigh Kendell"
+msgstr "移除由 Leigh Kendell 所作的 Orange Tulip"
+
+#: data/wallpapers.metainfo.xml.in:33
+msgid "Remove “Bird Flying by The Mountain” by Julia Craice"
+msgstr "移除由 Julia Craice 所作的 Bird Flying by The Mountain"
+
+#: data/wallpapers.metainfo.xml.in:34
+msgid "Build a special wallpaper for Early Access"
+msgstr "為搶先體驗版本製作新桌布"
+
+#: data/wallpapers.metainfo.xml.in:42
+msgid "Add \"Photo of Valley\" by Aniket Deole"
+msgstr "新增由 Aniket Deole 所作的 Photo of Valley"
+
+#: data/wallpapers.metainfo.xml.in:43
+msgid "Remove Jonas Nilsson Lee"
+msgstr "移除 Jonas Nilsson Lee"
+
+#: data/wallpapers.metainfo.xml.in:51
+msgid "Make Odin Dark the default"
+msgstr "將預設值設為 Odin Dark"
+
+#: data/wallpapers.metainfo.xml.in:59
+msgid "Add day and night custom Odin wallpapers by Freehive"
+msgstr "新增由 Freehive 所作的日間與夜晚自訂 Odin 桌布"
+
+#: data/wallpapers.metainfo.xml.in:60
+msgid ""
+"Add Snow-capped Mountain, Martin Adams, Tj Holowaychuk, and Vikor Forgacs"
+msgstr "新增 Snow-capped Mountain、Martin Adams、Tj Holowaychuk，和 Vikor Forgacs"
+
+#: data/wallpapers.metainfo.xml.in:61
+msgid ""
+"Remove Carmine de Fazio, Luca Bravo, Pablo Garcia Saldana, Rob Bye, and Ryan "
+"Schroeder"
+msgstr ""
+"移除 Carmine de Fazio、Luca Bravo、Pablo Garcia Saldana、Rob Bye，和 Ryan "
+"Schroeder"
+
+#: data/wallpapers.metainfo.xml.in:69
+msgid "Change default to Sunset by the Pier"
+msgstr "將預設改為 the Pier 所作的 Sunset"
