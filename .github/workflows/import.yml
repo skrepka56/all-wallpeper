@@ -5,7 +5,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-concurrency: import-files
+concurrency:
+  group: import-files
+  cancel-in-progress: true
 jobs:
   copy:
     # Updating the repository URL alone must not import every upstream project again.
@@ -85,13 +87,6 @@ jobs:
           pop-os/wallpapers
           Exodia-OS/exodia-backgrounds
           JoydeepMallick/Wallpapers'''.split()
-          # A targeted push imports just the new collection. Manual runs keep the full list.
-          if os.environ['GITHUB_EVENT_NAME'] == 'push':
-              import json
-              with open(os.environ['GITHUB_EVENT_PATH']) as event:
-                  message = json.load(event)['head_commit']['message']
-              if message.startswith('Import only JoydeepMallick/Wallpapers'):
-                  sources = ['JoydeepMallick/Wallpapers']
           url = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}.git"
           auth = base64.b64encode(('x-access-token:'+os.environ.pop('TOKEN')).encode()).decode()
           os.environ.update(GIT_AUTHOR_NAME='github-actions[bot]', GIT_COMMITTER_NAME='github-actions[bot]', GIT_AUTHOR_EMAIL='41898282+github-actions[bot]@users.noreply.github.com', GIT_COMMITTER_EMAIL='41898282+github-actions[bot]@users.noreply.github.com', GIT_CONFIG_COUNT='1', GIT_CONFIG_KEY_0='http.https://github.com/.extraheader', GIT_CONFIG_VALUE_0='AUTHORIZATION: basic '+auth)
@@ -100,7 +95,7 @@ jobs:
           import http.client, shutil, zlib, contextlib
           @contextlib.contextmanager
           def download(repo):
-              link='https://codeload.github.com/'+repo+'/tar.gz/'+('7370ed7f1a5f76b867b2f51303931c05bbc82c8e' if sources == ['JoydeepMallick/Wallpapers'] else 'HEAD')
+              link='https://codeload.github.com/'+repo+'/tar.gz/HEAD'
               with tempfile.TemporaryFile() as cache:
                   limit=shutil.disk_usage(tempfile.gettempdir()).free-4*1024**3
                   with urllib.request.urlopen(link,timeout=180) as src:
@@ -147,6 +142,41 @@ jobs:
               tmp.cleanup()
               start()
           start()
+          if os.environ['GITHUB_EVENT_NAME']=='push':
+              import json
+              with open(os.environ['GITHUB_EVENT_PATH']) as event:
+                  targeted=json.load(event)['head_commit']['message'].startswith('Retry JoydeepMallick/Wallpapers via Git')
+              if targeted:
+                  repo='JoydeepMallick/Wallpapers'
+                  prefix=b'JoydeepMallick--Wallpapers/'
+                  src='https://github.com/'+repo+'.git'
+                  rev='7370ed7f1a5f76b867b2f51303931c05bbc82c8e'
+                  transfer('fetch','--no-tags','--depth=1','--filter=blob:none',src,rev)
+                  rows=git('ls-tree','-rz',rev).split(b'\0')
+                  pending=[]
+                  def send():
+                      if not pending: return
+                      global size
+                      ids=list(dict.fromkeys(x[0] for x in pending))
+                      transfer('fetch','--no-tags','--no-write-fetch-head','--no-auto-gc','--depth=1',src,*ids)
+                      batch.extend(x[1] for x in pending)
+                      size=sum(map(int,git('cat-file','--batch-check=%(objectsize)',data=('\n'.join(ids)+'\n').encode()).splitlines()))
+                      flush()
+                      pending.clear()
+                  count=2808
+                  assert len(rows)==count+1 and not rows[-1]
+                  for row in rows[:-1]:
+                      meta,name=row.split(b'\t',1)
+                      mode,kind,oid=meta.split()
+                      assert kind==b'blob' and mode in (b'100644',b'100755')
+                      path=prefix+name
+                      if path in existing: continue
+                      pending.append((oid.decode(),mode+b' '+oid+b'\t'+path+b'\0'))
+                      if len(pending)>=115: send()
+                  send()
+                  assert git('rev-parse',parent+':JoydeepMallick--Wallpapers')==b'4fb8517082962327e65f9544854137e5dc931756'
+                  print('Verified 2808 files',flush=True)
+                  raise SystemExit(0)
           failed=[]
           for i,repo in enumerate(sources,1):
               print(i,repo,flush=True)
