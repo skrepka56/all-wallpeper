@@ -76,6 +76,7 @@ Imported project snapshots preserve upstream documentation, source files and lic
 | [ItsTerm1n4l / Wallpapers](./ItsTerm1n4l--Wallpapers/) | [Original ↗](https://github.com/ItsTerm1n4l/Wallpapers) |
 | [Joao2Pereira1 / Wallpapers](./Joao2Pereira1--Wallpapers/) | [Original ↗](https://github.com/Joao2Pereira1/Wallpapers) |
 | [JoshuaThadi / Wall-E-Desk](./JoshuaThadi--Wall-E-Desk/) | [Original ↗](https://github.com/JoshuaThadi/Wall-E-Desk) |
+| [JoydeepMallick / Wallpapers](./JoydeepMallick--Wallpapers/) | Local upload |
 | [kitsunebishi / Wallpapers](./kitsunebishi--Wallpapers/) | [Original ↗](https://github.com/kitsunebishi/Wallpapers) |
 | [krishna4a6av / Wallpapers](./krishna4a6av--Wallpapers/) | [Original ↗](https://github.com/krishna4a6av/Wallpapers) |
 | [limhenry / earthview](./limhenry--earthview/) | [Original ↗](https://github.com/limhenry/earthview) |
