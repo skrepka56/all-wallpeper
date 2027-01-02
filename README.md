@@ -2,9 +2,9 @@
 
 # All Wallpeper
 
-**65 wallpaper collections for desktops and phones**
+**Wallpaper collections for desktops and phones**
 
-[Gallery and app](https://github.com/skrepka56/all-wallpeper-app) · [Collections](#collections) · [All sources](#all-sources)
+[Download All Wallpeper](https://github.com/skrepka56/all-wallpeper-app/releases/latest) · [App source](https://github.com/skrepka56/all-wallpeper-app) · [Collections](#collections) · [All sources](#all-sources)
 
 </div>
 
@@ -30,18 +30,27 @@ Click a preview to open the image. To save it at its original quality, select **
 - **Linux** — open your desktop background settings and select the saved image.
 - **Android** — open the image in your gallery and choose **Set as** → **Wallpaper**. The exact menu labels vary by device.
 
+## Add wallpapers
+
+Upload JPG, JPEG, PNG or WebP files up to 40 MiB each to the `main` branch. Use a new folder such as `Landscapes/Alps/`, an existing folder or the repository root. Keep personal uploads outside the imported snapshots so they retain clear attribution. Only upload images you have permission to distribute.
+
+[Refresh catalog](https://github.com/skrepka56/all-wallpeper/actions/workflows/catalog.yml) runs after a push and after the snapshot importer finishes. It reads Git metadata, updates [the catalog](./.wallpeper/catalog.json) and refreshes the links below. No app rebuild or README edits are required. Once the job is green, reopen the app or use Refresh. GitHub may cache the previous version for a few minutes.
+
+The starter gallery shows the featured selection, loose images from the root and a sample of recent additions. Open a collection to find the full list, including subfolders. Avoid hidden names, control characters, backslashes and colons. Use smaller folders for very large uploads.
+
 ## All sources
 
-Each `author--repository` folder contains a copy of the original project. It may include subdirectories, documentation, source code, and other materials. The first link in each row opens the local copy, while the second leads to the original GitHub repository.
+Imported project snapshots preserve upstream documentation, source files and license notices in their original languages. Use the source links to check each project's terms.
 
+<!-- collections:start -->
 <details>
-<summary><strong>Show all 65 collections by author</strong></summary>
+<summary>Browse all collections</summary>
 
 | Collection | Source |
 | --- | --- |
 | [0Crazy-0 / walls](./0Crazy-0--walls/) | [Original ↗](https://github.com/0Crazy-0/walls) |
 | [Abhi-audemars / AnimeWalls](./Abhi-audemars--AnimeWalls/) | [Original ↗](https://github.com/Abhi-audemars/AnimeWalls) |
-| [AlexandrosLiaskos / Awesome_Wallpapers](./AlexandrosLiaskos--Awesome_Wallpapers/) | [Original ↗](https://github.com/AlexandrosLiaskos/Awesome_Wallpapers) |
+| [AlexandrosLiaskos / Awesome\_Wallpapers](./AlexandrosLiaskos--Awesome_Wallpapers/) | [Original ↗](https://github.com/AlexandrosLiaskos/Awesome_Wallpapers) |
 | [ammargitham / WallFlow](./ammargitham--WallFlow/) | [Original ↗](https://github.com/ammargitham/WallFlow) |
 | [AngelJumbo / gruvbox-wallpapers](./AngelJumbo--gruvbox-wallpapers/) | [Original ↗](https://github.com/AngelJumbo/gruvbox-wallpapers) |
 | [anotherhadi / awesome-wallpapers](./anotherhadi--awesome-wallpapers/) | [Original ↗](https://github.com/anotherhadi/awesome-wallpapers) |
@@ -106,6 +115,7 @@ Each `author--repository` folder contains a copy of the original project. It may
 | [zhichaoh / catppuccin-wallpapers](./zhichaoh--catppuccin-wallpapers/) | [Original ↗](https://github.com/zhichaoh/catppuccin-wallpapers) |
 
 </details>
+<!-- collections:end -->
 
 [Import history](https://github.com/skrepka56/all-wallpeper/actions/workflows/import.yml) · [How the import works](./.github/workflows/import.yml)
 

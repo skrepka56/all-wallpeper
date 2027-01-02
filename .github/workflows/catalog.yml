@@ -1,0 +1,37 @@
+name: Refresh catalog
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ['Import files']
+    branches: [main]
+    types: [completed]
+  schedule:
+    - cron: '38 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: wallpaper-index
+  cancel-in-progress: false
+jobs:
+  catalog:
+    if: github.ref == 'refs/heads/main' && github.repository == 'skrepka56/all-wallpeper'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Read the indexer from main without checking out any wallpapers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for file in catalog.py test_catalog.py; do
+            gh api "repos/$GITHUB_REPOSITORY/contents/.github/$file?ref=main" --jq .content | base64 -d > "$file"
+            test -s "$file"
+          done
+      - name: Test additions, renames and removals
+        run: python3 -m unittest test_catalog
+      - name: Update catalog and README in one commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 catalog.py
