@@ -135,7 +135,8 @@ jobs:
           def flush():
               if not batch: return
               git('update-index','-z','--index-info',data=b''.join(batch))
-              tree=git('write-tree').decode()
+              # The filtered fetch intentionally omits unchanged wallpaper blobs.
+              tree=git('write-tree','--missing-ok').decode()
               commit=git('commit-tree',tree,'-p',parent,'-m',f'Import {len(batch)} files through {repo}').decode()
               transfer('push','--no-thin','origin',commit+':refs/heads/main')
               print('Uploaded',len(batch),size,flush=True)
@@ -145,8 +146,9 @@ jobs:
           if os.environ['GITHUB_EVENT_NAME']=='push':
               import json
               with open(os.environ['GITHUB_EVENT_PATH']) as event:
-                  targeted=json.load(event)['head_commit']['message'].startswith('Retry JoydeepMallick/Wallpapers via Git')
+                  targeted=json.load(event)['head_commit']['message'].startswith('Import JoydeepMallick/Wallpapers without lazy fetch')
               if targeted:
+                  os.environ['GIT_NO_LAZY_FETCH']='1'
                   repo='JoydeepMallick/Wallpapers'
                   prefix=b'JoydeepMallick--Wallpapers/'
                   src='https://github.com/'+repo+'.git'
