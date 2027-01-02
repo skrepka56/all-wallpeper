@@ -9,8 +9,10 @@ import subprocess
 from functools import lru_cache
 from urllib.parse import quote
 
-INDEX = ".wallpeper/catalog.json"
-FEATURED = ".wallpeper/featured.json"
+INDEX = ".wallpaper/catalog.json"
+# Keep the v2.0.0 discovery path synchronized for clients that follow the old URL.
+LEGACY_INDEX = ".wallpeper/catalog.json"
+FEATURED = ".wallpaper/featured.json"
 MAX_RECENT = 24
 MAX_BYTES = 40 * 1024 * 1024
 
@@ -135,14 +137,16 @@ def main():
         return base64.b64decode(api("git/blobs/" + entry["sha"])["content"]).decode()
 
     previous = read(INDEX)
+    legacy = read(LEGACY_INDEX) if ".wallpeper" in root and "catalog.json" in tree(root[".wallpeper"]["sha"]) else None
     readme = read("README.md")
     result = build(root, json.loads(previous), json.loads(read(FEATURED)))
     encoded = json.dumps(result, separators=(",", ":"), ensure_ascii=False) + "\n"
     if len(encoded.encode()) > 11 * 1024 * 1024:
         raise ValueError("Move loose images into folders to keep the index small.")
-    rendered = render(readme, result, json.loads(read(".wallpeper/sources.json")))
+    rendered = render(readme, result, json.loads(read(".wallpaper/sources.json")))
     updates = [{"path": path, "mode": "100644", "type": "blob", "content": value}
-               for path, old, value in [(INDEX, previous, encoded), ("README.md", readme, rendered)]
+               for path, old, value in [(INDEX, previous, encoded), (LEGACY_INDEX, legacy, encoded),
+                                        ("README.md", readme, rendered)]
                if old != value]
     print(f'Indexed {len(result["folders"])} folders and {len(result["chosen"])} starter photos.')
     if not updates:

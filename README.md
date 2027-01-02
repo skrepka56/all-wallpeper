@@ -1,10 +1,10 @@
 <div align="center">
 
-# All Wallpeper
+# All Wallpaper
 
 **Wallpaper collections for desktops and phones**
 
-[Download All Wallpeper](https://github.com/skrepka56/all-wallpeper-app/releases/latest) · [App source](https://github.com/skrepka56/all-wallpeper-app) · [Collections](#collections) · [All sources](#all-sources)
+[Download All Wallpaper](https://github.com/skrepka56/all-wallpaper-app/releases/latest) · [App source](https://github.com/skrepka56/all-wallpaper-app) · [Collections](#collections) · [All sources](#all-sources)
 
 </div>
 
@@ -34,7 +34,7 @@ Click a preview to open the image. To save it at its original quality, select **
 
 Upload JPG, JPEG, PNG or WebP files up to 40 MiB each to the `main` branch. Use a new folder such as `Landscapes/Alps/`, an existing folder or the repository root. Keep personal uploads outside the imported snapshots so they retain clear attribution. Only upload images you have permission to distribute.
 
-[Refresh catalog](https://github.com/skrepka56/all-wallpeper/actions/workflows/catalog.yml) runs after a push and after the snapshot importer finishes. It reads Git metadata, updates [the catalog](./.wallpeper/catalog.json) and refreshes the links below. No app rebuild or README edits are required. Once the job is green, reopen the app or use Refresh. GitHub may cache the previous version for a few minutes.
+[Refresh catalog](https://github.com/skrepka56/all-wallpaper/actions/workflows/catalog.yml) runs after a push and after the snapshot importer finishes. It reads Git metadata, updates [the catalog](./.wallpaper/catalog.json) and refreshes the links below. No app rebuild or README edits are required. Once the job is green, reopen the app or use Refresh. GitHub may cache the previous version for a few minutes.
 
 The starter gallery shows the featured selection, loose images from the root and a sample of recent additions. Open a collection to find the full list, including subfolders. Avoid hidden names, control characters, backslashes and colons. Use smaller folders for very large uploads.
 
@@ -117,8 +117,8 @@ Imported project snapshots preserve upstream documentation, source files and lic
 </details>
 <!-- collections:end -->
 
-[Import history](https://github.com/skrepka56/all-wallpeper/actions/workflows/import.yml) · [How the import works](./.github/workflows/import.yml)
+[Import history](https://github.com/skrepka56/all-wallpaper/actions/workflows/import.yml) · [How the import works](./.github/workflows/import.yml)
 
 ## Credits and usage
 
-Usage terms vary by source. Before publishing an image, check the license and the creator's guidelines in the corresponding project. If you find an attribution error or would like material removed, [open an issue](https://github.com/skrepka56/all-wallpeper/issues/new) and include links to the file and its original source.
+Usage terms vary by source. Before publishing an image, check the license and the creator's guidelines in the corresponding project. If you find an attribution error or would like material removed, [open an issue](https://github.com/skrepka56/all-wallpaper/issues/new) and include links to the file and its original source.

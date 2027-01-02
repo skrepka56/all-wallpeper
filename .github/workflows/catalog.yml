@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalog:
-    if: github.ref == 'refs/heads/main' && github.repository == 'skrepka56/all-wallpeper'
+    if: github.ref == 'refs/heads/main' && github.repository == 'skrepka56/all-wallpaper'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
