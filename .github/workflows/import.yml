@@ -83,7 +83,15 @@ jobs:
           AngelJumbo/gruvbox-wallpapers
           elementary/wallpapers
           pop-os/wallpapers
-          Exodia-OS/exodia-backgrounds'''.split()
+          Exodia-OS/exodia-backgrounds
+          JoydeepMallick/Wallpapers'''.split()
+          # A targeted push imports just the new collection. Manual runs keep the full list.
+          if os.environ['GITHUB_EVENT_NAME'] == 'push':
+              import json
+              with open(os.environ['GITHUB_EVENT_PATH']) as event:
+                  message = json.load(event)['head_commit']['message']
+              if message.startswith('Import only JoydeepMallick/Wallpapers'):
+                  sources = ['JoydeepMallick/Wallpapers']
           url = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}.git"
           auth = base64.b64encode(('x-access-token:'+os.environ.pop('TOKEN')).encode()).decode()
           os.environ.update(GIT_AUTHOR_NAME='github-actions[bot]', GIT_COMMITTER_NAME='github-actions[bot]', GIT_AUTHOR_EMAIL='41898282+github-actions[bot]@users.noreply.github.com', GIT_COMMITTER_EMAIL='41898282+github-actions[bot]@users.noreply.github.com', GIT_CONFIG_COUNT='1', GIT_CONFIG_KEY_0='http.https://github.com/.extraheader', GIT_CONFIG_VALUE_0='AUTHORIZATION: basic '+auth)
@@ -92,7 +100,7 @@ jobs:
           import http.client, shutil, zlib, contextlib
           @contextlib.contextmanager
           def download(repo):
-              link='https://codeload.github.com/'+repo+'/tar.gz/HEAD'
+              link='https://codeload.github.com/'+repo+'/tar.gz/'+('7370ed7f1a5f76b867b2f51303931c05bbc82c8e' if sources == ['JoydeepMallick/Wallpapers'] else 'HEAD')
               with tempfile.TemporaryFile() as cache:
                   limit=shutil.disk_usage(tempfile.gettempdir()).free-4*1024**3
                   with urllib.request.urlopen(link,timeout=180) as src:
