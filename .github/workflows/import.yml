@@ -5,9 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-concurrency:
-  group: import-files
-  cancel-in-progress: true
+concurrency: import-files
 jobs:
   copy:
     # Updating the repository URL alone must not import every upstream project again.
@@ -143,42 +141,6 @@ jobs:
               tmp.cleanup()
               start()
           start()
-          if os.environ['GITHUB_EVENT_NAME']=='push':
-              import json
-              with open(os.environ['GITHUB_EVENT_PATH']) as event:
-                  targeted=json.load(event)['head_commit']['message'].startswith('Import JoydeepMallick/Wallpapers without lazy fetch')
-              if targeted:
-                  os.environ['GIT_NO_LAZY_FETCH']='1'
-                  repo='JoydeepMallick/Wallpapers'
-                  prefix=b'JoydeepMallick--Wallpapers/'
-                  src='https://github.com/'+repo+'.git'
-                  rev='7370ed7f1a5f76b867b2f51303931c05bbc82c8e'
-                  transfer('fetch','--no-tags','--depth=1','--filter=blob:none',src,rev)
-                  rows=git('ls-tree','-rz',rev).split(b'\0')
-                  pending=[]
-                  def send():
-                      if not pending: return
-                      global size
-                      ids=list(dict.fromkeys(x[0] for x in pending))
-                      transfer('fetch','--no-tags','--no-write-fetch-head','--no-auto-gc','--depth=1',src,*ids)
-                      batch.extend(x[1] for x in pending)
-                      size=sum(map(int,git('cat-file','--batch-check=%(objectsize)',data=('\n'.join(ids)+'\n').encode()).splitlines()))
-                      flush()
-                      pending.clear()
-                  count=2808
-                  assert len(rows)==count+1 and not rows[-1]
-                  for row in rows[:-1]:
-                      meta,name=row.split(b'\t',1)
-                      mode,kind,oid=meta.split()
-                      assert kind==b'blob' and mode in (b'100644',b'100755')
-                      path=prefix+name
-                      if path in existing: continue
-                      pending.append((oid.decode(),mode+b' '+oid+b'\t'+path+b'\0'))
-                      if len(pending)>=115: send()
-                  send()
-                  assert git('rev-parse',parent+':JoydeepMallick--Wallpapers')==b'4fb8517082962327e65f9544854137e5dc931756'
-                  print('Verified 2808 files',flush=True)
-                  raise SystemExit(0)
           failed=[]
           for i,repo in enumerate(sources,1):
               print(i,repo,flush=True)
