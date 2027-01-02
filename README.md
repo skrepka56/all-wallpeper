@@ -2,7 +2,7 @@
 
 # All Wallpeper
 
-**64 wallpaper collections for desktops and phones**
+**65 wallpaper collections for desktops and phones**
 
 [Gallery and app](https://github.com/skrepka56/all-wallpeper-app) · [Collections](#collections) · [All sources](#all-sources)
 
@@ -35,7 +35,7 @@ Click a preview to open the image. To save it at its original quality, select **
 Each `author--repository` folder contains a copy of the original project. It may include subdirectories, documentation, source code, and other materials. The first link in each row opens the local copy, while the second leads to the original GitHub repository.
 
 <details>
-<summary><strong>Show all 64 collections by author</strong></summary>
+<summary><strong>Show all 65 collections by author</strong></summary>
 
 | Collection | Source |
 | --- | --- |
@@ -57,6 +57,7 @@ Each `author--repository` folder contains a copy of the original project. It may
 | [dpejoh / awesome-wallpapers](./dpejoh--awesome-wallpapers/) | [Original ↗](https://github.com/dpejoh/awesome-wallpapers) |
 | [dusklinux / images](./dusklinux--images/) | [Original ↗](https://github.com/dusklinux/images) |
 | [elementary / wallpapers](./elementary--wallpapers/) | [Original ↗](https://github.com/elementary/wallpapers) |
+| [Exodia-OS / exodia-backgrounds](./Exodia-OS--exodia-backgrounds/) | [Original ↗](https://github.com/Exodia-OS/exodia-backgrounds) |
 | [fenggit / phwalls-wallpapers](./fenggit--phwalls-wallpapers/) | [Original ↗](https://github.com/fenggit/phwalls-wallpapers) |
 | [fr0st-xyz / wallz](./fr0st-xyz--wallz/) | [Original ↗](https://github.com/fr0st-xyz/wallz) |
 | [FrenzyExists / wallpapers](./FrenzyExists--wallpapers/) | [Original ↗](https://github.com/FrenzyExists/wallpapers) |
